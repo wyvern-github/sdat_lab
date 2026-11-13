@@ -9,7 +9,8 @@
         "D": "define"
       },
       "correct_answer": "A",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which Python data type stores an ordered, changeable collection?",
@@ -20,7 +21,8 @@
         "D": "frozenset"
       },
       "correct_answer": "B",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does the expression 7 // 2 evaluate to in Python?",
@@ -31,7 +33,8 @@
         "D": "1"
       },
       "correct_answer": "C",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which symbol begins a single-line comment in Python?",
@@ -42,7 +45,8 @@
         "D": "#"
       },
       "correct_answer": "D",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which built-in function returns the number of items in a list?",
@@ -53,7 +57,8 @@
         "D": "length()"
       },
       "correct_answer": "A",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which Python value represents the absence of a value?",
@@ -64,7 +69,8 @@
         "D": "void"
       },
       "correct_answer": "B",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which keyword starts a conditional branch in Python?",
@@ -75,7 +81,8 @@
         "D": "switch"
       },
       "correct_answer": "C",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is the result of len('quiz')?",
@@ -86,7 +93,8 @@
         "D": "4"
       },
       "correct_answer": "D",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which operator tests whether two values are equal in Python?",
@@ -97,7 +105,8 @@
         "D": "!="
       },
       "correct_answer": "A",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which loop is commonly used to visit each item in a Python list?",
@@ -108,7 +117,8 @@
         "D": "loop"
       },
       "correct_answer": "B",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does the Python expression 'py' + 'thon' produce?",
@@ -119,7 +129,8 @@
         "D": "An error"
       },
       "correct_answer": "C",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which list method adds an item to the end of a list?",
@@ -130,7 +141,8 @@
         "D": "append()"
       },
       "correct_answer": "D",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which Python keyword sends a value back from a function?",
@@ -141,7 +153,8 @@
         "D": "break"
       },
       "correct_answer": "A",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which data type stores key-value pairs in Python?",
@@ -152,7 +165,8 @@
         "D": "range"
       },
       "correct_answer": "B",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is the Boolean result of 5 > 2?",
@@ -163,7 +177,8 @@
         "D": "5"
       },
       "correct_answer": "C",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which built-in Python module provides tools for working with JSON?",
@@ -174,7 +189,8 @@
         "D": "json"
       },
       "correct_answer": "D",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does the expression 'hello'.upper() return?",
@@ -185,7 +201,8 @@
         "D": "An error"
       },
       "correct_answer": "A",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which keyword is used to create a class in Python?",
@@ -196,7 +213,8 @@
         "D": "new"
       },
       "correct_answer": "B",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does a Python test commonly use to check that two values are equal?",
@@ -207,7 +225,8 @@
         "D": "verifyIdentical"
       },
       "correct_answer": "C",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "testing"
     },
     {
       "question": "In a user story, who is the role usually described by the phrase 'As a ...'?",
@@ -218,7 +237,8 @@
         "D": "The user or stakeholder"
       },
       "correct_answer": "D",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "topic": "software_architecture"
     },
     {
       "question": "What is the main purpose of a Python virtual environment?",
@@ -229,7 +249,8 @@
         "D": "To convert Python into HTML"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does a Python function's docstring conventionally describe?",
@@ -240,7 +261,8 @@
         "D": "The exact time the function runs"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does a list comprehension produce?",
@@ -251,7 +273,8 @@
         "D": "A test report only"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "In Python, what is the purpose of a `with` statement when opening a file?",
@@ -262,7 +285,8 @@
         "D": "It ensures the file is closed when the block exits"
       },
       "correct_answer": "D",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does `enumerate(items)` provide while iterating?",
@@ -273,7 +297,8 @@
         "D": "The total memory used by the items"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is a common reason to use a Python `set`?",
@@ -284,7 +309,8 @@
         "D": "To represent a decimal number"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is the usual effect of raising an exception in Python?",
@@ -295,7 +321,8 @@
         "D": "It starts a new Python process"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does `git commit` normally record?",
@@ -306,7 +333,8 @@
         "D": "A snapshot of staged changes in the repository history"
       },
       "correct_answer": "D",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "git_github"
     },
     {
       "question": "Which test design checks behavior at the smallest and largest allowed inputs?",
@@ -317,7 +345,8 @@
         "D": "Pair programming"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "What does a mock object commonly replace in a unit test?",
@@ -328,7 +357,8 @@
         "D": "The source code under test"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "In test-driven development, what is the usual next step after a test fails for the expected reason?",
@@ -339,7 +369,8 @@
         "D": "Skip directly to deployment"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "What does code coverage describe?",
@@ -350,7 +381,8 @@
         "D": "How much of the source code is exercised by tests"
       },
       "correct_answer": "D",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "What is the main goal of a regression test?",
@@ -361,7 +393,8 @@
         "D": "Choose a project name"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "Which requirement is more testable?",
@@ -372,7 +405,8 @@
         "D": "The interface should feel modern"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "What is an acceptance criterion?",
@@ -383,7 +417,8 @@
         "D": "A code editor preference"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "versioning_release"
     },
     {
       "question": "What does requirement traceability help a team do?",
@@ -394,7 +429,8 @@
         "D": "Link requirements to their design, implementation, and tests"
       },
       "correct_answer": "D",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "versioning_release"
     },
     {
       "question": "What is a key benefit of a clear, atomic requirement?",
@@ -405,7 +441,8 @@
         "D": "It guarantees the project has no defects"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "versioning_release"
     },
     {
       "question": "What is the purpose of a pull request review?",
@@ -416,7 +453,8 @@
         "D": "To create a new programming language"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "git_github"
     },
     {
       "question": "What does a continuous integration system commonly do?",
@@ -427,7 +465,8 @@
         "D": "Replaces the need for source control"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "git_github"
     },
     {
       "question": "What is the main purpose of a test fixture?",
@@ -438,7 +477,8 @@
         "D": "Provide a known setup or cleanup context for tests"
       },
       "correct_answer": "D",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "What is a common risk of testing only through a system's user interface?",
@@ -449,7 +489,8 @@
         "D": "The tests automatically become unit tests"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "testing"
     },
     {
       "question": "Which function reads JSON data from an open file object?",
@@ -460,7 +501,8 @@
         "D": "json.dumps()"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Which exception is raised when Python's json module cannot parse malformed JSON?",
@@ -471,7 +513,8 @@
         "D": "StopIteration"
       },
       "correct_answer": "C",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does pathlib.Path(__file__).resolve().parent identify?",
@@ -482,7 +525,8 @@
         "D": "The directory of the current shell"
       },
       "correct_answer": "A",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What does random.shuffle(items) do?",
@@ -493,7 +537,8 @@
         "D": "Convert items to an immutable tuple"
       },
       "correct_answer": "B",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is the purpose of dependency injection?",
@@ -504,7 +549,8 @@
         "D": "Convert source code into requirements"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "software_architecture"
     },
     {
       "question": "Why can mutable default arguments cause surprising behavior in Python?",
@@ -515,7 +561,8 @@
         "D": "Default arguments are always converted to tuples"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is the difference between `is` and `==` in Python?",
@@ -526,7 +573,8 @@
         "D": "`is` checks object identity; `==` checks value equality"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "Why should a test avoid depending on the order of items when that order is unspecified?",
@@ -537,7 +585,8 @@
         "D": "It automatically increases code coverage"
       },
       "correct_answer": "A",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What does property-based testing generally do?",
@@ -548,7 +597,8 @@
         "D": "Replaces all application requirements"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What is mutation testing used to evaluate?",
@@ -559,7 +609,8 @@
         "D": "Whether a database supports transactions"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What is a test double that returns preconfigured responses often called?",
@@ -570,7 +621,8 @@
         "D": "Stub"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "When is an integration test most useful?",
@@ -581,7 +633,8 @@
         "D": "When writing a stakeholder interview transcript"
       },
       "correct_answer": "A",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What is a common purpose of a risk-based testing strategy?",
@@ -592,7 +645,8 @@
         "D": "Focus only on the easiest requirements"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What is the main concern with an ambiguous requirement?",
@@ -603,7 +657,8 @@
         "D": "It makes version control unusable"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "versioning_release"
     },
     {
       "question": "What is the purpose of a requirements baseline?",
@@ -614,7 +669,8 @@
         "D": "Provide an agreed reference point for managing later changes"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "versioning_release"
     },
     {
       "question": "Why should a change request be assessed for impact?",
@@ -625,7 +681,8 @@
         "D": "To guarantee the request is rejected"
       },
       "correct_answer": "A",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "versioning_release"
     },
     {
       "question": "What does the INVEST guideline encourage for user stories?",
@@ -636,7 +693,8 @@
         "D": "Stories that combine every feature into one item"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "versioning_release"
     },
     {
       "question": "What is a non-functional requirement?",
@@ -647,7 +705,8 @@
         "D": "A requirement that cannot be tested"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "software_architecture"
     },
     {
       "question": "What is the purpose of a traceability matrix?",
@@ -658,7 +717,8 @@
         "D": "Show relationships between requirements and related artifacts"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "versioning_release"
     },
     {
       "question": "What does the test pyramid recommend?",
@@ -669,7 +729,8 @@
         "D": "Writing tests only after deployment"
       },
       "correct_answer": "A",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "Why is deterministic behavior important in automated tests?",
@@ -680,7 +741,8 @@
         "D": "It removes the need to check expected results"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What does a flaky test do?",
@@ -691,7 +753,8 @@
         "D": "Runs only when a developer requests it"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "Why is it useful to keep a requirement's acceptance criteria independent of its implementation details?",
@@ -702,7 +765,8 @@
         "D": "It allows the required outcome to be verified without prescribing one design"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "software_architecture"
     },
     {
       "question": "What is the main purpose of a defect severity classification?",
@@ -713,7 +777,8 @@
         "D": "Replace the steps needed to reproduce a defect"
       },
       "correct_answer": "A",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "What is the main purpose of a code review checklist?",
@@ -724,7 +789,8 @@
         "D": "Prevent discussion of design choices"
       },
       "correct_answer": "B",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "git_github"
     },
     {
       "question": "What is a useful property of a well-isolated unit test?",
@@ -735,7 +801,8 @@
         "D": "It cannot be run independently"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "Why should a test for a random shuffle avoid asserting one exact order?",
@@ -746,7 +813,8 @@
         "D": "A valid shuffle can produce many different orders"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "testing"
     },
     {
       "question": "Which Python function provides a monotonic clock suitable for measuring elapsed time?",
@@ -757,7 +825,8 @@
         "D": "time.sleep()"
       },
       "correct_answer": "C",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "programming_fundamentals"
     },
     {
       "question": "What is a benefit of injecting a fake clock into timing-dependent code?",
@@ -768,7 +837,920 @@
         "D": "Tests can control elapsed time without real delays"
       },
       "correct_answer": "D",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "topic": "programming_fundamentals"
+    },
+    {
+      "question": "Why can a mutable default argument cause surprising behavior in Python?",
+      "options": {
+        "A": "The same default object is reused across function calls.",
+        "B": "Python copies the default object before every call.",
+        "C": "Python converts the default object to an immutable value.",
+        "D": "The function cannot be called more than once."
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "programming_fundamentals"
+    },
+    {
+      "question": "What does an assertion in a unit test primarily express?",
+      "options": {
+        "A": "A request to skip the test",
+        "B": "A test-data generator",
+        "C": "A performance limit",
+        "D": "A condition that must hold for the test to pass."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "testing"
+    },
+    {
+      "question": "What should a test report when the actual result differs from the expected result?",
+      "options": {
+        "A": "A failure that identifies the mismatch.",
+        "B": "A pass because the test ran",
+        "C": "A skipped test",
+        "D": "A successful build artifact"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "testing"
+    },
+    {
+      "question": "Why rerun a focused test after changing the code it covers?",
+      "options": {
+        "A": "To create a release tag",
+        "B": "To check that the change has the expected behavior.",
+        "C": "To update the package index",
+        "D": "To remove the test"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "testing"
+    },
+    {
+      "question": "What is the expected result in a test case?",
+      "options": {
+        "A": "The developer who wrote the code",
+        "B": "The test runner version",
+        "C": "The behavior the test checks for under its stated conditions.",
+        "D": "A random output"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "testing"
+    },
+    {
+      "question": "Which part of a semantic version identifies a compatible bug-fix release?",
+      "options": {
+        "A": "The MAJOR component",
+        "B": "The MINOR component",
+        "C": "The build machine name",
+        "D": "The PATCH component."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What does a changelog normally summarize?",
+      "options": {
+        "A": "Notable user-facing changes between releases.",
+        "B": "Every local editor setting",
+        "C": "Only the source-code line count",
+        "D": "Private access tokens"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is a release candidate?",
+      "options": {
+        "A": "A deleted release",
+        "B": "A pre-release build considered for release if no blocking issues are found.",
+        "C": "A source-control branch that cannot be merged",
+        "D": "A dependency lockfile"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is a common purpose of a versioned release tag?",
+      "options": {
+        "A": "To encrypt the repository",
+        "B": "To replace all commit messages",
+        "C": "To identify a specific source revision as a release.",
+        "D": "To store runtime user data"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Why publish release notes?",
+      "options": {
+        "A": "To list every local variable",
+        "B": "To replace automated tests",
+        "C": "To hide compatibility changes",
+        "D": "To explain important changes and upgrade considerations to users."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Under semantic versioning, which component is normally increased for a backward-incompatible public API change?",
+      "options": {
+        "A": "MAJOR.",
+        "B": "PATCH",
+        "C": "Build metadata only",
+        "D": "The package author's name"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is the main purpose of a dependency lockfile in an application?",
+      "options": {
+        "A": "To replace the application source",
+        "B": "To record resolved dependency versions for repeatable installs.",
+        "C": "To prevent all dependency updates",
+        "D": "To store user passwords"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "In semantic versioning, how does a pre-release version such as 2.0.0-rc.1 compare with 2.0.0?",
+      "options": {
+        "A": "The pre-release always has higher precedence",
+        "B": "They have identical precedence",
+        "C": "The pre-release has lower precedence than 2.0.0.",
+        "D": "The comparison is based on file size"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Why can a deprecation period reduce risk when removing a public API?",
+      "options": {
+        "A": "It makes the API impossible to test",
+        "B": "It guarantees no consumer uses the API",
+        "C": "It removes the need to announce the change",
+        "D": "It gives consumers time to migrate before the breaking removal."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is a key benefit of keeping a released artifact immutable?",
+      "options": {
+        "A": "The same version continues to identify the same bits.",
+        "B": "It makes source control unnecessary",
+        "C": "It guarantees the artifact has no defects",
+        "D": "It allows different files to share an unambiguous checksum"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "When should a team prefer a release branch over delaying all work on the main development branch?",
+      "options": {
+        "A": "Whenever there is only one commit",
+        "B": "When release stabilization and ongoing feature work need separate controlled changes.",
+        "C": "To avoid running tests",
+        "D": "Whenever a source file is renamed"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is a rollback plan intended to provide?",
+      "options": {
+        "A": "A guarantee that a release cannot fail",
+        "B": "A replacement for backups and monitoring",
+        "C": "A defined way to restore service or data if a release fails.",
+        "D": "A way to rewrite published history"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Why should a release process record the source revision used to build an artifact?",
+      "options": {
+        "A": "To make the artifact independent of its contents",
+        "B": "To prevent future bug fixes",
+        "C": "To avoid checking build inputs",
+        "D": "To trace the artifact back to the exact source and review history."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "What is a useful property of a backward-compatible database migration sequence?",
+      "options": {
+        "A": "Old and new application versions can safely operate during the transition.",
+        "B": "The schema is changed without any deployment",
+        "C": "All data is deleted before each release",
+        "D": "Only one application instance may ever run"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Why should a production release be built from a reviewed, identifiable source revision?",
+      "options": {
+        "A": "The source revision can no longer receive fixes",
+        "B": "The deployed artifact can be traced to the exact code that passed review and checks.",
+        "C": "The build no longer needs dependency inputs",
+        "D": "The release becomes independent of its configuration"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "versioning_release"
+    },
+    {
+      "question": "Which Git command shows the current branch and working-tree changes?",
+      "options": {
+        "A": "git tag",
+        "B": "git init",
+        "C": "git status",
+        "D": "git clean"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does `git add` normally do?",
+      "options": {
+        "A": "Publishes a release automatically",
+        "B": "Deletes the remote repository",
+        "C": "Starts a code review",
+        "D": "Stages selected changes for the next commit."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does a Git commit represent?",
+      "options": {
+        "A": "A recorded snapshot of staged repository content.",
+        "B": "A running application process",
+        "C": "A hosted pull request",
+        "D": "A copy of every remote server"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "git_github"
+    },
+    {
+      "question": "What is a Git branch commonly used for?",
+      "options": {
+        "A": "To encrypt a commit",
+        "B": "To develop a line of work separately before integrating it.",
+        "C": "To store a compiled program only",
+        "D": "To replace a test suite"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does `git clone` normally create?",
+      "options": {
+        "A": "A pull request without a branch",
+        "B": "A release note",
+        "C": "A local repository copied from a repository URL or path.",
+        "D": "A temporary Python object"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does `git fetch` do without additional integration commands?",
+      "options": {
+        "A": "Rewrites the current branch with remote changes",
+        "B": "Creates a merge commit every time",
+        "C": "Deletes local commits",
+        "D": "Downloads remote updates and refreshes remote-tracking references."
+      },
+      "correct_answer": "D",
+      "difficulty": "medium",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does `git pull` normally combine?",
+      "options": {
+        "A": "Fetching remote changes and integrating them into the current branch.",
+        "B": "Creating a tag and deleting a branch",
+        "C": "Staging and committing every file",
+        "D": "Installing Git and opening an editor"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does a detached HEAD state mean in Git?",
+      "options": {
+        "A": "The repository has no commits",
+        "B": "HEAD refers directly to a commit rather than a local branch name.",
+        "C": "All branches have been deleted remotely",
+        "D": "The working tree is encrypted"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What is a fast-forward merge?",
+      "options": {
+        "A": "Combining unrelated histories by discarding both",
+        "B": "Rewriting every tag",
+        "C": "Advancing a branch pointer because it has no divergent commits to combine.",
+        "D": "Pushing without a remote"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does `git cherry-pick` do?",
+      "options": {
+        "A": "Deletes the selected commit from every repository",
+        "B": "Renames all branches",
+        "C": "Checks out only ignored files",
+        "D": "Applies the change from a selected commit onto the current branch."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "Why is `git revert` generally safer than rewriting a shared branch with reset?",
+      "options": {
+        "A": "It records a new commit that reverses an earlier change.",
+        "B": "It removes the need to push",
+        "C": "It changes no repository history",
+        "D": "It automatically resolves every conflict"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "During a merge conflict, what must a developer do before completing the merge?",
+      "options": {
+        "A": "Delete the repository metadata",
+        "B": "Resolve the conflicting content and stage the resolved files.",
+        "C": "Force-push an empty branch",
+        "D": "Rename the remote to HEAD"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What is the purpose of protecting a main branch in a hosted Git service?",
+      "options": {
+        "A": "To prevent anyone from reading the repository",
+        "B": "To make all commits anonymous",
+        "C": "To enforce rules such as review or passing checks before changes are merged.",
+        "D": "To disable branch creation"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does a remote-tracking branch such as `origin/main` represent?",
+      "options": {
+        "A": "A writable branch stored only on GitHub",
+        "B": "A separate working tree",
+        "C": "A tag that cannot move",
+        "D": "A local reference to the last observed state of a branch on a remote."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What is one tradeoff of squashing a pull request's commits?",
+      "options": {
+        "A": "It creates a compact integration history but loses the individual commit structure on the target branch.",
+        "B": "It prevents all future merges",
+        "C": "It preserves every original commit unchanged on the target",
+        "D": "It automatically signs every file"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What can Git's reflog help recover?",
+      "options": {
+        "A": "Deleted files from every remote backup",
+        "B": "Recent local reference movements that may no longer be reachable by a branch name.",
+        "C": "A lost GitHub account password",
+        "D": "The original contents of any binary without a blob"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "Why should a pull request normally target the intended base branch?",
+      "options": {
+        "A": "The base controls the author's email address",
+        "B": "The base encrypts the commit graph",
+        "C": "The base determines which changes are considered for integration.",
+        "D": "The base replaces branch protection"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "git_github"
+    },
+    {
+      "question": "What does high cohesion within a software module generally mean?",
+      "options": {
+        "A": "It depends on many unrelated modules",
+        "B": "It stores every system feature",
+        "C": "It cannot be tested",
+        "D": "Its responsibilities are closely related and focused."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What does low coupling between components generally help achieve?",
+      "options": {
+        "A": "A change in one component is less likely to force changes in others.",
+        "B": "Every component must share all internal state",
+        "C": "The system has no interfaces",
+        "D": "Every component must be deployed together"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is a module's public interface?",
+      "options": {
+        "A": "Its private temporary variables",
+        "B": "The operations and data it intentionally exposes to other code.",
+        "C": "A list of every source file on disk",
+        "D": "The compiler's internal cache"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is separation of concerns intended to do?",
+      "options": {
+        "A": "Combine all behavior into one function",
+        "B": "Remove all component boundaries",
+        "C": "Keep distinct responsibilities from being unnecessarily mixed together.",
+        "D": "Require every module to use one database"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What does the single-responsibility principle encourage?",
+      "options": {
+        "A": "Using exactly one line of code per module",
+        "B": "Making every class global",
+        "C": "Combining unrelated policies",
+        "D": "Giving a module one cohesive reason to change."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is dependency injection?",
+      "options": {
+        "A": "Providing a component's dependencies from outside rather than constructing them internally.",
+        "B": "Copying a component into every caller",
+        "C": "Making all dependencies global",
+        "D": "Removing every interface"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Why define an interface at a component boundary?",
+      "options": {
+        "A": "To expose every private field",
+        "B": "To make the supported interaction explicit while hiding implementation details.",
+        "C": "To require callers to know internal algorithms",
+        "D": "To prevent automated testing"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is a common benefit of layering an application?",
+      "options": {
+        "A": "All layers can modify each other's private data",
+        "B": "It eliminates the need for boundaries",
+        "C": "Responsibilities and allowed dependency directions can be made clearer.",
+        "D": "It guarantees every query is fast"
+      },
+      "correct_answer": "C",
+      "difficulty": "medium",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Where is input validation most useful for protecting a component invariant?",
+      "options": {
+        "A": "Only after invalid data has been persisted",
+        "B": "Only in a user manual",
+        "C": "In a random unrelated module",
+        "D": "At a boundary where untrusted or external data enters the component."
+      },
+      "correct_answer": "D",
+      "difficulty": "medium",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Why do ports-and-adapters architectures isolate application rules from external services?",
+      "options": {
+        "A": "The core can depend on stable abstractions while adapters handle technology-specific details.",
+        "B": "The core must import every vendor SDK",
+        "C": "External services then require no error handling",
+        "D": "The architecture removes all data conversions"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is an architecture decision record useful for?",
+      "options": {
+        "A": "Replacing all source-code comments",
+        "B": "Capturing a significant decision, its context, and its consequences.",
+        "C": "Recording each local variable value",
+        "D": "Guaranteeing the decision never changes"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What does an anti-corruption layer do when integrating with an external model?",
+      "options": {
+        "A": "Copies external data without validation",
+        "B": "Removes the external system's authentication",
+        "C": "Translates between the external model and the application's own domain model.",
+        "D": "Makes both models share one database schema"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Why is idempotency valuable for an operation that may be retried?",
+      "options": {
+        "A": "It ensures every request has a different result",
+        "B": "It disables error reporting",
+        "C": "It guarantees zero network latency",
+        "D": "Repeating the same request does not apply the intended effect more than once."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is a common architectural tradeoff when splitting a monolith into services?",
+      "options": {
+        "A": "Independent deployment can improve, while network and operational complexity increase.",
+        "B": "All integration concerns disappear",
+        "C": "Data consistency becomes automatic",
+        "D": "The services no longer need testing"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Why should a resilient client use a bounded timeout for a remote call?",
+      "options": {
+        "A": "To guarantee the remote call succeeds",
+        "B": "To avoid waiting indefinitely and consuming resources when a dependency stalls.",
+        "C": "To prevent the server from receiving requests",
+        "D": "To make retries unnecessary in every case"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "What is a key risk of retrying failed remote operations immediately without a limit?",
+      "options": {
+        "A": "The request becomes idempotent automatically",
+        "B": "The network becomes synchronous",
+        "C": "Retries can amplify load and worsen an outage.",
+        "D": "The dependency cannot fail again"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Why should an architectural boundary avoid exposing a database's internal schema directly to every consumer?",
+      "options": {
+        "A": "A database schema cannot contain tables",
+        "B": "Consumers must never validate data",
+        "C": "It prevents all database backups",
+        "D": "Schema changes can otherwise create widespread, tightly coupled changes."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "software_architecture"
+    },
+    {
+      "question": "Which C type is commonly used to store an integer value?",
+      "options": {
+        "A": "int",
+        "B": "float*",
+        "C": "void",
+        "D": "struct"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Which format specifier is commonly used with `printf` for an `int`?",
+      "options": {
+        "A": "%s",
+        "B": "%d",
+        "C": "%p",
+        "D": "%f"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What is the index of the first element in a C array?",
+      "options": {
+        "A": "1",
+        "B": "-1",
+        "C": "0",
+        "D": "The array length"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Which character normally terminates a C statement?",
+      "options": {
+        "A": "A colon",
+        "B": "A comma",
+        "C": "A backslash",
+        "D": "A semicolon."
+      },
+      "correct_answer": "D",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Which standard header declares `printf`?",
+      "options": {
+        "A": "`<stdio.h>`",
+        "B": "`<stdlib.h>`",
+        "C": "`<string.h>`",
+        "D": "`<ctype.h>`"
+      },
+      "correct_answer": "A",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does a pointer value represent?",
+      "options": {
+        "A": "Always the object's contents copied inline",
+        "B": "An address of an object or function, or a null pointer.",
+        "C": "The number of array elements",
+        "D": "A preprocessor directive"
+      },
+      "correct_answer": "B",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does `sizeof` produce?",
+      "options": {
+        "A": "The number of characters printed",
+        "B": "The object's memory address",
+        "C": "The size in bytes of its operand's type or object.",
+        "D": "The number of source-code lines"
+      },
+      "correct_answer": "C",
+      "difficulty": "easy",
+      "topic": "c_programming"
+    },
+    {
+      "question": "In `const int *p`, what is const-qualified?",
+      "options": {
+        "A": "The pointer `p` cannot be reassigned",
+        "B": "Every integer in the program is constant",
+        "C": "The pointed-to object is automatically allocated",
+        "D": "The `int` object accessed through `p` cannot be modified through that pointer."
+      },
+      "correct_answer": "D",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does a C `struct` define?",
+      "options": {
+        "A": "A composite type containing named members.",
+        "B": "A function that runs at program startup",
+        "C": "A dynamically resized array",
+        "D": "A preprocessor loop"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What must generally happen to memory returned by `malloc` when it is no longer needed?",
+      "options": {
+        "A": "It must be released with `delete`",
+        "B": "It must be released with `free`.",
+        "C": "It is freed automatically at the end of each block",
+        "D": "It must be returned using `fclose`"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Why is `fgets` often safer than an unbounded string-input function?",
+      "options": {
+        "A": "It always allocates an unlimited buffer",
+        "B": "It removes the need to check input",
+        "C": "It accepts a buffer size and limits how many characters are read.",
+        "D": "It converts every input to an integer"
+      },
+      "correct_answer": "C",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does an array parameter such as `int values[]` become in a C function parameter list?",
+      "options": {
+        "A": "A copy of the complete array with its length",
+        "B": "A variable-length structure",
+        "C": "A pointer-to-pointer in every case",
+        "D": "A pointer parameter to the first element."
+      },
+      "correct_answer": "D",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What marks the end of a null-terminated C string?",
+      "options": {
+        "A": "A null character with value `\\0`.",
+        "B": "A newline in every case",
+        "C": "A space character",
+        "D": "The end of the allocated memory"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does `break` do inside a C loop?",
+      "options": {
+        "A": "It skips only the current iteration",
+        "B": "It exits the nearest enclosing loop.",
+        "C": "It restarts the program",
+        "D": "It frees the loop variable"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium",
+      "topic": "c_programming"
+    },
+    {
+      "question": "In C pointer arithmetic, what does `p + 1` advance by when `p` points to an element?",
+      "options": {
+        "A": "Exactly one byte in every case",
+        "B": "The size of the whole array",
+        "C": "One element of the type pointed to by `p`.",
+        "D": "One bit"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Why is returning the address of an automatic local variable unsafe?",
+      "options": {
+        "A": "The compiler always converts it to static storage",
+        "B": "The address is guaranteed to be null",
+        "C": "The function cannot return a pointer",
+        "D": "Its lifetime ends when the function returns, leaving a dangling pointer."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What is a use-after-free error?",
+      "options": {
+        "A": "Accessing allocated storage after it has been released.",
+        "B": "Reading a value before initialization only",
+        "C": "Freeing a null pointer",
+        "D": "Using a pointer to a live object"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What does the C standard say about signed integer overflow?",
+      "options": {
+        "A": "It always wraps modulo the type width",
+        "B": "Its behavior is undefined.",
+        "C": "It always saturates at the maximum",
+        "D": "It raises a standard C exception"
+      },
+      "correct_answer": "B",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Why can `sizeof(array)` differ from `sizeof(pointer)`?",
+      "options": {
+        "A": "Pointers always have size zero",
+        "B": "Arrays do not occupy storage",
+        "C": "An array's size covers its elements, while a pointer's size covers the address representation.",
+        "D": "The result depends only on the variable name"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Why should a program not modify a string literal through a `char *`?",
+      "options": {
+        "A": "String literals are always stored on the stack",
+        "B": "The C language converts all writes to no-ops",
+        "C": "A `char *` cannot point to character data",
+        "D": "Modifying a string literal has undefined behavior."
+      },
+      "correct_answer": "D",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "Why is assigning `realloc` directly to the only pointer to the old allocation risky?",
+      "options": {
+        "A": "On failure it returns null, and overwriting the old pointer can lose the allocation.",
+        "B": "It always frees the allocation before checking size",
+        "C": "It returns an integer error code",
+        "D": "It changes the allocation's element type"
+      },
+      "correct_answer": "A",
+      "difficulty": "hard",
+      "topic": "c_programming"
+    },
+    {
+      "question": "What kind of quality attribute does a response-time limit describe?",
+      "options": {
+        "A": "A control-flow statement",
+        "B": "A performance requirement",
+        "C": "A source-control branch",
+        "D": "A data serialization format"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium",
+      "topic": "software_architecture"
     }
   ]
 }

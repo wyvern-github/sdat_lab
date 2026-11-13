@@ -2,16 +2,23 @@
 
 ## Status
 
-**Planning complete; implementation not started.** Use the checklists and
-execution log below to record completed work, test results, and commits.
+**Implementation complete.** The checklists and execution log below record
+the delivered work and verification.
+
+### Approved scope adjustment
+
+The existing bank contained 70 Python/general-programming questions that did
+not accurately fit the five proposed Stage Four topics. The user approved
+adding `programming_fundamentals` as a sixth topic and increasing each session
+to 24 questions (four per topic), preserving those existing questions without
+mislabeling them.
 
 ## Goal and scope
 
 Create a PyQt6 quiz interface with final statistics and graphs, while extending
-the shared question bank from its current 70 questions to at least 140 unique
+the shared question bank from its original 70 questions to at least 140 unique
 questions. Carry forward Stage Three's multi-round timing, adaptive weights,
-replay, and minimum-question rules unless implementation uncovers a necessary
-change that is agreed before coding.
+replay, and minimum-question rules.
 
 ## Proposed question-bank targets
 
@@ -19,7 +26,9 @@ change that is agreed before coding.
   `quiz_questions.json`; keep the existing question, options,
   `correct_answer`, and difficulty fields.
 - Use these topic values: `testing`, `versioning_release`, `git_github`,
-  `c_programming`, and `software_architecture`.
+  `c_programming`, `software_architecture`, and the approved
+  `programming_fundamentals` topic for the existing Python/general-programming
+  questions.
 - Require at least 20 questions per topic and at least five questions at each
   difficulty (`easy`, `medium`, `hard`) within every topic.
 - Require at least 140 unique question texts overall. Audit and categorize the
@@ -32,7 +41,7 @@ change that is agreed before coding.
 
 ## Proposed user experience
 
-- Each new game selects a balanced 20-question set from the bank: four per
+- Each new game selects a balanced 24-question set from the bank: four per
   topic, with at least one question at each difficulty per topic and no
   duplicate question in a session. The active set follows Stage Three round
   and retirement rules.
@@ -69,62 +78,62 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 ### 1. Audit and expand the question bank
 
-- [ ] Audit current questions, tag each with a topic, and measure topic and
+- [x] Audit current questions, tag each with a topic, and measure topic and
   difficulty counts.
-- [ ] Write questions to fill topic/difficulty gaps and reach at least 140
+- [x] Write questions to fill topic/difficulty gaps and reach at least 140
   total.
-- [ ] Add bank-level tests for schema, question uniqueness, total count, topic
+- [x] Add bank-level tests for schema, question uniqueness, total count, topic
   minimums, difficulty coverage, and answer-label balance.
-- [ ] Review all new questions for factual correctness and one unambiguous
+- [x] Review all new questions for factual correctness and one unambiguous
   correct answer.
 
 ### 2. Implement the Stage Four engine
 
-- [ ] Define data records for questions, answers, elapsed time, round score,
+- [x] Define data records for questions, answers, elapsed time, round score,
   and topic.
-- [ ] Add a topic-balanced 20-question selector with injectable randomness.
-- [ ] Port/adapt Stage Three rules for shuffled rounds, timing, replay,
+- [x] Add a topic-balanced 24-question selector with injectable randomness.
+- [x] Port/adapt Stage Three rules for shuffled rounds, timing, replay,
   difficulty weights, and retirement without dropping below five questions.
-- [ ] Keep engine operations independent of widgets and test them with a fake
+- [x] Keep engine operations independent of widgets and test them with a fake
   clock and deterministic selection/shuffle functions.
 
 ### 3. Build the PyQt6 quiz interface
 
-- [ ] Add the start, question, feedback, progress, and round/replay views.
-- [ ] Prevent submitting without a selected answer and prevent duplicate
+- [x] Add the start, question, feedback, progress, and round/replay views.
+- [x] Prevent submitting without a selected answer and prevent duplicate
   submissions for one question.
-- [ ] Connect UI actions to the engine; keep scoring and adaptive behavior out
+- [x] Connect UI actions to the engine; keep scoring and adaptive behavior out
   of widget event handlers.
-- [ ] Handle question-file and startup errors visibly rather than starting
+- [x] Handle question-file and startup errors visibly rather than starting
   with partial or default data.
 
 ### 4. Add final statistics and graphs
 
-- [ ] Aggregate answers by topic and scores by round from recorded engine
+- [x] Aggregate answers by topic and scores by round from recorded engine
   results.
-- [ ] Display the text summary and the two proposed graphs at game end.
-- [ ] Test graph input data and labels independently; render widgets offscreen
+- [x] Display the text summary and the two proposed graphs at game end.
+- [x] Test graph input data and labels independently; render widgets offscreen
   without brittle pixel-by-pixel assertions.
 
 ### 5. Verify, document, and deliver
 
-- [ ] Use a headless Qt platform for automated GUI tests and PyQt6's Qt test
+- [x] Use a headless Qt platform for automated GUI tests and PyQt6's Qt test
   tools to exercise user interactions.
-- [ ] Test engine edge cases: invalid answers, slow or missed answers, average
+- [x] Test engine edge cases: invalid answers, slow or missed answers, average
   time equality, pool retirement boundaries, and replay.
-- [ ] Run the complete Stage Four suite and smoke-test launch from the stage
+- [x] Run the complete Stage Four suite and smoke-test launch from the stage
   directory and an unrelated working directory.
-- [ ] Run Stage Two and Stage Three regression suites against the expanded
+- [x] Run Stage Two and Stage Three regression suites against the expanded
   shared question bank.
-- [ ] Document setup, launch, question selection, and final statistics in a
+- [x] Document setup, launch, question selection, and final statistics in a
   Stage Four README.
-- [ ] Record the implementation commit(s), test results, and any deviations
+- [x] Record the implementation commit(s), test results, and any deviations
   from this plan in the execution log.
 
 ## Definition of done
 
 - The question bank contains at least 140 unique, validated questions and
-  meets every topic and difficulty minimum.
+  meets every topic and difficulty minimum. The delivered bank contains 146.
 - Stage Four launches a PyQt6 quiz with the balanced session and Stage Three
   round behavior.
 - Final textual statistics and both graphs agree with recorded answers and
@@ -137,4 +146,5 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 | Date | Milestone | Test/verification result | Commit |
 | --- | --- | --- | --- |
-| 2026-11-13 | Plan created; implementation not started | Pending | Pending |
+| 2026-11-13 | Bank categorized and expanded; six-topic, 24-question scope approved | 146 unique questions; topic minima met; answer-label counts 37/37/36/36 | In implementation commit |
+| 2026-11-13 | Engine, PyQt6 UI, charts, scripts, tests, and README implemented | Stage Four: 37 passed; Stage One: 63 passed; Stage Two: 82 passed; Stage Three: 51 passed; Python 3.9.6 / PyQt6 6.7.1 | In implementation commit |
