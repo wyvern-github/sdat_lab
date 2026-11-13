@@ -1,6 +1,17 @@
 {
   "questions": [
     {
+      "question": "Which letter group your name is starting with?",
+      "options": {
+        "A": "A-F",
+        "B": "G-L",
+        "C": "M-R",
+        "D": "S-Z"
+      },
+      "correct_answer": "D",
+      "difficulty": "easy"
+    },
+    {
       "question": "Which Python keyword defines a function?",
       "options": {
         "A": "def",
