@@ -5,10 +5,10 @@ description: Use when implementing or changing a quiz stage in this repository; 
 
 # Quiz stage TDD workflow
 
-Use this workflow for changes to the quiz stages. Read `QUIZ_PROJECT.md` and
-the plan for the target stage before editing. Keep the implementation and
-tests within that stage unless a requirement explicitly calls for a shared
-resource.
+Use this workflow for changes to the quiz stages. Read `TESTING_GUIDE.md`,
+the target stage README, `QUIZ_PROJECT.md`, and the plan for the target stage
+before editing. Keep the implementation and tests within that stage unless a
+requirement explicitly calls for a shared resource.
 
 ## Red-green-refactor
 
@@ -32,6 +32,10 @@ or remove a test merely to make a failing implementation pass.
 - **Stage 3:** question order, timing, per-round outcomes, average-time
   eligibility, the five-question pool minimum, adaptive weights, replay, and
   per-round scoring. Control the clock and shuffle dependency in tests.
+- **Stage 4:** the six-topic 24-question selector, strict shared-bank
+  validation, adaptive engine behavior, final statistics, and PyQt6
+  interaction. Test the pure engine without Qt; use `PyQt6.QtTest.QTest` and
+  an offscreen Qt platform for widget flows and chart rendering.
 
 Prefer direct tests of pure logic. For interaction tests, inject input/output
 and assert questions are presented once with the required feedback. For loader
@@ -39,20 +43,23 @@ errors, assert the specific failure rather than accepting any exception.
 
 ## Verification
 
-From the repository root, initialize and test only the target stage:
+From the repository root, initialize and test the target stage:
 
 ```bash
-bash stage_two/setup_venv.sh
-bash stage_two/run_tests.sh
+bash stage_four/setup_venv.sh
+bash stage_four/run_tests.sh
 ```
 
-Replace `stage_two` with `stage_one` or `stage_three` as appropriate. For a
+Replace `stage_four` with `stage_one`, `stage_two`, or `stage_three` as
+appropriate. Stage Four pins Python 3.9-compatible `PyQt6==6.7.1`. For a
 focused test, use that stage's virtual-environment Python, for example:
 
 ```bash
-stage_two/.venv/bin/python -m pytest -q stage_two/tests/test_question_loader.py
+cd stage_four
+.venv/bin/python -m pytest -q tests/test_quiz_engine.py
 ```
 
 Before finishing, run the complete target-stage suite and report any
-requirements that remain unmet. Do not claim a behavior is verified unless its
-test or other direct validation was run.
+requirements that remain unmet. When changing `quiz_questions.json`, run
+Stage Two and Stage Three regression suites as well. Do not claim a behavior is
+verified unless its test or other direct validation was run.
