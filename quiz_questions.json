@@ -1,17 +1,6 @@
 {
   "questions": [
     {
-      "question": "Which letter group your name is starting with?",
-      "options": {
-        "A": "A-F",
-        "B": "G-L",
-        "C": "M-R",
-        "D": "S-Z"
-      },
-      "correct_answer": "D",
-      "difficulty": "easy"
-    },
-    {
       "question": "Which Python keyword defines a function?",
       "options": {
         "A": "def",
@@ -463,6 +452,50 @@
       "difficulty": "medium"
     },
     {
+      "question": "Which function reads JSON data from an open file object?",
+      "options": {
+        "A": "json.loads()",
+        "B": "json.load()",
+        "C": "json.dump()",
+        "D": "json.dumps()"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which exception is raised when Python's json module cannot parse malformed JSON?",
+      "options": {
+        "A": "FileNotFoundError",
+        "B": "KeyError",
+        "C": "json.JSONDecodeError",
+        "D": "StopIteration"
+      },
+      "correct_answer": "C",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What does pathlib.Path(__file__).resolve().parent identify?",
+      "options": {
+        "A": "The resolved directory containing the current file",
+        "B": "The process ID of the current program",
+        "C": "The Python installation directory",
+        "D": "The directory of the current shell"
+      },
+      "correct_answer": "A",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What does random.shuffle(items) do?",
+      "options": {
+        "A": "Return a sorted copy of items",
+        "B": "Randomly reorder items in place",
+        "C": "Return one randomly selected item",
+        "D": "Convert items to an immutable tuple"
+      },
+      "correct_answer": "B",
+      "difficulty": "medium"
+    },
+    {
       "question": "What is the purpose of dependency injection?",
       "options": {
         "A": "Embed every dependency directly into a function",
@@ -711,6 +744,28 @@
         "B": "The original order is always incorrect",
         "C": "Python lists do not have a defined length",
         "D": "A valid shuffle can produce many different orders"
+      },
+      "correct_answer": "D",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Which Python function provides a monotonic clock suitable for measuring elapsed time?",
+      "options": {
+        "A": "time.timezone()",
+        "B": "time.localtime()",
+        "C": "time.monotonic()",
+        "D": "time.sleep()"
+      },
+      "correct_answer": "C",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What is a benefit of injecting a fake clock into timing-dependent code?",
+      "options": {
+        "A": "It makes all answers automatically correct",
+        "B": "It removes the need to calculate elapsed time",
+        "C": "It guarantees the system clock never changes",
+        "D": "Tests can control elapsed time without real delays"
       },
       "correct_answer": "D",
       "difficulty": "hard"

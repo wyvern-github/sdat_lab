@@ -66,8 +66,10 @@ QUESTIONS: tuple[Question, ...] = (
 )
 
 
-def is_correct_answer(answer: str, correct_answer: str) -> bool:
-    """Return whether an A-D answer matches, ignoring case and outer spaces."""
+def is_correct_answer(answer: object, correct_answer: str) -> bool:
+    """Return whether a string A-D answer matches, ignoring case and outer spaces."""
+    if not isinstance(answer, str):
+        return False
     return answer.strip().upper() == correct_answer
 
 
@@ -79,7 +81,7 @@ def calculate_score(results: Iterable[bool]) -> tuple[int, int]:
 
 def play_quiz(
     questions: Sequence[Question] = QUESTIONS,
-    input_fn: Callable[[str], str] | None = None,
+    input_fn: Callable[[str], object] | None = None,
     output_fn: Callable[[str], None] | None = None,
 ) -> tuple[int, int]:
     """Run one quiz round and return the correct and total question counts."""
