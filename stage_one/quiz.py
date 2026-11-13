@@ -1,5 +1,7 @@
 """A simple multiple-choice quiz for Stage 1."""
 
+from __future__ import annotations
+
 from collections.abc import Callable, Iterable, Sequence
 from typing import TypedDict
 
