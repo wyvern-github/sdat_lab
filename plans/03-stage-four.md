@@ -146,5 +146,5 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 | Date | Milestone | Test/verification result | Commit |
 | --- | --- | --- | --- |
-| 2026-11-13 | Bank categorized and expanded; six-topic, 24-question scope approved | 146 unique questions; topic minima met; answer-label counts 37/37/36/36 | In implementation commit |
-| 2026-11-13 | Engine, PyQt6 UI, charts, scripts, tests, and README implemented | Stage Four: 37 passed; Stage One: 63 passed; Stage Two: 82 passed; Stage Three: 51 passed; Python 3.9.6 / PyQt6 6.7.1 | In implementation commit |
+| 2026-11-13 | Bank categorized and expanded; six-topic, 24-question scope approved | 146 unique questions; topic minima met; answer-label counts 37/37/36/36 | `a0b6a5b` |
+| 2026-11-13 | Engine, PyQt6 UI, charts, scripts, tests, and README implemented | Stage Four: 37 passed; Stage One: 63 passed; Stage Two: 82 passed; Stage Three: 51 passed; Python 3.9.6 / PyQt6 6.7.1 | `a0b6a5b` |
