@@ -13,9 +13,8 @@ Each stage has its own test suite and README:
 1. **Start from an observable requirement.** State what a caller or player
    should see, not which private helper the implementation happens to use.
 2. **Name the risk that motivates the test.** For example: malformed input
-   could crash the quiz, a round could retire too many questions, or a
-   question file could resolve differently when launched from another
-   directory.
+   could crash the quiz, round progress could miscount answers, or a question
+   file could resolve differently when launched from another directory.
 3. **Set up only the necessary data.** Use a small fixture for local behavior,
    `tmp_path` for file cases, and focused fakes for external dependencies.
    Keep fixtures readable; a test should make its condition obvious.
@@ -52,7 +51,10 @@ directory.
   Do not mutate the shared bank to set up a test.
 - Keep Stage Four quiz rules in the pure-Python engine. Test those rules
   without Qt, then use `PyQt6.QtTest.QTest` for a small number of end-to-end
-  widget interactions.
+  widget interactions. Assert Qt Charts series data and labels in addition to
+  rendering the charts offscreen. Verify that clicking an answer submits it,
+  feedback and next-question controls behave correctly, and long prompts fit
+  without displacing choices.
 - Run Stage Four GUI tests on Qt's offscreen platform. Check rendered widgets
   and accessible/text labels without comparing fragile screenshots or exact
   pixels.
@@ -95,16 +97,16 @@ bash stage_four/setup_venv.sh
 bash stage_four/run_tests.sh
 ```
 
-Stage Four uses Python 3.9-compatible `PyQt6==6.7.1` and sets
-`QT_QPA_PLATFORM=offscreen` in its test script. To run a focused test, use the
-target stage's interpreter, for example:
+Stage Four uses Python 3.9-compatible `PyQt6==6.7.1` and
+`PyQt6-Charts==6.7.0`, and sets `QT_QPA_PLATFORM=offscreen` in its test script.
+To run a focused test, use the target stage's interpreter, for example:
 
 ```bash
 cd stage_four
 .venv/bin/python -m pytest -q tests/test_quiz_engine.py
 ```
 
-The most recent verified baseline before this documentation update was:
-Stage One **63 passed**, Stage Two **82 passed**, Stage Three **51 passed**, and
-Stage Four **37 passed**. Re-run the relevant suite after changing code; these
+The Stage Four UI update was verified with **37 passed**. The previously
+verified Stage One, Two, and Three baselines were **63**, **82**, and **51
+passed**, respectively. Re-run the relevant suite after changing code; these
 counts are a reference, not a required test count.

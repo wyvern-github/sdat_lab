@@ -33,9 +33,16 @@ or remove a test merely to make a failing implementation pass.
   eligibility, the five-question pool minimum, adaptive weights, replay, and
   per-round scoring. Control the clock and shuffle dependency in tests.
 - **Stage 4:** the six-topic 24-question selector, strict shared-bank
-  validation, adaptive engine behavior, final statistics, and PyQt6
-  interaction. Test the pure engine without Qt; use `PyQt6.QtTest.QTest` and
-  an offscreen Qt platform for widget flows and chart rendering.
+  validation, adaptive scoring, cumulative statistics across repeated
+  24-question rounds, and PyQt6 interaction. Answer clicks submit immediately;
+  feedback stays until **Next question** advances. Unselected answers stay
+  grey/white; hovering subtly lightens only the hovered answer, while the
+  selected answer alone turns dark green/red by correctness. Keep its radio
+  indicator visible and reserve feedback space so the question and choices
+  do not move. Fit long prompts inside their centered area, and keep statistics
+  controls visible at the minimum window size. Test the pure engine without
+  Qt; use `PyQt6.QtTest.QTest` and an offscreen Qt platform for widget flow,
+  chart data/rendering, and control visibility.
 
 Prefer direct tests of pure logic. For interaction tests, inject input/output
 and assert questions are presented once with the required feedback. For loader
@@ -51,8 +58,9 @@ bash stage_four/run_tests.sh
 ```
 
 Replace `stage_four` with `stage_one`, `stage_two`, or `stage_three` as
-appropriate. Stage Four pins Python 3.9-compatible `PyQt6==6.7.1`. For a
-focused test, use that stage's virtual-environment Python, for example:
+appropriate. Stage Four pins Python 3.9-compatible `PyQt6==6.7.1` and
+`PyQt6-Charts==6.7.0`. For a focused test, use that stage's virtual-environment
+Python, for example:
 
 ```bash
 cd stage_four
@@ -63,3 +71,7 @@ Before finishing, run the complete target-stage suite and report any
 requirements that remain unmet. When changing `quiz_questions.json`, run
 Stage Two and Stage Three regression suites as well. Do not claim a behavior is
 verified unless its test or other direct validation was run.
+
+When modifying behavior, update the corresponding stage README's test
+explanations and relevant repository instructions/skill. Do not commit or push
+unless the user explicitly requests it.

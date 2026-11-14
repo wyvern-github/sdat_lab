@@ -13,12 +13,21 @@ adding `programming_fundamentals` as a sixth topic and increasing each session
 to 24 questions (four per topic), preserving those existing questions without
 mislabeling them.
 
+### Approved round and statistics update
+
+The user approved keeping every round at 24 questions by repeating the same
+selected session, rather than retiring questions between rounds. Adaptive
+weights still use each question's immediately previous answer. The UI now
+opens cumulative statistics as soon as a round completes; **Play again**
+starts the next round. The progress bar remains visible, advances from 0 to 24,
+and is full on the statistics page. The graphs use PyQt6 Charts.
+
 ## Goal and scope
 
 Create a PyQt6 quiz interface with final statistics and graphs, while extending
 the shared question bank from its original 70 questions to at least 140 unique
-questions. Carry forward Stage Three's multi-round timing, adaptive weights,
-replay, and minimum-question rules.
+questions. Carry forward multi-round timing and adaptive weights while keeping
+each round at 24 questions and aggregating results across rounds.
 
 ## Proposed question-bank targets
 
@@ -41,17 +50,18 @@ replay, and minimum-question rules.
 
 ## Proposed user experience
 
-- Each new game selects a balanced 24-question set from the bank: four per
-  topic, with at least one question at each difficulty per topic and no
-  duplicate question in a session. The active set follows Stage Three round
-  and retirement rules.
+- Each game selects a balanced 24-question set from the bank: four per topic,
+  with at least one question at each difficulty per topic and no duplicate
+  question in a session. Every round repeats this set, keeping the progress
+  range at 0–24.
 - Present one question at a time with four selectable answers, a submit
   control, correctness feedback, and round progress.
 - Measure response time from question display through answer submission.
-- After each round, let the player continue or end the game. On exit, show a
-  final summary and:
+- After each round, immediately show cumulative statistics and offer **Play
+  again**. Include:
+  - a pie chart for overall correct/incorrect answers;
   - a topic chart comparing correct and incorrect answers;
-  - a per-round chart comparing earned and maximum weighted points.
+  - a chart of cumulative earned and maximum weighted points by round.
 - Include text summaries and readable chart labels so results are not
   communicated by color alone.
 
@@ -60,11 +70,11 @@ replay, and minimum-question rules.
 - `stage_four/question_loader.py`: load and validate the shared JSON data,
   including topic values and bank requirements.
 - `stage_four/quiz_engine.py`: implement the session, round, timing, scoring,
-  retirement, and adaptive-weight rules without Qt imports or terminal I/O.
+  and adaptive-weight rules without Qt imports or terminal I/O.
 - `stage_four/main_window.py`: PyQt6 question flow, progress, feedback, and
   replay/end-of-game navigation.
-- `stage_four/statistics_widget.py`: graph widgets backed by testable summary
-  data; use Qt painting to avoid adding a separate plotting dependency.
+- `stage_four/statistics_widget.py`: Qt Charts backed by testable summary
+  data.
 - `stage_four/main.py`: initialize `QApplication`, load questions, and launch
   the window.
 - `stage_four/tests/`: question-bank, engine, GUI-flow, and statistics tests.
@@ -92,14 +102,15 @@ reference, but do not import its terminal quiz loop into the GUI.
 - [x] Define data records for questions, answers, elapsed time, round score,
   and topic.
 - [x] Add a topic-balanced 24-question selector with injectable randomness.
-- [x] Port/adapt Stage Three rules for shuffled rounds, timing, replay,
-  difficulty weights, and retirement without dropping below five questions.
+- [x] Add shuffled 24-question rounds, timing, replay, and adaptive difficulty
+  weights.
 - [x] Keep engine operations independent of widgets and test them with a fake
   clock and deterministic selection/shuffle functions.
 
 ### 3. Build the PyQt6 quiz interface
 
-- [x] Add the start, question, feedback, progress, and round/replay views.
+- [x] Add the start, centered question, feedback, 0–24 progress, and replay
+  views.
 - [x] Prevent submitting without a selected answer and prevent duplicate
   submissions for one question.
 - [x] Connect UI actions to the engine; keep scoring and adaptive behavior out
@@ -111,7 +122,8 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 - [x] Aggregate answers by topic and scores by round from recorded engine
   results.
-- [x] Display the text summary and the two proposed graphs at game end.
+- [x] Display cumulative text statistics and overall-accuracy, topic-result,
+  and cumulative-score charts after each round.
 - [x] Test graph input data and labels independently; render widgets offscreen
   without brittle pixel-by-pixel assertions.
 
@@ -119,8 +131,8 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 - [x] Use a headless Qt platform for automated GUI tests and PyQt6's Qt test
   tools to exercise user interactions.
-- [x] Test engine edge cases: invalid answers, slow or missed answers, average
-  time equality, pool retirement boundaries, and replay.
+- [x] Test engine edge cases: invalid answers, slow or missed answers, repeated
+  24-question rounds, cumulative statistics, and replay.
 - [x] Run the complete Stage Four suite and smoke-test launch from the stage
   directory and an unrelated working directory.
 - [x] Run Stage Two and Stage Three regression suites against the expanded
@@ -134,10 +146,9 @@ reference, but do not import its terminal quiz loop into the GUI.
 
 - The question bank contains at least 140 unique, validated questions and
   meets every topic and difficulty minimum. The delivered bank contains 146.
-- Stage Four launches a PyQt6 quiz with the balanced session and Stage Three
-  round behavior.
-- Final textual statistics and both graphs agree with recorded answers and
-  weighted scores.
+- Stage Four launches a PyQt6 quiz with balanced, repeated 24-question rounds.
+- Final textual statistics and charts agree with recorded answers and
+  cumulative weighted scores.
 - GUI tests run offscreen; engine and bank tests are deterministic.
 - Stage Four works on the supported Python/macOS environment, and Stage Two
   and Three still pass their tests.
@@ -148,3 +159,6 @@ reference, but do not import its terminal quiz loop into the GUI.
 | --- | --- | --- | --- |
 | 2026-11-13 | Bank categorized and expanded; six-topic, 24-question scope approved | 146 unique questions; topic minima met; answer-label counts 37/37/36/36 | `a0b6a5b` |
 | 2026-11-13 | Engine, PyQt6 UI, charts, scripts, tests, and README implemented | Stage Four: 37 passed; Stage One: 63 passed; Stage Two: 82 passed; Stage Three: 51 passed; Python 3.9.6 / PyQt6 6.7.1 | `a0b6a5b` |
+| 2026-11-13 | Updated round progress, immediate statistics, cumulative Qt Charts, and fixed 24-question replay | Stage Four: 36 passed; offscreen screenshots reviewed; PyQt6 6.7.1 / PyQt6-Charts 6.7.0 | Not committed (user requested no commit/push) |
+| 2026-11-13 | Added readable hover/selected answers, click-to-submit feedback, adaptive long-question layout, and compact statistics controls | Stage Four: 37 passed; offscreen interaction and minimum-window checks passed | Not committed (user requested no commit/push) |
+| 2026-11-14 | Limited hover and correctness colors to the relevant answer, made radio selection visible, and reserved feedback layout space | Stage Four: 37 passed; focused GUI behavior and stable-layout checks passed | Not committed |

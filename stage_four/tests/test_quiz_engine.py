@@ -11,9 +11,8 @@ from quiz_engine import (
     build_game_statistics,
     calculate_round_result,
     create_question_pool,
-    eligible_question_ids,
+    prepare_round,
     select_session_questions,
-    update_question_pool,
     weight_for_question,
 )
 
@@ -61,7 +60,12 @@ def test_session_selector_rejects_a_bad_sampler(questions):
         )
 
 
-def test_engine_records_answers_timing_scoring_and_retirement(questions):
+def test_round_preparation_requires_fixed_24_question_session(questions):
+    with pytest.raises(ValueError, match="exactly 24"):
+        prepare_round(create_question_pool(questions[:23]), no_shuffle)
+
+
+def test_engine_repeats_session_with_adaptive_scoring(questions):
     engine = QuizEngine(questions, first, no_shuffle)
     selected_questions = engine.start_round()
     assert len(selected_questions) == 24
@@ -75,14 +79,14 @@ def test_engine_records_answers_timing_scoring_and_retirement(questions):
     assert result is not None
     assert result.correct_count == 23
     assert result.average_response_time == pytest.approx(12.5)
-    assert len(engine.question_pool) >= 5
-    assert len(eligible_question_ids(result)) > 0
 
     next_questions = engine.continue_round()
     assert engine.round_number == 2
     assert engine.round_result is None
-    assert len(engine.question_pool) < len(selected_questions)
-    assert len(next_questions) == len(engine.question_pool)
+    assert len(engine.question_pool) == len(selected_questions) == 24
+    assert {item.question_id for item in next_questions} == {
+        item.question_id for item in selected_questions
+    }
     assert next_questions[0].question_id == 0
     retry_record = engine.submit_answer(
         next_questions[0].question_id,
@@ -147,34 +151,8 @@ def test_final_statistics_match_topic_answers_and_round_scores(questions):
     assert statistics.round_scores[0].earned_points == statistics.round_scores[0].maximum_points
 
 
-def test_round_pool_retirement_preserves_five_question_minimum(questions):
-    pool = create_question_pool(questions[:6])
-    records = tuple(
-        AnswerRecord(item, "A", True, float(index), 1)
-        for index, item in enumerate(pool)
-    )
-    result = calculate_round_result(records)
-
-    remaining = update_question_pool(pool, result)
-
-    assert len(remaining) == 5
-
-
-def test_retirement_requires_correct_response_strictly_faster_than_average(questions):
-    pool = create_question_pool(questions[:5])
-    records = (
-        AnswerRecord(pool[0], "A", True, 1.0, 1),
-        AnswerRecord(pool[1], "A", True, 2.0, 1),
-        AnswerRecord(pool[2], None, False, 3.0, 1),
-    )
-    result = calculate_round_result(records)
-
-    assert result.average_response_time == 2.0
-    assert eligible_question_ids(result) == {pool[0].question_id}
-
-
 def test_slow_correct_or_fast_incorrect_answer_increases_next_weight(questions):
-    question = create_question_pool(questions[:5])[0]
+    question = QuizEngine(questions, first, no_shuffle).start_round()[0]
     base_weight = weight_for_question(question)
     slow_correct = AnswerRecord(question, "A", True, 10.0, base_weight)
     fast_incorrect = AnswerRecord(question, None, False, 1.0, base_weight)

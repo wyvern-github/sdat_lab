@@ -8,7 +8,15 @@
   and `stage_four/`. Do not change an earlier stage to implement a later
   stage's behavior.
 - Stage Four uses a pure-Python quiz engine behind a PyQt6 interface. Keep Qt
-  out of its scoring, selection, timing, and retirement logic.
+  out of its scoring, selection, timing, and adaptive-weight logic. Each round
+  repeats the same 24 questions; statistics aggregate all completed rounds.
+- Stage Four answer selection submits immediately; feedback is visible before
+  the player advances with **Next question**. Keep unselected options grey
+  with white text; use only a subtle grey hover highlight, and color only the
+  selected answer dark green/red with white text based on correctness. Keep
+  the radio indicator visible and reserve feedback space so the question and
+  choices do not move. Fit long questions in their centered area and keep
+  statistics controls visible at the minimum window size.
 - The Stage Four scope and approved six-topic/24-question session are recorded
   in `plans/03-stage-four.md`; the shared question-bank schema is described in
   `stage_four/README.md`.
@@ -18,15 +26,20 @@
 
 ## Development workflow
 
+- Before editing, read these repository instructions, the target stage README
+  and tests, and its plan. Keep an agent's changes limited to the requested
+  stage and update its test descriptions when behavior changes.
 - Use test-driven development: write and run a focused failing test before
   implementing each behavior, then refactor with tests passing.
+- Do not commit or push unless the user explicitly requests it.
 - Keep game rules independently testable and terminal input/output at the
   interaction boundary.
 - Use the existing per-stage test setup and test runner. The current
   environments use pytest; avoid adding runtime dependencies unless a
   requirement calls for them.
 - Keep code compatible with Python 3.9, the available environment. Stage Four
-  pins `PyQt6==6.7.1`; install and test it through its stage scripts.
+  pins `PyQt6==6.7.1` and `PyQt6-Charts==6.7.0`; install and test it through
+  its stage scripts.
 - In tests, use temporary files and controlled input, time, and randomness.
   Avoid real sleeps, interactive input, and dependence on the caller's working
   directory.

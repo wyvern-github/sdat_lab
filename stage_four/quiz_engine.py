@@ -12,7 +12,6 @@ from question_loader import Question, SUPPORTED_DIFFICULTIES, SUPPORTED_TOPICS
 
 WEIGHTS_BY_DIFFICULTY = {"easy": 1, "medium": 2, "hard": 3}
 SLOW_ANSWER_SECONDS = 10.0
-MINIMUM_QUESTION_COUNT = 5
 QUESTIONS_PER_TOPIC = 4
 SESSION_QUESTION_COUNT = len(SUPPORTED_TOPICS) * QUESTIONS_PER_TOPIC
 
@@ -148,11 +147,7 @@ def _sample_one(
 
 
 def create_question_pool(questions: Sequence[Question]) -> tuple[QuestionItem, ...]:
-    """Assign stable identities to questions and enforce the five-question minimum."""
-    if len(questions) < MINIMUM_QUESTION_COUNT:
-        raise ValueError(
-            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
-        )
+    """Assign stable identities to a selected set of questions."""
     return tuple(
         QuestionItem(question_id=index, data=question)
         for index, question in enumerate(questions)
@@ -163,10 +158,10 @@ def prepare_round(
     question_pool: Sequence[QuestionItem],
     shuffle_fn: Callable[[list[QuestionItem]], None],
 ) -> tuple[QuestionItem, ...]:
-    """Return a shuffled copy of the currently available question pool."""
-    if len(question_pool) < MINIMUM_QUESTION_COUNT:
+    """Return a shuffled copy of the fixed-length session question pool."""
+    if len(question_pool) != SESSION_QUESTION_COUNT:
         raise ValueError(
-            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
+            f"A round must contain exactly {SESSION_QUESTION_COUNT} questions."
         )
     round_questions = list(question_pool)
     shuffle_fn(round_questions)
@@ -225,44 +220,6 @@ def _is_valid_elapsed_time(value: object) -> bool:
     )
 
 
-def eligible_question_ids(round_result: RoundResult) -> set[int]:
-    """Return IDs answered correctly in strictly less than the round average."""
-    return {
-        record.question.question_id
-        for record in round_result.records
-        if record.correct
-        and record.elapsed_seconds < round_result.average_response_time
-    }
-
-
-def update_question_pool(
-    question_pool: Sequence[QuestionItem],
-    round_result: RoundResult,
-) -> tuple[QuestionItem, ...]:
-    """Retire eligible questions in pool order without going below five."""
-    if len(question_pool) < MINIMUM_QUESTION_COUNT:
-        raise ValueError(
-            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
-        )
-
-    eligible_ids = eligible_question_ids(round_result)
-    retired_ids = set()
-    remaining_count = len(question_pool)
-    for question in question_pool:
-        if (
-            question.question_id in eligible_ids
-            and remaining_count > MINIMUM_QUESTION_COUNT
-        ):
-            retired_ids.add(question.question_id)
-            remaining_count -= 1
-
-    return tuple(
-        question
-        for question in question_pool
-        if question.question_id not in retired_ids
-    )
-
-
 def build_game_statistics(rounds: Sequence[RoundResult]) -> GameStatistics:
     """Aggregate answer accuracy, response time, and weighted scores."""
     if not rounds:
@@ -309,7 +266,7 @@ def build_game_statistics(rounds: Sequence[RoundResult]) -> GameStatistics:
 
 
 class QuizEngine:
-    """Manage a selected session and its successive adaptive rounds."""
+    """Manage successive 24-question rounds and cumulative game statistics."""
 
     def __init__(
         self,
@@ -411,13 +368,10 @@ class QuizEngine:
         return record
 
     def continue_round(self) -> tuple[QuestionItem, ...]:
-        """Apply retirement rules and begin the next round."""
+        """Repeat the selected 24-question session with adaptive scoring."""
         if self._active or not self._round_results:
             raise RuntimeError("A completed round is required before continuing.")
         self._previous_round = self._round_results[-1]
-        self._question_pool = update_question_pool(
-            self._question_pool, self._previous_round
-        )
         return self._begin_round()
 
     def final_statistics(self) -> GameStatistics:
