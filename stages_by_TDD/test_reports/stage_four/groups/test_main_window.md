@@ -1,19 +1,19 @@
 # Test group: test_main_window
 
 Source: `stage_four/tests/test_main_window.py`  
-Run: 2026-11-27 00:01:30 CET (revision 5fc7aac (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:45 CET (revision 89683b4 (working tree has uncommitted changes))
 
 Main window: end-to-end quiz interaction on Qt's offscreen platform.
 
 Unit under test: ``main_window.MainWindow`` (with the pure engine and the statistics dashboard behind it) and the ``main`` entry point. Real mouse and keyboard events are sent with ``QTest``; time is a fake clock and the question selection is deterministic. The tests assert visible state (texts, colours, visibility, geometry) instead of screenshots, so they are stable on any machine.
 
-**Status: FAIL** - 20 of 30 executions passed across 28 test cases. Not successful: test_retry_bonus_chip_appears_in_the_next_round, test_next_key_is_ignored_on_the_statistics_page, test_two_rounds_reach_the_statistics_page_and_replay, test_statistics_controls_stay_visible_at_the_minimum_window_size, test_insight_text_names_best_and_worst_topics_and_the_change, test_insight_text_for_equal_topics_and_for_a_decline, test_this_round_score_is_shown_on_the_statistics_page, test_quit_button_closes_the_window_and_stops_the_timer, test_actions_before_the_game_started_raise_clear_errors, test_submitting_after_the_round_is_complete_is_rejected.
+**Status: PASS** - 30 of 30 executions passed across 28 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 20 | 10 | 0 | 0 | 30 |
+| 30 | 0 | 0 | 0 | 30 |
 
-`#############.......` 20/30 passed
+`####################` 30/30 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -25,22 +25,22 @@ Unit under test: ``main_window.MainWindow`` (with the pure engine and the statis
 | [test_wrong_answer_feedback_reveals_the_answer_and_the_retry_bonus](#test_wrong_answer_feedback_reveals_the_answer_and_the_retry_bonus) | BRANCH, EQUIVALENCE | 1 | PASS |
 | [test_slow_answer_note_starts_exactly_at_ten_seconds](#test_slow_answer_note_starts_exactly_at_ten_seconds) | BOUNDARY, BRANCH | 3 | PASS |
 | [test_timer_label_counts_up_and_turns_amber_at_ten_seconds](#test_timer_label_counts_up_and_turns_amber_at_ten_seconds) | BOUNDARY, BRANCH | 1 | PASS |
-| [test_retry_bonus_chip_appears_in_the_next_round](#test_retry_bonus_chip_appears_in_the_next_round) | INTEGRATION, BRANCH | 1 | FAIL |
+| [test_retry_bonus_chip_appears_in_the_next_round](#test_retry_bonus_chip_appears_in_the_next_round) | INTEGRATION, BRANCH | 1 | PASS |
 | [test_letter_keys_answer_and_enter_or_n_advance](#test_letter_keys_answer_and_enter_or_n_advance) | MCDC, BRANCH, INTEGRATION | 1 | PASS |
 | [test_keys_do_nothing_on_the_welcome_page_except_enter_starts](#test_keys_do_nothing_on_the_welcome_page_except_enter_starts) | MCDC, BRANCH | 1 | PASS |
-| [test_next_key_is_ignored_on_the_statistics_page](#test_next_key_is_ignored_on_the_statistics_page) | MCDC, BRANCH | 1 | FAIL |
+| [test_next_key_is_ignored_on_the_statistics_page](#test_next_key_is_ignored_on_the_statistics_page) | MCDC, BRANCH | 1 | PASS |
 | [test_long_question_shrinks_its_font_without_moving_the_choices](#test_long_question_shrinks_its_font_without_moving_the_choices) | BRANCH, BOUNDARY | 1 | PASS |
 | [test_extremely_long_question_falls_back_to_the_smallest_font](#test_extremely_long_question_falls_back_to_the_smallest_font) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_short_question_keeps_the_base_font_and_empty_text_is_ignored](#test_short_question_keeps_the_base_font_and_empty_text_is_ignored) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_resizing_refits_the_question_only_when_there_is_text](#test_resizing_refits_the_question_only_when_there_is_text) | BRANCH | 1 | PASS |
-| [test_two_rounds_reach_the_statistics_page_and_replay](#test_two_rounds_reach_the_statistics_page_and_replay) | INTEGRATION, BRANCH | 1 | FAIL |
-| [test_statistics_controls_stay_visible_at_the_minimum_window_size](#test_statistics_controls_stay_visible_at_the_minimum_window_size) | BOUNDARY, INTEGRATION | 1 | FAIL |
-| [test_insight_text_names_best_and_worst_topics_and_the_change](#test_insight_text_names_best_and_worst_topics_and_the_change) | BRANCH, MCDC | 1 | FAIL |
-| [test_insight_text_for_equal_topics_and_for_a_decline](#test_insight_text_for_equal_topics_and_for_a_decline) | BRANCH, BOUNDARY | 1 | FAIL |
-| [test_this_round_score_is_shown_on_the_statistics_page](#test_this_round_score_is_shown_on_the_statistics_page) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_quit_button_closes_the_window_and_stops_the_timer](#test_quit_button_closes_the_window_and_stops_the_timer) | STATEMENT, BRANCH | 1 | FAIL |
-| [test_actions_before_the_game_started_raise_clear_errors](#test_actions_before_the_game_started_raise_clear_errors) | BRANCH, MCDC | 1 | FAIL |
-| [test_submitting_after_the_round_is_complete_is_rejected](#test_submitting_after_the_round_is_complete_is_rejected) | MCDC, BRANCH | 1 | FAIL |
+| [test_two_rounds_reach_the_statistics_page_and_replay](#test_two_rounds_reach_the_statistics_page_and_replay) | INTEGRATION, BRANCH | 1 | PASS |
+| [test_statistics_controls_stay_visible_at_the_minimum_window_size](#test_statistics_controls_stay_visible_at_the_minimum_window_size) | BOUNDARY, INTEGRATION | 1 | PASS |
+| [test_insight_text_names_best_and_worst_topics_and_the_change](#test_insight_text_names_best_and_worst_topics_and_the_change) | BRANCH, MCDC | 1 | PASS |
+| [test_insight_text_for_equal_topics_and_for_a_decline](#test_insight_text_for_equal_topics_and_for_a_decline) | BRANCH, BOUNDARY | 1 | PASS |
+| [test_this_round_score_is_shown_on_the_statistics_page](#test_this_round_score_is_shown_on_the_statistics_page) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_quit_button_closes_the_window_and_stops_the_timer](#test_quit_button_closes_the_window_and_stops_the_timer) | STATEMENT, BRANCH | 1 | PASS |
+| [test_actions_before_the_game_started_raise_clear_errors](#test_actions_before_the_game_started_raise_clear_errors) | BRANCH, MCDC | 1 | PASS |
+| [test_submitting_after_the_round_is_complete_is_rejected](#test_submitting_after_the_round_is_complete_is_rejected) | MCDC, BRANCH | 1 | PASS |
 | [test_default_sampling_shuffling_and_clock_are_the_real_ones](#test_default_sampling_shuffling_and_clock_are_the_real_ones) | BRANCH, MCDC | 1 | PASS |
 | [test_startup_error_is_reported_without_starting_the_quiz](#test_startup_error_is_reported_without_starting_the_quiz) | BRANCH, STATEMENT | 1 | PASS |
 | [test_main_shows_the_window_and_returns_the_event_loop_result](#test_main_shows_the_window_and_returns_the_event_loop_result) | STATEMENT, INTEGRATION | 1 | PASS |
@@ -185,9 +185,9 @@ The slow note appears for 10.0 s and 10.1 s, not for 9.9 s.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 9.9s | PASS | 44.2 ms |
-| 10.0s | PASS | 43.6 ms |
-| 10.1s | PASS | 43.1 ms |
+| 9.9s | PASS | 44.6 ms |
+| 10.0s | PASS | 43.5 ms |
+| 10.1s | PASS | 43.7 ms |
 
 </details>
 
@@ -215,7 +215,7 @@ Expected result:
 
 **A missed question shows its retry bonus in round 2.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, BRANCH
 
 Test situation:
@@ -229,17 +229,6 @@ Why this test exists and what it covers:
 Expected result:
 
 Round 2 question 1 reads 'N pts (+1 retry bonus)'; question 2 shows the plain weight.
-
-Failure ``:
-
-```text
-tests/test_main_window.py:355: in test_retry_bonus_chip_appears_in_the_next_round
-    assert window.points_chip.text() == f"{base + 1} pts (+1 retry bonus)"
-E   AssertionError: assert '1 pts' == '2 pts (+1 retry bonus)'
-E     
-E     - 2 pts (+1 retry bonus)
-E     + 1 pts
-```
 
 ## test_letter_keys_answer_and_enter_or_n_advance
 
@@ -284,7 +273,7 @@ The welcome page stays for A; Return opens the first question.
 
 **Enter does not skip the statistics page.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BRANCH
 
 Test situation:
@@ -298,18 +287,6 @@ Why this test exists and what it covers:
 Expected result:
 
 The statistics page stays and no new round starts.
-
-Failure ``:
-
-```text
-tests/test_main_window.py:438: in test_next_key_is_ignored_on_the_statistics_page
-    assert window.pages.currentWidget() is window.final_page
-E   assert <PyQt6.QtWidgets.QWidget object at 0x12aaf2a60> is <PyQt6.QtWidgets.QWidget object at 0x118238b80>
-E    +  where <PyQt6.QtWidgets.QWidget object at 0x12aaf2a60> = <built-in method currentWidget of QStackedWidget object at 0x12aaf5940>()
-E    +    where <built-in method currentWidget of QStackedWidget object at 0x12aaf5940> = <PyQt6.QtWidgets.QStackedWidget object at 0x12aaf5940>.currentWidget
-E    +      where <PyQt6.QtWidgets.QStackedWidget object at 0x12aaf5940> = <main_window.MainWindow object at 0x12aaf5430>.pages
-E    +  and   <PyQt6.QtWidgets.QWidget object at 0x118238b80> = <main_window.MainWindow object at 0x12aaf5430>.final_page
-```
 
 ## test_long_question_shrinks_its_font_without_moving_the_choices
 
@@ -391,7 +368,7 @@ No error on the welcome page; with a question shown, the fit handler is schedule
 
 **Two full rounds show cumulative statistics after each round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, BRANCH
 
 Test situation:
@@ -407,23 +384,11 @@ Expected result:
 
 Titles 'Statistics after Round 1/2', 24 then 47 correct in the summaries, round-2 progress restarts at 0, two round scores.
 
-Failure ``:
-
-```text
-tests/test_main_window.py:558: in test_two_rounds_reach_the_statistics_page_and_replay
-    assert window.pages.currentWidget() is window.final_page
-E   assert <PyQt6.QtWidgets.QWidget object at 0x12ab5ea60> is <PyQt6.QtWidgets.QWidget object at 0x12ab4ff70>
-E    +  where <PyQt6.QtWidgets.QWidget object at 0x12ab5ea60> = <built-in method currentWidget of QStackedWidget object at 0x12ab6cf70>()
-E    +    where <built-in method currentWidget of QStackedWidget object at 0x12ab6cf70> = <PyQt6.QtWidgets.QStackedWidget object at 0x12ab6cf70>.currentWidget
-E    +      where <PyQt6.QtWidgets.QStackedWidget object at 0x12ab6cf70> = <main_window.MainWindow object at 0x12aae4dc0>.pages
-E    +  and   <PyQt6.QtWidgets.QWidget object at 0x12ab4ff70> = <main_window.MainWindow object at 0x12aae4dc0>.final_page
-```
-
 ## test_statistics_controls_stay_visible_at_the_minimum_window_size
 
 **Play again and Quit remain visible in a 900x700 window.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, INTEGRATION
 
 Test situation:
@@ -438,22 +403,11 @@ Expected result:
 
 Both buttons visible with their bottom edge inside the page; the dashboard keeps its minimum height.
 
-Failure ``:
-
-```text
-tests/test_main_window.py:601: in test_statistics_controls_stay_visible_at_the_minimum_window_size
-    assert window.restart_button.isVisible() and window.quit_button.isVisible()
-E   assert (False)
-E    +  where False = <built-in method isVisible of QPushButton object at 0x12ab5faf0>()
-E    +    where <built-in method isVisible of QPushButton object at 0x12ab5faf0> = <PyQt6.QtWidgets.QPushButton object at 0x12ab5faf0>.isVisible
-E    +      where <PyQt6.QtWidgets.QPushButton object at 0x12ab5faf0> = <main_window.MainWindow object at 0x12ab624c0>.restart_button
-```
-
 ## test_insight_text_names_best_and_worst_topics_and_the_change
 
 **The insight line names the strongest/weakest topic and the trend.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, MCDC
 
 Test situation:
@@ -468,19 +422,11 @@ Expected result:
 
 Round 1 text has 'Strongest topic' and 'Weakest topic' without a change; round 2 ends with 'Accuracy change since round 1: +21 points.' (19 of 24 = 79 percent improves to 100 percent).
 
-Failure ``:
-
-```text
-tests/test_main_window.py:622: in test_insight_text_names_best_and_worst_topics_and_the_change
-    assert "Strongest topic:" in first_text and "Weakest topic:" in first_text
-E   AssertionError: assert ('Strongest topic:' in '')
-```
-
 ## test_insight_text_for_equal_topics_and_for_a_decline
 
 **Equal topic accuracy and a negative trend are worded correctly.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, BOUNDARY
 
 Test situation:
@@ -495,21 +441,11 @@ Expected result:
 
 Round 1: 'Every topic is at 100% accuracy.'; round 2 ends with a negative change.
 
-Failure ``:
-
-```text
-tests/test_main_window.py:644: in test_insight_text_for_equal_topics_and_for_a_decline
-    assert window.insight_label.text() == "Every topic is at 100% accuracy."
-E   AssertionError: assert '' == 'Every topic ...00% accuracy.'
-E     
-E     - Every topic is at 100% accuracy.
-```
-
 ## test_this_round_score_is_shown_on_the_statistics_page
 
 **The header shows the score of the round just finished.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -524,22 +460,11 @@ Expected result:
 
 'This round: X of X points (100%)'.
 
-Failure ``:
-
-```text
-tests/test_main_window.py:666: in test_this_round_score_is_shown_on_the_statistics_page
-    assert window.score_label.text() == f"This round: {earned} of {earned} points (100%)"
-E   AssertionError: assert 'Points so fa... | 24 correct' == 'This round: ...points (100%)'
-E     
-E     - This round: 47 of 47 points (100%)
-E     + Points so far: 47 of 47 | 24 correct
-```
-
 ## test_quit_button_closes_the_window_and_stops_the_timer
 
 **Quit closes the window; closing stops the timer.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH
 
 Test situation:
@@ -554,17 +479,11 @@ Expected result:
 
 The window is hidden after Quit; the timer is inactive.
 
-Failure ``:
-
-```text
-Unhandled exception in a Qt slot: NotImplementedError: MainWindow.show_statistics is not implemented yet.
-```
-
 ## test_actions_before_the_game_started_raise_clear_errors
 
 **Engine-dependent actions refuse to run before Start.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, MCDC
 
 Test situation:
@@ -579,27 +498,11 @@ Expected result:
 
 RuntimeError with a message naming the missing state.
 
-Failure ``:
-
-```text
-tests/test_main_window.py:709: in test_actions_before_the_game_started_raise_clear_errors
-    action()
-main_window.py:575: in start_next_round
-    raise NotImplementedError("MainWindow.start_next_round is not implemented yet.")
-E   NotImplementedError: MainWindow.start_next_round is not implemented yet.
-During handling of the above exception, another exception occurred:
-tests/test_main_window.py:709: in test_actions_before_the_game_started_raise_clear_errors
-    action()
-E   AssertionError: Regex pattern did not match.
-E    Regex: 'has not started'
-E    Input: 'MainWindow.start_next_round is not implemented yet.'
-```
-
 ## test_submitting_after_the_round_is_complete_is_rejected
 
 **No answer can be submitted when the round has ended.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BRANCH
 
 Test situation:
@@ -613,12 +516,6 @@ Why this test exists and what it covers:
 Expected result:
 
 RuntimeError 'no current question to submit'.
-
-Failure ``:
-
-```text
-Unhandled exception in a Qt slot: NotImplementedError: MainWindow.show_statistics is not implemented yet.
-```
 
 ## test_default_sampling_shuffling_and_clock_are_the_real_ones
 

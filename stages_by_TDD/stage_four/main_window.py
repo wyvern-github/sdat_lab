@@ -565,11 +565,52 @@ class MainWindow(QMainWindow):
             self.advance()
 
     def show_statistics(self) -> None:
-        raise NotImplementedError("MainWindow.show_statistics is not implemented yet.")
+        if self._engine is None:
+            raise RuntimeError("The quiz has not started.")
+        statistics = self._engine.final_statistics()
+        completed_round = len(self._engine.round_results)
+        self.progress_bar.setValue(SESSION_QUESTION_COUNT)
+        self.progress_label.setText(f"Round {completed_round} complete")
+        self.final_title.setText(f"Statistics after Round {completed_round}")
+        self.final_summary_label.setText(
+            f"Correct: {statistics.correct_count} of {statistics.total_questions} "
+            f"({statistics.percentage}%). Weighted points: "
+            f"{statistics.earned_points} of {statistics.maximum_points} "
+            f"({statistics.weighted_percentage}%). "
+            f"Average response time: {statistics.average_response_time:.2f} seconds."
+        )
+        self.insight_label.setText(self._insight_text(statistics))
+        latest = statistics.round_scores[-1]
+        self.score_label.setText(
+            f"This round: {latest.earned_points} of {latest.maximum_points} points "
+            f"({latest.weighted_percent}%)"
+        )
+        if self._statistics_widget is not None:
+            self.statistics_container.removeWidget(self._statistics_widget)
+            self._statistics_widget.deleteLater()
+        self._statistics_widget = StatisticsWidget(statistics, self.final_page)
+        self.statistics_container.addWidget(self._statistics_widget)
+        self.pages.setCurrentWidget(self.final_page)
 
     @staticmethod
     def _insight_text(statistics) -> str:
-        raise NotImplementedError("MainWindow._insight_text is not implemented yet.")
+        strongest = statistics.strongest_topic
+        weakest = statistics.weakest_topic
+        if strongest.accuracy_percent == weakest.accuracy_percent:
+            text = f"Every topic is at {strongest.accuracy_percent}% accuracy."
+        else:
+            text = (
+                f"Strongest topic: {TOPIC_NAMES[strongest.topic]} "
+                f"({strongest.accuracy_percent}%). Weakest topic: "
+                f"{TOPIC_NAMES[weakest.topic]} ({weakest.accuracy_percent}%)."
+            )
+        change = statistics.accuracy_change
+        if change is not None:
+            text += f" Accuracy change since round 1: {change:+d} points."
+        return text
 
     def start_next_round(self) -> None:
-        raise NotImplementedError("MainWindow.start_next_round is not implemented yet.")
+        if self._engine is None:
+            raise RuntimeError("The quiz has not started.")
+        self._engine.continue_round()
+        self._show_question()

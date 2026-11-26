@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_three/tests/test_quiz_flow.py`  
-Run: 2026-11-27 00:01:22 CET (revision 5fc7aac (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:36 CET (revision 89683b4 (working tree has uncommitted changes))
 
 Game flow: rounds, timing, replay prompt, pool updates, and entry point.
 
@@ -69,20 +69,20 @@ Correct exactly when the labels are identical.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-A | PASS | 0.7 ms |
+| A-A | PASS | 0.8 ms |
 | A-B | PASS | 0.6 ms |
 | A-C | PASS | 0.6 ms |
-| A-D | PASS | 0.7 ms |
-| B-A | PASS | 0.7 ms |
+| A-D | PASS | 0.6 ms |
+| B-A | PASS | 0.8 ms |
 | B-B | PASS | 0.7 ms |
-| B-C | PASS | 0.6 ms |
-| B-D | PASS | 0.6 ms |
+| B-C | PASS | 0.8 ms |
+| B-D | PASS | 0.7 ms |
 | C-A | PASS | 0.6 ms |
-| C-B | PASS | 0.7 ms |
-| C-C | PASS | 1.0 ms |
-| C-D | PASS | 0.8 ms |
+| C-B | PASS | 0.6 ms |
+| C-C | PASS | 0.6 ms |
+| C-D | PASS | 0.6 ms |
 | D-A | PASS | 0.7 ms |
-| D-B | PASS | 0.6 ms |
+| D-B | PASS | 0.7 ms |
 | D-C | PASS | 0.6 ms |
 | D-D | PASS | 0.6 ms |
 
@@ -111,10 +111,10 @@ Judged correct for correct label B.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| ' b ' | PASS | 0.7 ms |
-| 'b' | PASS | 0.7 ms |
-| '\\tB\\n' | PASS | 0.6 ms |
-| '  B' | PASS | 0.6 ms |
+| ' b ' | PASS | 0.6 ms |
+| 'b' | PASS | 0.6 ms |
+| '\\tB\\n' | PASS | 0.8 ms |
+| '  B' | PASS | 0.7 ms |
 | 'B   ' | PASS | 0.6 ms |
 
 </details>
@@ -143,18 +143,18 @@ False, with no exception.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | str:'' | PASS | 0.6 ms |
-| str:' ' | PASS | 0.7 ms |
-| str:'X' | PASS | 1.0 ms |
+| str:' ' | PASS | 0.5 ms |
+| str:'X' | PASS | 0.6 ms |
 | str:'AB' | PASS | 0.6 ms |
 | str:'@' | PASS | 0.6 ms |
-| str:'E' | PASS | 0.6 ms |
+| str:'E' | PASS | 0.7 ms |
 | str:'`' | PASS | 0.6 ms |
 | str:'e' | PASS | 0.6 ms |
-| NoneType | PASS | 0.6 ms |
-| int | PASS | 0.6 ms |
-| float | PASS | 0.7 ms |
-| bool | PASS | 0.6 ms |
-| list | PASS | 0.6 ms |
+| NoneType | PASS | 0.5 ms |
+| int | PASS | 0.5 ms |
+| float | PASS | 0.6 ms |
+| bool | PASS | 0.9 ms |
+| list | PASS | 0.7 ms |
 | dict | PASS | 0.6 ms |
 | bytes | PASS | 0.6 ms |
 | object | PASS | 0.6 ms |
@@ -223,10 +223,10 @@ Elapsed times 0.0, 2.5, 2.5, 2.5, 2.5 and the right correctness.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| correct | PASS | 0.8 ms |
+| correct | PASS | 0.9 ms |
 | wrong | PASS | 0.8 ms |
 | empty | PASS | 0.8 ms |
-| none | PASS | 0.8 ms |
+| none | PASS | 0.7 ms |
 | int | PASS | 0.8 ms |
 
 </details>
@@ -349,8 +349,8 @@ The injected function is used, the other falls back to console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | PASS | 1.3 ms |
-| output | PASS | 1.0 ms |
+| input | PASS | 1.2 ms |
+| output | PASS | 1.2 ms |
 
 </details>
 
@@ -397,10 +397,10 @@ Two rounds are played.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 'y' | PASS | 1.0 ms |
-| 'Y' | PASS | 1.1 ms |
-| 'yes' | PASS | 1.2 ms |
-| 'YES' | PASS | 1.0 ms |
-| ' Yes ' | PASS | 1.0 ms |
+| 'Y' | PASS | 1.0 ms |
+| 'yes' | PASS | 1.0 ms |
+| 'YES' | PASS | 1.3 ms |
+| ' Yes ' | PASS | 1.1 ms |
 | '\\ty\\n' | PASS | 1.0 ms |
 
 </details>
@@ -428,10 +428,10 @@ Exactly one round is played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'n' | PASS | 1.2 ms |
-| 'N' | PASS | 0.9 ms |
-| 'no' | PASS | 0.8 ms |
-| 'NO' | PASS | 0.8 ms |
+| 'n' | PASS | 0.8 ms |
+| 'N' | PASS | 0.7 ms |
+| 'no' | PASS | 0.9 ms |
+| 'NO' | PASS | 0.9 ms |
 | ' No ' | PASS | 0.8 ms |
 | '\\tn\\n' | PASS | 0.8 ms |
 
@@ -461,15 +461,15 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| str:'' | PASS | 0.9 ms |
-| str:' ' | PASS | 0.9 ms |
-| str:'maybe' | PASS | 0.8 ms |
+| str:'' | PASS | 0.8 ms |
+| str:' ' | PASS | 0.8 ms |
+| str:'maybe' | PASS | 1.1 ms |
 | str:'yy' | PASS | 0.8 ms |
 | str:'ye' | PASS | 0.8 ms |
-| str:'nn' | PASS | 1.0 ms |
-| str:'y n' | PASS | 1.0 ms |
+| str:'nn' | PASS | 0.8 ms |
+| str:'y n' | PASS | 0.8 ms |
 | str:'1' | PASS | 0.8 ms |
-| NoneType | PASS | 0.8 ms |
+| NoneType | PASS | 0.9 ms |
 | int | PASS | 0.8 ms |
 | list | PASS | 0.8 ms |
 | bytes | PASS | 0.8 ms |
@@ -633,7 +633,7 @@ The injected function is used, the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | PASS | 1.1 ms |
+| input | PASS | 1.2 ms |
 | output | PASS | 1.1 ms |
 
 </details>
@@ -699,8 +699,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | PASS | 7.2 ms |
-| KeyboardInterrupt | PASS | 7.5 ms |
+| EOFError | PASS | 7.1 ms |
+| KeyboardInterrupt | PASS | 7.4 ms |
 
 </details>
 

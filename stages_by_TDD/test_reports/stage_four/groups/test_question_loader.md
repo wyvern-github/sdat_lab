@@ -1,7 +1,7 @@
 # Test group: test_question_loader
 
 Source: `stage_four/tests/test_question_loader.py`  
-Run: 2026-11-27 00:01:30 CET (revision 5fc7aac (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:45 CET (revision 89683b4 (working tree has uncommitted changes))
 
 Question loader: file, schema, and whole-bank validation for Stage Four.
 
@@ -159,8 +159,8 @@ QuestionDataError 'Invalid JSON ... line N, column M'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| truncated | PASS | 1.9 ms |
-| empty-file | PASS | 1.5 ms |
+| truncated | PASS | 2.2 ms |
+| empty-file | PASS | 1.7 ms |
 | plain-text | PASS | 1.7 ms |
 
 </details>
@@ -189,8 +189,8 @@ QuestionDataError 'root must be a JSON object'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | list | PASS | 2.0 ms |
-| str | PASS | 2.1 ms |
-| int | PASS | 1.8 ms |
+| str | PASS | 1.5 ms |
+| int | PASS | 1.5 ms |
 | null | PASS | 2.0 ms |
 
 </details>
@@ -218,10 +218,10 @@ QuestionDataError "'questions' must be a JSON array".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| missing | PASS | 1.8 ms |
-| null | PASS | 1.6 ms |
+| missing | PASS | 1.9 ms |
+| null | PASS | 2.0 ms |
 | string | PASS | 1.7 ms |
-| object | PASS | 1.8 ms |
+| object | PASS | 1.6 ms |
 
 </details>
 
@@ -248,10 +248,10 @@ Fewer than 140 raise 'at least 140 questions'; 140+ load.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty | PASS | 2.6 ms |
-| one-below-minimum | PASS | 14.5 ms |
-| minimum | PASS | 9.6 ms |
-| one-above-minimum | PASS | 11.1 ms |
+| empty | PASS | 1.8 ms |
+| one-below-minimum | PASS | 3.3 ms |
+| minimum | PASS | 10.0 ms |
+| one-above-minimum | PASS | 10.6 ms |
 
 </details>
 
@@ -278,11 +278,11 @@ QuestionDataError naming questions[2] and 'JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| text | PASS | 3.3 ms |
-| 1 | PASS | 2.9 ms |
+| text | PASS | 3.4 ms |
+| 1 | PASS | 3.0 ms |
 | None | PASS | 3.7 ms |
-| bad3 | PASS | 3.3 ms |
-| True | PASS | 3.3 ms |
+| bad3 | PASS | 3.4 ms |
+| True | PASS | 3.2 ms |
 
 </details>
 
@@ -310,11 +310,11 @@ Error names questions[1] and every missing field.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | question | PASS | 3.3 ms |
-| options | PASS | 3.6 ms |
-| correct_answer | PASS | 3.6 ms |
-| difficulty | PASS | 3.3 ms |
-| topic | PASS | 3.3 ms |
-| topic+difficulty | PASS | 4.1 ms |
+| options | PASS | 4.4 ms |
+| correct_answer | PASS | 3.4 ms |
+| difficulty | PASS | 3.4 ms |
+| topic | PASS | 3.5 ms |
+| topic+difficulty | PASS | 3.7 ms |
 | question+options+correct_answer+difficulty+topic | PASS | 3.3 ms |
 
 </details>
@@ -343,11 +343,11 @@ QuestionDataError 'question must be a non-empty string'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.3 ms |
-| type-int | PASS | 2.6 ms |
-| type-list | PASS | 2.8 ms |
-| content-empty | PASS | 3.6 ms |
-| content-spaces | PASS | 3.0 ms |
+| type-null | PASS | 3.2 ms |
+| type-int | PASS | 2.8 ms |
+| type-list | PASS | 3.4 ms |
+| content-empty | PASS | 3.1 ms |
+| content-spaces | PASS | 3.1 ms |
 | content-whitespace | PASS | 2.8 ms |
 
 </details>
@@ -376,8 +376,8 @@ QuestionDataError 'questions[5].question is duplicated'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | lower-case | PASS | 3.2 ms |
-| padded | PASS | 3.5 ms |
-| exact | PASS | 4.1 ms |
+| padded | PASS | 3.8 ms |
+| exact | PASS | 3.4 ms |
 
 </details>
 
@@ -405,13 +405,13 @@ QuestionDataError 'options must contain exactly the labels'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.1 ms |
-| type-list | PASS | 2.9 ms |
+| type-null | PASS | 2.9 ms |
+| type-list | PASS | 2.8 ms |
 | type-string | PASS | 3.5 ms |
-| labels-empty | PASS | 3.3 ms |
-| labels-three | PASS | 3.0 ms |
-| labels-five | PASS | 2.6 ms |
-| labels-lowercase | PASS | 3.3 ms |
+| labels-empty | PASS | 3.5 ms |
+| labels-three | PASS | 3.3 ms |
+| labels-five | PASS | 2.8 ms |
+| labels-lowercase | PASS | 3.4 ms |
 
 </details>
 
@@ -439,16 +439,16 @@ QuestionDataError 'options values must be non-empty strings'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-label-type-null | PASS | 3.6 ms |
-| first-label-type-int | PASS | 3.5 ms |
-| first-label-type-list | PASS | 3.1 ms |
-| first-label-content-empty | PASS | 3.4 ms |
-| first-label-content-spaces | PASS | 3.4 ms |
-| last-label-type-null | PASS | 3.2 ms |
-| last-label-type-int | PASS | 2.9 ms |
-| last-label-type-list | PASS | 3.1 ms |
-| last-label-content-empty | PASS | 3.7 ms |
-| last-label-content-spaces | PASS | 73.4 ms |
+| first-label-type-null | PASS | 3.9 ms |
+| first-label-type-int | PASS | 3.4 ms |
+| first-label-type-list | PASS | 3.0 ms |
+| first-label-content-empty | PASS | 3.5 ms |
+| first-label-content-spaces | PASS | 3.3 ms |
+| last-label-type-null | PASS | 3.5 ms |
+| last-label-type-int | PASS | 3.0 ms |
+| last-label-type-list | PASS | 3.5 ms |
+| last-label-content-empty | PASS | 3.5 ms |
+| last-label-content-spaces | PASS | 3.6 ms |
 
 </details>
 
@@ -475,9 +475,9 @@ QuestionDataError 'four distinct answers'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A=B | PASS | 3.6 ms |
-| A=D | PASS | 18.5 ms |
-| C=D | PASS | 3.5 ms |
+| A=B | PASS | 3.0 ms |
+| A=D | PASS | 3.2 ms |
+| C=D | PASS | 2.9 ms |
 
 </details>
 
@@ -505,15 +505,15 @@ QuestionDataError 'correct_answer must be one of A, B, C, or D'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.1 ms |
-| type-int | PASS | 2.8 ms |
-| type-list | PASS | 3.5 ms |
-| label-empty | PASS | 3.4 ms |
-| label-lowercase | PASS | 2.9 ms |
-| label-after-d | PASS | 2.8 ms |
-| label-before-a | PASS | 3.4 ms |
-| label-two-letters | PASS | 3.1 ms |
-| label-padded | PASS | 3.0 ms |
+| type-null | PASS | 3.5 ms |
+| type-int | PASS | 3.3 ms |
+| type-list | PASS | 4.3 ms |
+| label-empty | PASS | 3.5 ms |
+| label-lowercase | PASS | 3.5 ms |
+| label-after-d | PASS | 3.0 ms |
+| label-before-a | PASS | 3.7 ms |
+| label-two-letters | PASS | 2.9 ms |
+| label-padded | PASS | 3.3 ms |
 
 </details>
 
@@ -540,12 +540,12 @@ QuestionDataError 'difficulty must be easy, medium, or hard'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.2 ms |
-| type-int | PASS | 3.0 ms |
-| type-list | PASS | 3.5 ms |
-| value-empty | PASS | 3.5 ms |
-| value-unknown | PASS | 3.1 ms |
-| value-uppercase | PASS | 3.1 ms |
+| type-null | PASS | 3.4 ms |
+| type-int | PASS | 3.5 ms |
+| type-list | PASS | 3.3 ms |
+| value-empty | PASS | 3.7 ms |
+| value-unknown | PASS | 3.0 ms |
+| value-uppercase | PASS | 3.7 ms |
 
 </details>
 
@@ -572,12 +572,12 @@ QuestionDataError 'topic must be one of ...' listing the keys.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.7 ms |
-| type-int | PASS | 3.5 ms |
-| type-list | PASS | 3.2 ms |
-| value-empty | PASS | 3.2 ms |
-| value-unknown | PASS | 3.4 ms |
-| value-capitalised | PASS | 3.5 ms |
+| type-null | PASS | 3.4 ms |
+| type-int | PASS | 3.6 ms |
+| type-list | PASS | 3.0 ms |
+| value-empty | PASS | 3.6 ms |
+| value-unknown | PASS | 3.6 ms |
+| value-capitalised | PASS | 3.7 ms |
 
 </details>
 
@@ -604,8 +604,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| topic-has-exactly-20 | PASS | 9.9 ms |
-| topic-has-19 | PASS | 9.9 ms |
+| topic-has-exactly-20 | PASS | 10.6 ms |
+| topic-has-19 | PASS | 10.1 ms |
 
 </details>
 
@@ -632,8 +632,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| cell-has-exactly-5 | PASS | 10.8 ms |
-| cell-has-4 | PASS | 9.7 ms |
+| cell-has-exactly-5 | PASS | 10.9 ms |
+| cell-has-4 | PASS | 11.9 ms |
 
 </details>
 
@@ -660,11 +660,11 @@ Accepted when the spread is <= 1; otherwise 'balanced within one question'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect-balance | PASS | 10.5 ms |
-| spread-1-extra-A | PASS | 11.7 ms |
-| spread-1-extra-D | PASS | 10.4 ms |
-| spread-2-extra-A | PASS | 10.0 ms |
-| spread-2-two-sided | PASS | 10.0 ms |
-| heavy-skew | PASS | 10.1 ms |
+| perfect-balance | PASS | 10.0 ms |
+| spread-1-extra-A | PASS | 10.5 ms |
+| spread-1-extra-D | PASS | 10.5 ms |
+| spread-2-extra-A | PASS | 10.8 ms |
+| spread-2-two-sided | PASS | 10.3 ms |
+| heavy-skew | PASS | 11.0 ms |
 
 </details>

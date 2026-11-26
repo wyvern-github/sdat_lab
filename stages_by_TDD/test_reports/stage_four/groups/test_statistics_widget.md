@@ -1,49 +1,49 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-27 00:01:30 CET (revision 5fc7aac (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:45 CET (revision 89683b4 (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
 Unit under test: ``statistics_widget.StatisticsWidget`` fed with statistics of real engine games. The tests assert the numbers inside the Qt Charts series, axes, tables, and KPI cards (not pixels) and render every tab offscreen to prove that the widgets can be painted. All data comes from the pure engine with controlled answers and times, so nothing is random.
 
-**Status: FAIL** - 0 of 26 executions passed across 21 test cases. Not successful: test_kpi_cards_show_the_headline_numbers_of_one_round, test_kpi_cards_show_the_change_between_rounds, test_widget_is_labelled_for_accessibility, test_tabs_are_scrollable_pages_in_a_fixed_order, test_accuracy_donut_lists_correct_and_incorrect_counts, test_difficulty_accuracy_chart_matches_the_statistics, test_topic_accuracy_chart_lists_the_first_topic_on_top, test_topic_chart_stacks_correct_and_incorrect_answers, test_topic_table_lists_every_topic, test_response_time_chart_plots_every_answer_of_the_latest_round, test_response_time_chart_separates_wrong_answers_and_scales_the_axes, test_response_time_axis_tick_interval_changes_above_twelve_answers, test_average_time_charts_use_the_statistics, test_trend_chart_plots_accuracy_and_weighted_score_per_round, test_trend_chart_with_a_single_round_keeps_its_point_visible, test_cumulative_chart_adds_up_points_round_by_round, test_round_table_lists_each_round, test_review_table_lists_missed_questions_with_their_answers, test_review_tab_celebrates_a_perfect_game, test_slowest_question_table_has_five_rows_ordered_by_time, test_every_tab_renders_offscreen.
+**Status: PASS** - 26 of 26 executions passed across 21 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 | 26 | 0 | 0 | 26 |
+| 26 | 0 | 0 | 0 | 26 |
 
-`....................` 0/26 passed
+`####################` 26/26 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
-| [test_kpi_cards_show_the_headline_numbers_of_one_round](#test_kpi_cards_show_the_headline_numbers_of_one_round) | STATEMENT, BRANCH, INTEGRATION | 1 | FAIL |
-| [test_kpi_cards_show_the_change_between_rounds](#test_kpi_cards_show_the_change_between_rounds) | BRANCH, INTEGRATION | 1 | FAIL |
-| [test_widget_is_labelled_for_accessibility](#test_widget_is_labelled_for_accessibility) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_tabs_are_scrollable_pages_in_a_fixed_order](#test_tabs_are_scrollable_pages_in_a_fixed_order) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_accuracy_donut_lists_correct_and_incorrect_counts](#test_accuracy_donut_lists_correct_and_incorrect_counts) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_difficulty_accuracy_chart_matches_the_statistics](#test_difficulty_accuracy_chart_matches_the_statistics) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_topic_accuracy_chart_lists_the_first_topic_on_top](#test_topic_accuracy_chart_lists_the_first_topic_on_top) | EQUIVALENCE, INTEGRATION | 1 | FAIL |
-| [test_topic_chart_stacks_correct_and_incorrect_answers](#test_topic_chart_stacks_correct_and_incorrect_answers) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_topic_table_lists_every_topic](#test_topic_table_lists_every_topic) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
-| [test_response_time_chart_plots_every_answer_of_the_latest_round](#test_response_time_chart_plots_every_answer_of_the_latest_round) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_response_time_chart_separates_wrong_answers_and_scales_the_axes](#test_response_time_chart_separates_wrong_answers_and_scales_the_axes) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
-| [test_response_time_axis_tick_interval_changes_above_twelve_answers](#test_response_time_axis_tick_interval_changes_above_twelve_answers) | BOUNDARY, BRANCH | 2 | FAIL |
-| [test_average_time_charts_use_the_statistics](#test_average_time_charts_use_the_statistics) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_trend_chart_plots_accuracy_and_weighted_score_per_round](#test_trend_chart_plots_accuracy_and_weighted_score_per_round) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_trend_chart_with_a_single_round_keeps_its_point_visible](#test_trend_chart_with_a_single_round_keeps_its_point_visible) | BOUNDARY | 1 | FAIL |
-| [test_cumulative_chart_adds_up_points_round_by_round](#test_cumulative_chart_adds_up_points_round_by_round) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_round_table_lists_each_round](#test_round_table_lists_each_round) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_review_table_lists_missed_questions_with_their_answers](#test_review_table_lists_missed_questions_with_their_answers) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
-| [test_review_tab_celebrates_a_perfect_game](#test_review_tab_celebrates_a_perfect_game) | BRANCH, BOUNDARY | 1 | FAIL |
-| [test_slowest_question_table_has_five_rows_ordered_by_time](#test_slowest_question_table_has_five_rows_ordered_by_time) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
-| [test_every_tab_renders_offscreen](#test_every_tab_renders_offscreen) | INTEGRATION, STATEMENT | 5 | FAIL |
+| [test_kpi_cards_show_the_headline_numbers_of_one_round](#test_kpi_cards_show_the_headline_numbers_of_one_round) | STATEMENT, BRANCH, INTEGRATION | 1 | PASS |
+| [test_kpi_cards_show_the_change_between_rounds](#test_kpi_cards_show_the_change_between_rounds) | BRANCH, INTEGRATION | 1 | PASS |
+| [test_widget_is_labelled_for_accessibility](#test_widget_is_labelled_for_accessibility) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_tabs_are_scrollable_pages_in_a_fixed_order](#test_tabs_are_scrollable_pages_in_a_fixed_order) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_accuracy_donut_lists_correct_and_incorrect_counts](#test_accuracy_donut_lists_correct_and_incorrect_counts) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_difficulty_accuracy_chart_matches_the_statistics](#test_difficulty_accuracy_chart_matches_the_statistics) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_topic_accuracy_chart_lists_the_first_topic_on_top](#test_topic_accuracy_chart_lists_the_first_topic_on_top) | EQUIVALENCE, INTEGRATION | 1 | PASS |
+| [test_topic_chart_stacks_correct_and_incorrect_answers](#test_topic_chart_stacks_correct_and_incorrect_answers) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_topic_table_lists_every_topic](#test_topic_table_lists_every_topic) | STATEMENT, BRANCH, MCDC | 1 | PASS |
+| [test_response_time_chart_plots_every_answer_of_the_latest_round](#test_response_time_chart_plots_every_answer_of_the_latest_round) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_response_time_chart_separates_wrong_answers_and_scales_the_axes](#test_response_time_chart_separates_wrong_answers_and_scales_the_axes) | BOUNDARY, EQUIVALENCE | 1 | PASS |
+| [test_response_time_axis_tick_interval_changes_above_twelve_answers](#test_response_time_axis_tick_interval_changes_above_twelve_answers) | BOUNDARY, BRANCH | 2 | PASS |
+| [test_average_time_charts_use_the_statistics](#test_average_time_charts_use_the_statistics) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_trend_chart_plots_accuracy_and_weighted_score_per_round](#test_trend_chart_plots_accuracy_and_weighted_score_per_round) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_trend_chart_with_a_single_round_keeps_its_point_visible](#test_trend_chart_with_a_single_round_keeps_its_point_visible) | BOUNDARY | 1 | PASS |
+| [test_cumulative_chart_adds_up_points_round_by_round](#test_cumulative_chart_adds_up_points_round_by_round) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_round_table_lists_each_round](#test_round_table_lists_each_round) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_review_table_lists_missed_questions_with_their_answers](#test_review_table_lists_missed_questions_with_their_answers) | STATEMENT, BRANCH, MCDC | 1 | PASS |
+| [test_review_tab_celebrates_a_perfect_game](#test_review_tab_celebrates_a_perfect_game) | BRANCH, BOUNDARY | 1 | PASS |
+| [test_slowest_question_table_has_five_rows_ordered_by_time](#test_slowest_question_table_has_five_rows_ordered_by_time) | BOUNDARY, EQUIVALENCE | 1 | PASS |
+| [test_every_tab_renders_offscreen](#test_every_tab_renders_offscreen) | INTEGRATION, STATEMENT | 5 | PASS |
 
 ## test_kpi_cards_show_the_headline_numbers_of_one_round
 
 **The six KPI cards summarise a single perfect round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, INTEGRATION
 
 Test situation:
@@ -59,23 +59,11 @@ Expected result:
 
 100%, 100%, '2.0 s', '2.0 / 2.0 s', '24', '1', 'first round'.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:115: in test_kpi_cards_show_the_headline_numbers_of_one_round
-    widget = build(qapp, play_game())
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_kpi_cards_show_the_change_between_rounds
 
 **With two rounds the rounds card shows the accuracy change.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, INTEGRATION
 
 Test situation:
@@ -90,23 +78,11 @@ Expected result:
 
 Rounds card '2' with '+25 pts vs round 1'; accuracy 88% (42 of 48).
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:140: in test_kpi_cards_show_the_change_between_rounds
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_widget_is_labelled_for_accessibility
 
 **The dashboard has an accessible name and description.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -121,23 +97,11 @@ Expected result:
 
 Name 'Final quiz statistics charts'; description mentions the accuracy, topic, timing charts and 'Round 2'.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:159: in test_widget_is_labelled_for_accessibility
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_tabs_are_scrollable_pages_in_a_fixed_order
 
 **Five tabs, each a scroll area that never clips its charts.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -152,23 +116,11 @@ Expected result:
 
 Overview, Topics, Timing, Rounds, Review; every page is a resizable QScrollArea.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:178: in test_tabs_are_scrollable_pages_in_a_fixed_order
-    widget = build(qapp, play_game())
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_accuracy_donut_lists_correct_and_incorrect_counts
 
 **The donut shows correct versus incorrect answers.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -183,23 +135,11 @@ Expected result:
 
 Slices 'Correct: 42' (42) and 'Incorrect: 6' (6); title 'Overall accuracy: 88%'.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:200: in test_accuracy_donut_lists_correct_and_incorrect_counts
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_difficulty_accuracy_chart_matches_the_statistics
 
 **The difficulty chart plots accuracy per level.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -214,23 +154,11 @@ Expected result:
 
 Bars equal the DifficultyStatistics accuracy values.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:218: in test_difficulty_accuracy_chart_matches_the_statistics
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_topic_accuracy_chart_lists_the_first_topic_on_top
 
 **The horizontal topic chart is reversed so topic 1 is on top.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: EQUIVALENCE, INTEGRATION
 
 Test situation:
@@ -245,23 +173,11 @@ Expected result:
 
 Categories and values are in reverse topic order.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:239: in test_topic_accuracy_chart_lists_the_first_topic_on_top
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_topic_chart_stacks_correct_and_incorrect_answers
 
 **The topic chart stacks correct and incorrect counts per topic.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -276,23 +192,11 @@ Expected result:
 
 Series 'Correct' and 'Incorrect' equal the TopicStatistics values and every stack adds up to 8.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:261: in test_topic_chart_stacks_correct_and_incorrect_answers
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_topic_table_lists_every_topic
 
 **The topic table repeats the chart numbers as text.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -307,23 +211,11 @@ Expected result:
 
 Six rows with topic name, counts, accuracy, and average time; all columns stretch.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:288: in test_topic_table_lists_every_topic
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_response_time_chart_plots_every_answer_of_the_latest_round
 
 **The timeline shows one point per answer with threshold lines.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -338,23 +230,11 @@ Expected result:
 
 24 timeline points with the real times; 24 correct, 0 incorrect markers; threshold at y = 10; average line at the mean; legend entries.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:318: in test_response_time_chart_plots_every_answer_of_the_latest_round
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_response_time_chart_separates_wrong_answers_and_scales_the_axes
 
 **Wrong answers get their own markers; the axes fit extreme times.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -369,23 +249,11 @@ Expected result:
 
 Two incorrect markers at x = 1 and 6; y maximum >= 600; x range 0.5-24.5 with a tick interval of 2 for 24 questions.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:345: in test_response_time_chart_separates_wrong_answers_and_scales_the_axes
-    widget = build(qapp, stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_response_time_axis_tick_interval_changes_above_twelve_answers
 
 **The question axis labels every question up to 12, then every second.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -404,36 +272,16 @@ Tick interval 1.0 for 12 answers and 2.0 for 13.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12-questions | FAIL | 1.4 ms |
-| 13-questions | FAIL | 1.4 ms |
+| 12-questions | PASS | 24.3 ms |
+| 13-questions | PASS | 25.1 ms |
 
 </details>
-
-Failure `12-questions`:
-
-```text
-tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
-    widget = StatisticsWidget(build_game_statistics([result]))
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
-Failure `13-questions`:
-
-```text
-tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
-    widget = StatisticsWidget(build_game_statistics([result]))
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
 
 ## test_average_time_charts_use_the_statistics
 
 **Topic and difficulty time charts show mean response times.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -448,23 +296,11 @@ Expected result:
 
 Series values equal the rounded averages; axis max >= 10.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:391: in test_average_time_charts_use_the_statistics
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_trend_chart_plots_accuracy_and_weighted_score_per_round
 
 **The trend chart has one point per round for two measures.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -479,23 +315,11 @@ Expected result:
 
 Accuracy points (1, 75) and (2, 100); weighted points equal the round weighted percentages; x range 0.5-2.5.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:422: in test_trend_chart_plots_accuracy_and_weighted_score_per_round
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_trend_chart_with_a_single_round_keeps_its_point_visible
 
 **One round gives one centred point, not an empty chart.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY
 
 Test situation:
@@ -510,23 +334,11 @@ Expected result:
 
 One point per line at x = 1; range 0.5-1.5.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:445: in test_trend_chart_with_a_single_round_keeps_its_point_visible
-    widget = build(qapp, play_game())
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_cumulative_chart_adds_up_points_round_by_round
 
 **Cumulative earned and possible points grow with each round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -541,23 +353,11 @@ Expected result:
 
 Earned [r1, r1 + r2], possible [m1, m1 + m2]; the second earned value is higher than the first; categories 'After round N'.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:463: in test_cumulative_chart_adds_up_points_round_by_round
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_round_table_lists_each_round
 
 **The round table gives the exact numbers of every round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -572,23 +372,11 @@ Expected result:
 
 Row 1 starts 'Round 1', '18 of 24', '75%'; row 2 'Round 2', '24 of 24', '100%'.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:484: in test_round_table_lists_each_round
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_review_table_lists_missed_questions_with_their_answers
 
 **The review tab shows what was missed and the right answer.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -603,23 +391,11 @@ Expected result:
 
 Two rows; level, 'miss of attempts', and 'X) text' correct answer; the note says the list holds missed questions.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:509: in test_review_table_lists_missed_questions_with_their_answers
-    widget = build(qapp, play_game((frozenset({0, 1}),)))
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_review_tab_celebrates_a_perfect_game
 
 **Without misses the review tab says so.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, BOUNDARY
 
 Test situation:
@@ -634,23 +410,11 @@ Expected result:
 
 Zero review rows and the 'No missed questions' note.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:539: in test_review_tab_celebrates_a_perfect_game
-    widget = build(qapp, play_game())
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_slowest_question_table_has_five_rows_ordered_by_time
 
 **The slowest-question table lists the five slowest questions.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -665,23 +429,11 @@ Expected result:
 
 Five rows with decreasing 'N.N s' values.
 
-Failure ``:
-
-```text
-tests/test_statistics_widget.py:554: in test_slowest_question_table_has_five_rows_ordered_by_time
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
 ## test_every_tab_renders_offscreen
 
 **Each tab can be painted into an image without errors.**
 
-- Result: **FAIL** (0 passed, 5 failed, 0 errors, 0 skipped of 5)
+- Result: **PASS** (5 passed, 0 failed, 0 errors, 0 skipped of 5)
 - Coverage type: INTEGRATION, STATEMENT
 
 Test situation:
@@ -700,70 +452,10 @@ A non-null image containing at least two distinct pixel colours.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| overview | FAIL | 4.0 ms |
-| topics | FAIL | 4.4 ms |
-| timing | FAIL | 4.7 ms |
-| rounds | FAIL | 4.1 ms |
-| review | FAIL | 5.4 ms |
+| overview | PASS | 129.2 ms |
+| topics | PASS | 109.0 ms |
+| timing | PASS | 111.8 ms |
+| rounds | PASS | 109.0 ms |
+| review | PASS | 118.5 ms |
 
 </details>
-
-Failure `overview`:
-
-```text
-tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
-Failure `topics`:
-
-```text
-tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
-Failure `timing`:
-
-```text
-tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
-Failure `rounds`:
-
-```text
-tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
-
-Failure `review`:
-
-```text
-tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
-    widget = build(qapp, two_round_stats)
-tests/test_statistics_widget.py:75: in build
-    widget = StatisticsWidget(stats)
-statistics_widget.py:109: in __init__
-    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
-E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
-```
