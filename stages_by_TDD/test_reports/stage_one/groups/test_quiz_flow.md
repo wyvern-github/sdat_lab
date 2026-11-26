@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_one/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:58:18 CET (revision a48ddce (working tree has uncommitted changes))
+Run: 2026-11-26 23:58:48 CET (revision 537cb97 (working tree has uncommitted changes))
 
 Quiz flow: terminal interaction, feedback, and the program entry point.
 
@@ -71,10 +71,10 @@ Output contains 'Not quite. The correct answer is X) text.'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A | PASS | 0.6 ms |
-| B | PASS | 0.7 ms |
-| C | PASS | 1.1 ms |
-| D | PASS | 1.1 ms |
+| A | PASS | 0.7 ms |
+| B | PASS | 0.9 ms |
+| C | PASS | 0.9 ms |
+| D | PASS | 0.7 ms |
 
 </details>
 
@@ -140,14 +140,14 @@ Result (0, 1) and the input function is called exactly once.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| none | PASS | 1.0 ms |
+| none | PASS | 1.3 ms |
 | int | PASS | 1.1 ms |
-| float | PASS | 0.8 ms |
+| float | PASS | 0.9 ms |
 | bool | PASS | 0.7 ms |
-| list | PASS | 0.7 ms |
-| dict | PASS | 0.8 ms |
+| list | PASS | 0.9 ms |
+| dict | PASS | 0.9 ms |
 | bytes | PASS | 1.2 ms |
-| object | PASS | 1.5 ms |
+| object | PASS | 0.8 ms |
 
 </details>
 
@@ -193,7 +193,7 @@ The injected function is used and the other falls back to the console implementa
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| default-input-only | PASS | 0.9 ms |
+| default-input-only | PASS | 1.0 ms |
 | default-output-only | PASS | 1.3 ms |
 
 </details>
@@ -240,8 +240,8 @@ main() prints 'Quiz cancelled.' and returns 1.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | PASS | 1.2 ms |
-| KeyboardInterrupt | PASS | 1.2 ms |
+| EOFError | PASS | 1.0 ms |
+| KeyboardInterrupt | PASS | 1.0 ms |
 
 </details>
 

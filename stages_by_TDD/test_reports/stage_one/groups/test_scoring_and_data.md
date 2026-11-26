@@ -1,7 +1,7 @@
 # Test group: test_scoring_and_data
 
 Source: `stage_one/tests/test_scoring_and_data.py`  
-Run: 2026-11-26 23:58:18 CET (revision a48ddce (working tree has uncommitted changes))
+Run: 2026-11-26 23:58:48 CET (revision 537cb97 (working tree has uncommitted changes))
 
 Scoring and question data: score counting and integrity of ``QUESTIONS``.
 
@@ -46,14 +46,14 @@ calculate_score returns (correct_count, total_count).
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty-quiz | PASS | 0.8 ms |
+| empty-quiz | PASS | 1.2 ms |
 | one-correct | PASS | 0.7 ms |
-| one-wrong | PASS | 0.7 ms |
-| mixed-two | PASS | 0.8 ms |
-| all-wrong | PASS | 0.8 ms |
+| one-wrong | PASS | 0.9 ms |
+| mixed-two | PASS | 0.7 ms |
+| all-wrong | PASS | 0.6 ms |
 | all-correct | PASS | 0.7 ms |
 | alternating | PASS | 0.7 ms |
-| last-only | PASS | 0.6 ms |
+| last-only | PASS | 0.8 ms |
 | first-only | PASS | 0.6 ms |
 
 </details>

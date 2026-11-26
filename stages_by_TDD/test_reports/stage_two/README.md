@@ -5,11 +5,11 @@
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:58:19 CET |
-| Git revision | a48ddce (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:58:50 CET |
+| Git revision | 537cb97 (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 0.83 s |
+| Duration | 0.95 s |
 | Test cases (functions) | 46 |
 | Test executions (incl. parameter sets) | 215 |
 
