@@ -1,7 +1,7 @@
 # Test group: test_quiz_rules
 
 Source: `stage_two/tests/test_quiz_rules.py`  
-Run: 2026-11-26 23:55:01 CET (revision 5230e82 (working tree has uncommitted changes))
+Run: 2026-11-26 23:55:27 CET (revision 4dcbd9a (working tree has uncommitted changes))
 
 Quiz rules: answer checking, difficulty weights, weighted score, percentage.
 
@@ -54,21 +54,21 @@ Correct exactly when the two labels are identical.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-A | FAIL | 0.9 ms |
-| A-B | FAIL | 0.8 ms |
+| A-A | FAIL | 0.7 ms |
+| A-B | FAIL | 0.7 ms |
 | A-C | FAIL | 0.7 ms |
-| A-D | FAIL | 0.8 ms |
+| A-D | FAIL | 0.7 ms |
 | B-A | FAIL | 0.8 ms |
-| B-B | FAIL | 0.7 ms |
-| B-C | FAIL | 0.7 ms |
-| B-D | FAIL | 0.7 ms |
-| C-A | FAIL | 0.7 ms |
-| C-B | FAIL | 0.8 ms |
-| C-C | FAIL | 0.8 ms |
-| C-D | FAIL | 0.8 ms |
-| D-A | FAIL | 0.8 ms |
+| B-B | FAIL | 0.8 ms |
+| B-C | FAIL | 0.8 ms |
+| B-D | FAIL | 1.2 ms |
+| C-A | FAIL | 1.0 ms |
+| C-B | FAIL | 0.9 ms |
+| C-C | FAIL | 0.7 ms |
+| C-D | FAIL | 0.7 ms |
+| D-A | FAIL | 0.7 ms |
 | D-B | FAIL | 0.7 ms |
-| D-C | FAIL | 0.7 ms |
+| D-C | FAIL | 0.8 ms |
 | D-D | FAIL | 1.0 ms |
 
 </details>
@@ -257,24 +257,24 @@ Judged correct.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 'a'-'A' | FAIL | 0.8 ms |
-| ' a '-'A' | FAIL | 0.9 ms |
-| '\\tA\\n'-'A' | FAIL | 0.8 ms |
-| '  A'-'A' | FAIL | 0.9 ms |
+| ' a '-'A' | FAIL | 1.0 ms |
+| '\\tA\\n'-'A' | FAIL | 0.7 ms |
+| '  A'-'A' | FAIL | 0.7 ms |
 | 'A   '-'A' | FAIL | 0.7 ms |
-| 'b'-'B' | FAIL | 0.7 ms |
-| ' b '-'B' | FAIL | 0.8 ms |
-| '\\tB\\n'-'B' | FAIL | 0.7 ms |
-| '  B'-'B' | FAIL | 0.7 ms |
+| 'b'-'B' | FAIL | 0.8 ms |
+| ' b '-'B' | FAIL | 1.5 ms |
+| '\\tB\\n'-'B' | FAIL | 1.0 ms |
+| '  B'-'B' | FAIL | 0.8 ms |
 | 'B   '-'B' | FAIL | 0.7 ms |
-| 'c'-'C' | FAIL | 0.8 ms |
-| ' c '-'C' | FAIL | 0.7 ms |
-| '\\tC\\n'-'C' | FAIL | 0.7 ms |
-| '  C'-'C' | FAIL | 0.7 ms |
-| 'C   '-'C' | FAIL | 0.7 ms |
-| 'd'-'D' | FAIL | 0.7 ms |
-| ' d '-'D' | FAIL | 0.8 ms |
-| '\\tD\\n'-'D' | FAIL | 0.8 ms |
-| '  D'-'D' | FAIL | 0.8 ms |
+| 'c'-'C' | FAIL | 0.9 ms |
+| ' c '-'C' | FAIL | 1.0 ms |
+| '\\tC\\n'-'C' | FAIL | 1.0 ms |
+| '  C'-'C' | FAIL | 1.4 ms |
+| 'C   '-'C' | FAIL | 1.3 ms |
+| 'd'-'D' | FAIL | 0.8 ms |
+| ' d '-'D' | FAIL | 0.9 ms |
+| '\\tD\\n'-'D' | FAIL | 1.1 ms |
+| '  D'-'D' | FAIL | 0.9 ms |
 | 'D   '-'D' | FAIL | 0.8 ms |
 
 </details>
@@ -503,21 +503,21 @@ False without raising an exception.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| str:'' | FAIL | 1.0 ms |
+| str:'' | FAIL | 0.7 ms |
 | str:' ' | FAIL | 0.7 ms |
-| str:'X' | FAIL | 0.8 ms |
+| str:'X' | FAIL | 0.7 ms |
 | str:'AA' | FAIL | 0.7 ms |
-| str:'A!' | FAIL | 0.7 ms |
+| str:'A!' | FAIL | 0.8 ms |
 | str:'1' | FAIL | 1.1 ms |
-| str:'@' | FAIL | 0.8 ms |
-| str:'E' | FAIL | 0.8 ms |
+| str:'@' | FAIL | 0.7 ms |
+| str:'E' | FAIL | 0.7 ms |
 | str:'`' | FAIL | 0.7 ms |
 | str:'e' | FAIL | 0.7 ms |
-| NoneType: | FAIL | 0.8 ms |
-| int: | FAIL | 0.7 ms |
-| float: | FAIL | 0.8 ms |
+| NoneType: | FAIL | 0.7 ms |
+| int: | FAIL | 0.9 ms |
+| float: | FAIL | 1.3 ms |
 | bool: | FAIL | 0.7 ms |
-| list: | FAIL | 0.7 ms |
+| list: | FAIL | 0.9 ms |
 | dict: | FAIL | 0.7 ms |
 | bytes: | FAIL | 0.7 ms |
 | object: | FAIL | 0.7 ms |
@@ -727,8 +727,8 @@ The weight from the brief's table.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1 | FAIL | 0.7 ms |
-| medium-2 | FAIL | 0.8 ms |
+| easy-1 | FAIL | 0.8 ms |
+| medium-2 | FAIL | 0.7 ms |
 | hard-3 | FAIL | 0.7 ms |
 
 </details>
@@ -787,14 +787,14 @@ ValueError 'Unsupported difficulty'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 0.8 ms |
+| type-null | FAIL | 1.4 ms |
 | type-int | FAIL | 0.7 ms |
-| type-unhashable-list | FAIL | 0.7 ms |
+| type-unhashable-list | FAIL | 0.9 ms |
 | type-unhashable-dict | FAIL | 0.7 ms |
 | value-unknown | FAIL | 0.7 ms |
-| value-capitalised | FAIL | 0.7 ms |
-| value-empty | FAIL | 0.8 ms |
-| value-padded | FAIL | 0.8 ms |
+| value-capitalised | FAIL | 0.8 ms |
+| value-empty | FAIL | 1.0 ms |
+| value-padded | FAIL | 1.1 ms |
 
 </details>
 
@@ -902,12 +902,12 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| one-wrong | FAIL | 1.0 ms |
-| all-wrong | FAIL | 0.8 ms |
-| all-correct | FAIL | 0.8 ms |
-| only-last-medium | FAIL | 0.9 ms |
-| only-first-easy | FAIL | 1.0 ms |
-| only-hard | FAIL | 1.0 ms |
+| one-wrong | FAIL | 0.8 ms |
+| all-wrong | FAIL | 0.7 ms |
+| all-correct | FAIL | 0.7 ms |
+| only-last-medium | FAIL | 0.7 ms |
+| only-first-easy | FAIL | 0.8 ms |
+| only-hard | FAIL | 0.9 ms |
 
 </details>
 
@@ -994,8 +994,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy | FAIL | 0.8 ms |
-| medium | FAIL | 0.8 ms |
+| easy | FAIL | 1.3 ms |
+| medium | FAIL | 1.0 ms |
 | hard | FAIL | 0.8 ms |
 
 </details>
@@ -1053,10 +1053,10 @@ ValueError 'same number'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| one-answer-missing | FAIL | 1.1 ms |
+| one-answer-missing | FAIL | 0.9 ms |
 | one-answer-extra | FAIL | 0.8 ms |
 | no-answers | FAIL | 0.8 ms |
-| extra-for-one-question | FAIL | 0.8 ms |
+| extra-for-one-question | FAIL | 0.9 ms |
 
 </details>
 
@@ -1183,18 +1183,18 @@ The documented percentage.
 | --- | --- | ---: |
 | zero-of-one | FAIL | 0.8 ms |
 | full-of-one | FAIL | 0.8 ms |
-| brief-example | FAIL | 0.8 ms |
-| zero | FAIL | 0.9 ms |
-| full | FAIL | 1.0 ms |
-| third-rounds-down | FAIL | 0.8 ms |
-| two-thirds-rounds-up | FAIL | 0.8 ms |
+| brief-example | FAIL | 0.9 ms |
+| zero | FAIL | 1.0 ms |
+| full | FAIL | 0.9 ms |
+| third-rounds-down | FAIL | 0.9 ms |
+| two-thirds-rounds-up | FAIL | 1.2 ms |
 | half-12.5-rounds-up | FAIL | 0.8 ms |
-| half-37.5-rounds-up | FAIL | 0.9 ms |
-| half-62.5-rounds-up | FAIL | 0.9 ms |
-| half-87.5-rounds-up | FAIL | 1.0 ms |
-| half-0.5-rounds-up | FAIL | 1.0 ms |
-| half-99.5-rounds-up | FAIL | 0.8 ms |
-| just-below-half | FAIL | 0.8 ms |
+| half-37.5-rounds-up | FAIL | 0.8 ms |
+| half-62.5-rounds-up | FAIL | 1.2 ms |
+| half-87.5-rounds-up | FAIL | 0.9 ms |
+| half-0.5-rounds-up | FAIL | 1.1 ms |
+| half-99.5-rounds-up | FAIL | 1.1 ms |
+| just-below-half | FAIL | 1.1 ms |
 | 0.497-rounds-down | FAIL | 0.8 ms |
 | 99-percent | FAIL | 0.8 ms |
 | tiny-share | FAIL | 0.8 ms |
@@ -1405,9 +1405,9 @@ ValueError 'maximum score must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 1.0 ms |
-| -1 | FAIL | 0.7 ms |
-| -10 | FAIL | 2.0 ms |
+| 0 | FAIL | 1.1 ms |
+| -1 | FAIL | 0.8 ms |
+| -10 | FAIL | 2.4 ms |
 
 </details>
 

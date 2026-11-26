@@ -68,12 +68,15 @@ QUESTIONS: tuple[Question, ...] = (
 
 def is_correct_answer(answer: object, correct_answer: str) -> bool:
     """Return whether a string A-D answer matches, ignoring case and outer spaces."""
-    return answer == correct_answer
+    if not isinstance(answer, str):
+        return False
+    return answer.strip().upper() == correct_answer
 
 
 def calculate_score(results: Iterable[bool]) -> tuple[int, int]:
     """Return the number of correct answers and the number of questions."""
-    raise NotImplementedError("calculate_score is not implemented yet.")
+    results = tuple(results)
+    return sum(results), len(results)
 
 
 def play_quiz(

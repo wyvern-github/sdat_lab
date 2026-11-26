@@ -1,24 +1,24 @@
 # Test group: test_scoring_and_data
 
 Source: `stage_one/tests/test_scoring_and_data.py`  
-Run: 2026-11-26 23:54:57 CET (revision 5230e82 (working tree has uncommitted changes))
+Run: 2026-11-26 23:55:22 CET (revision 4dcbd9a (working tree has uncommitted changes))
 
 Scoring and question data: score counting and integrity of ``QUESTIONS``.
 
 Unit under test: ``quiz.calculate_score`` and the built-in ``quiz.QUESTIONS`` tuple. The tests cover the empty, single, and full-quiz boundaries of scoring and the structural rules of the project brief for the question data.
 
-**Status: FAIL** - 2 of 12 executions passed across 4 test cases. Not successful: test_calculate_score_counts_correct_and_total, test_calculate_score_accepts_a_one_shot_iterator.
+**Status: PASS** - 12 of 12 executions passed across 4 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 2 | 10 | 0 | 0 | 12 |
+| 12 | 0 | 0 | 0 | 12 |
 
-`###.................` 2/12 passed
+`####################` 12/12 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
-| [test_calculate_score_counts_correct_and_total](#test_calculate_score_counts_correct_and_total) | STATEMENT, BOUNDARY, EQUIVALENCE | 9 | FAIL |
-| [test_calculate_score_accepts_a_one_shot_iterator](#test_calculate_score_accepts_a_one_shot_iterator) | STATEMENT, EQUIVALENCE | 1 | FAIL |
+| [test_calculate_score_counts_correct_and_total](#test_calculate_score_counts_correct_and_total) | STATEMENT, BOUNDARY, EQUIVALENCE | 9 | PASS |
+| [test_calculate_score_accepts_a_one_shot_iterator](#test_calculate_score_accepts_a_one_shot_iterator) | STATEMENT, EQUIVALENCE | 1 | PASS |
 | [test_built_in_questions_meet_the_brief](#test_built_in_questions_meet_the_brief) | BOUNDARY, EQUIVALENCE | 1 | PASS |
 | [test_built_in_questions_are_unique_and_have_distinct_choices](#test_built_in_questions_are_unique_and_have_distinct_choices) | EQUIVALENCE | 1 | PASS |
 
@@ -26,7 +26,7 @@ Unit under test: ``quiz.calculate_score`` and the built-in ``quiz.QUESTIONS`` tu
 
 **Score is the number of correct answers and the total asked.**
 
-- Result: **FAIL** (0 passed, 9 failed, 0 errors, 0 skipped of 9)
+- Result: **PASS** (9 passed, 0 failed, 0 errors, 0 skipped of 9)
 - Coverage type: STATEMENT, BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -46,113 +46,23 @@ calculate_score returns (correct_count, total_count).
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty-quiz | FAIL | 1.5 ms |
-| one-correct | FAIL | 1.1 ms |
-| one-wrong | FAIL | 0.7 ms |
-| mixed-two | FAIL | 0.7 ms |
-| all-wrong | FAIL | 0.7 ms |
-| all-correct | FAIL | 0.7 ms |
-| alternating | FAIL | 0.7 ms |
-| last-only | FAIL | 0.8 ms |
-| first-only | FAIL | 0.7 ms |
+| empty-quiz | PASS | 0.7 ms |
+| one-correct | PASS | 0.6 ms |
+| one-wrong | PASS | 0.6 ms |
+| mixed-two | PASS | 0.7 ms |
+| all-wrong | PASS | 0.6 ms |
+| all-correct | PASS | 1.3 ms |
+| alternating | PASS | 0.7 ms |
+| last-only | PASS | 0.8 ms |
+| first-only | PASS | 0.6 ms |
 
 </details>
-
-Failure `empty-quiz`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `one-correct`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `one-wrong`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `mixed-two`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `all-wrong`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `all-correct`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `alternating`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `last-only`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
-
-Failure `first-only`:
-
-```text
-tests/test_scoring_and_data.py:39: in test_calculate_score_counts_correct_and_total
-    assert calculate_score(results) == expected
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
 
 ## test_calculate_score_accepts_a_one_shot_iterator
 
 **A generator of results is consumed exactly once.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -166,16 +76,6 @@ Why this test exists and what it covers:
 Expected result:
 
 The generator yields (2, 3) for True, False, True.
-
-Failure ``:
-
-```text
-tests/test_scoring_and_data.py:52: in test_calculate_score_accepts_a_one_shot_iterator
-    assert calculate_score(value for value in (True, False, True)) == (2, 3)
-quiz.py:76: in calculate_score
-    raise NotImplementedError("calculate_score is not implemented yet.")
-E   NotImplementedError: calculate_score is not implemented yet.
-```
 
 ## test_built_in_questions_meet_the_brief
 

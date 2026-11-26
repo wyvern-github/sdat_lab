@@ -1,15 +1,15 @@
 # Stage One - test report
 
 **Result: FAILED**  
-96 of 152 test executions passed (63.2%). 56 failed and 0 ended with an error.
+130 of 152 test executions passed (85.5%). 22 failed and 0 ended with an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:54:57 CET |
-| Git revision | 5230e82 (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:55:22 CET |
+| Git revision | 4dcbd9a (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 0.80 s |
+| Duration | 0.67 s |
 | Test cases (functions) | 19 |
 | Test executions (incl. parameter sets) | 152 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 96 | `#############.......` 63.2% |
-| FAIL | 56 | `#######.............` 36.8% |
+| PASS | 130 | `#################...` 85.5% |
+| FAIL | 22 | `###.................` 14.5% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -36,21 +36,21 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | File | Statements | Branches | MC/DC conditions |
 | --- | --- | --- | --- |
-| stage_one/quiz.py | 18/18 | 2/2 | 0/0 |
+| stage_one/quiz.py | 21/21 | 4/4 | 0/0 |
 
 ## Test groups
 
 | Group | Cases | Executions | Passed | Failed | Errors | Skipped | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [test_answer_checking](groups/test_answer_checking.md) | 5 | 118 | 94 | 24 | 0 | 0 | FAIL |
+| [test_answer_checking](groups/test_answer_checking.md) | 5 | 118 | 118 | 0 | 0 | 0 | PASS |
 | [test_quiz_flow](groups/test_quiz_flow.md) | 10 | 22 | 0 | 22 | 0 | 0 | FAIL |
-| [test_scoring_and_data](groups/test_scoring_and_data.md) | 4 | 12 | 2 | 10 | 0 | 0 | FAIL |
+| [test_scoring_and_data](groups/test_scoring_and_data.md) | 4 | 12 | 12 | 0 | 0 | 0 | PASS |
 
 Group descriptions:
 
-- **test_answer_checking**: 94 of 118 executions passed across 5 test cases. Not successful: test_case_and_surrounding_whitespace_are_ignored.
+- **test_answer_checking**: 118 of 118 executions passed across 5 test cases. All test cases in this group were successful.
 - **test_quiz_flow**: 0 of 22 executions passed across 10 test cases. Not successful: test_full_quiz_shows_choices_feedback_and_final_score, test_wrong_answer_reveals_the_correct_choice_for_every_label, test_empty_quiz_reports_zero_out_of_zero, test_single_question_quiz_is_the_smallest_non_empty_boundary, test_non_string_input_scores_wrong_and_is_asked_only_once, test_default_input_and_output_use_the_console, test_each_default_is_independent_of_the_other, test_main_returns_zero_after_a_completed_quiz, test_main_cancels_cleanly_when_input_ends_or_is_interrupted, test_module_runs_as_a_script.
-- **test_scoring_and_data**: 2 of 12 executions passed across 4 test cases. Not successful: test_calculate_score_counts_correct_and_total, test_calculate_score_accepts_a_one_shot_iterator.
+- **test_scoring_and_data**: 12 of 12 executions passed across 4 test cases. All test cases in this group were successful.
 
 ## Test cases by coverage technique
 
@@ -65,31 +65,6 @@ Group descriptions:
 
 ## Unsuccessful tests
 
-- `test_answer_checking::test_case_and_surrounding_whitespace_are_ignored`
-  - `'{lower}'-'A'`: failed
-  - `' {lower} '-'A'`: failed
-  - `'\\t{upper}\\n'-'A'`: failed
-  - `'  {upper}'-'A'`: failed
-  - `'{lower}   '-'A'`: failed
-  - `'\\n\\n{lower}\\r\\n'-'A'`: failed
-  - `'{lower}'-'B'`: failed
-  - `' {lower} '-'B'`: failed
-  - `'\\t{upper}\\n'-'B'`: failed
-  - `'  {upper}'-'B'`: failed
-  - `'{lower}   '-'B'`: failed
-  - `'\\n\\n{lower}\\r\\n'-'B'`: failed
-  - `'{lower}'-'C'`: failed
-  - `' {lower} '-'C'`: failed
-  - `'\\t{upper}\\n'-'C'`: failed
-  - `'  {upper}'-'C'`: failed
-  - `'{lower}   '-'C'`: failed
-  - `'\\n\\n{lower}\\r\\n'-'C'`: failed
-  - `'{lower}'-'D'`: failed
-  - `' {lower} '-'D'`: failed
-  - `'\\t{upper}\\n'-'D'`: failed
-  - `'  {upper}'-'D'`: failed
-  - `'{lower}   '-'D'`: failed
-  - `'\\n\\n{lower}\\r\\n'-'D'`: failed
 - `test_quiz_flow::test_full_quiz_shows_choices_feedback_and_final_score`
   - `no parameters`: failed
 - `test_quiz_flow::test_wrong_answer_reveals_the_correct_choice_for_every_label`
@@ -121,16 +96,4 @@ Group descriptions:
   - `EOFError`: failed
   - `KeyboardInterrupt`: failed
 - `test_quiz_flow::test_module_runs_as_a_script`
-  - `no parameters`: failed
-- `test_scoring_and_data::test_calculate_score_counts_correct_and_total`
-  - `empty-quiz`: failed
-  - `one-correct`: failed
-  - `one-wrong`: failed
-  - `mixed-two`: failed
-  - `all-wrong`: failed
-  - `all-correct`: failed
-  - `alternating`: failed
-  - `last-only`: failed
-  - `first-only`: failed
-- `test_scoring_and_data::test_calculate_score_accepts_a_one_shot_iterator`
   - `no parameters`: failed
