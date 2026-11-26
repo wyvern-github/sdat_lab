@@ -39,7 +39,9 @@ class RoundResult:
     @property
     def percentage(self) -> int:
         """Earned share of the maximum as a whole percent, rounding halves up."""
-        raise NotImplementedError("RoundResult.percentage is not implemented yet.")
+        return (self.earned_points * 200 + self.maximum_points) // (
+            2 * self.maximum_points
+        )
 
 
 def difficulty_weight(difficulty: str) -> int:
@@ -80,12 +82,43 @@ def weight_for_question(
     previous_record: AnswerRecord | None = None,
 ) -> int:
     """Return base weight plus at most one point based on the previous answer."""
-    raise NotImplementedError("weight_for_question is not implemented yet.")
+    base_weight = difficulty_weight(question.data["difficulty"])
+    if previous_record is None or (
+        previous_record.question.question_id != question.question_id
+    ):
+        return base_weight
+    if (
+        not previous_record.correct
+        or previous_record.elapsed_seconds >= SLOW_ANSWER_SECONDS
+    ):
+        return base_weight + 1
+    return base_weight
 
 
 def calculate_round_result(records: Sequence[AnswerRecord]) -> RoundResult:
     """Summarize response times and weighted results for one round."""
-    raise NotImplementedError("calculate_round_result is not implemented yet.")
+    if not records:
+        raise ValueError("A round must contain at least one answer.")
+    for record in records:
+        if not isfinite(record.elapsed_seconds) or record.elapsed_seconds < 0:
+            raise ValueError("Elapsed response time must be finite and non-negative.")
+        if record.weight <= 0:
+            raise ValueError("Question weight must be positive.")
+
+    average_response_time = sum(record.elapsed_seconds for record in records) / len(
+        records
+    )
+    correct_count = sum(record.correct for record in records)
+    earned_points = sum(record.weight for record in records if record.correct)
+    maximum_points = sum(record.weight for record in records)
+
+    return RoundResult(
+        records=tuple(records),
+        average_response_time=average_response_time,
+        correct_count=correct_count,
+        earned_points=earned_points,
+        maximum_points=maximum_points,
+    )
 
 
 def eligible_question_ids(round_result: RoundResult) -> set[int]:
