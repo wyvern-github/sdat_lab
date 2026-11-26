@@ -6,8 +6,15 @@ import random
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from math import isfinite
+from statistics import median
+from typing import Optional
 
-from question_loader import Question, SUPPORTED_DIFFICULTIES, SUPPORTED_TOPICS
+from question_loader import (
+    OPTION_LABELS,
+    Question,
+    SUPPORTED_DIFFICULTIES,
+    SUPPORTED_TOPICS,
+)
 
 
 WEIGHTS_BY_DIFFICULTY = {"easy": 1, "medium": 2, "hard": 3}
@@ -31,6 +38,13 @@ class AnswerRecord:
     weight: int
 
 
+def percent_of(part: int, whole: int) -> int:
+    """Return part/whole as a whole percent, rounding halves up (0 if empty)."""
+    if whole <= 0:
+        return 0
+    return (part * 200 + whole) // (2 * whole)
+
+
 @dataclass(frozen=True)
 class RoundResult:
     records: tuple[AnswerRecord, ...]
@@ -41,7 +55,7 @@ class RoundResult:
 
     @property
     def percentage(self) -> int:
-        return round(self.earned_points * 100 / self.maximum_points)
+        return percent_of(self.earned_points, self.maximum_points)
 
 
 @dataclass(frozen=True)
@@ -49,6 +63,31 @@ class TopicStatistics:
     topic: str
     correct_count: int
     incorrect_count: int
+    average_response_time: float = 0.0
+
+    @property
+    def total(self) -> int:
+        return self.correct_count + self.incorrect_count
+
+    @property
+    def accuracy_percent(self) -> int:
+        return percent_of(self.correct_count, self.total)
+
+
+@dataclass(frozen=True)
+class DifficultyStatistics:
+    difficulty: str
+    correct_count: int
+    incorrect_count: int
+    average_response_time: float = 0.0
+
+    @property
+    def total(self) -> int:
+        return self.correct_count + self.incorrect_count
+
+    @property
+    def accuracy_percent(self) -> int:
+        return percent_of(self.correct_count, self.total)
 
 
 @dataclass(frozen=True)
@@ -56,6 +95,50 @@ class RoundStatistics:
     round_number: int
     earned_points: int
     maximum_points: int
+    correct_count: int = 0
+    question_count: int = 0
+    average_response_time: float = 0.0
+
+    @property
+    def accuracy_percent(self) -> int:
+        return percent_of(self.correct_count, self.question_count)
+
+    @property
+    def weighted_percent(self) -> int:
+        return percent_of(self.earned_points, self.maximum_points)
+
+
+@dataclass(frozen=True)
+class AnswerSummary:
+    """One answer of the latest round, in the order it was given."""
+
+    number: int
+    question: str
+    topic: str
+    difficulty: str
+    correct: bool
+    elapsed_seconds: float
+    weight: int
+
+
+@dataclass(frozen=True)
+class MissedQuestion:
+    question: str
+    topic: str
+    difficulty: str
+    correct_answer: str
+    correct_text: str
+    miss_count: int
+    attempt_count: int
+
+
+@dataclass(frozen=True)
+class SlowQuestion:
+    question: str
+    topic: str
+    difficulty: str
+    average_seconds: float
+    attempt_count: int
 
 
 @dataclass(frozen=True)
@@ -67,10 +150,37 @@ class GameStatistics:
     average_response_time: float
     topic_results: tuple[TopicStatistics, ...]
     round_scores: tuple[RoundStatistics, ...]
+    difficulty_results: tuple[DifficultyStatistics, ...] = ()
+    median_response_time: float = 0.0
+    fastest_seconds: float = 0.0
+    slowest_seconds: float = 0.0
+    best_streak: int = 0
+    latest_round_answers: tuple[AnswerSummary, ...] = ()
+    missed_questions: tuple[MissedQuestion, ...] = ()
+    slowest_questions: tuple[SlowQuestion, ...] = ()
 
     @property
     def percentage(self) -> int:
-        return round(self.correct_count * 100 / self.total_questions)
+        return percent_of(self.correct_count, self.total_questions)
+
+    @property
+    def weighted_percentage(self) -> int:
+        return percent_of(self.earned_points, self.maximum_points)
+
+    @property
+    def accuracy_change(self) -> Optional[int]:
+        """Accuracy change in percentage points from the first to the last round."""
+        if len(self.round_scores) < 2:
+            return None
+        return self.round_scores[-1].accuracy_percent - self.round_scores[0].accuracy_percent
+
+    @property
+    def strongest_topic(self) -> TopicStatistics:
+        return max(self.topic_results, key=lambda result: result.accuracy_percent)
+
+    @property
+    def weakest_topic(self) -> TopicStatistics:
+        return min(self.topic_results, key=lambda result: result.accuracy_percent)
 
 
 def difficulty_weight(difficulty: str) -> int:
@@ -220,49 +330,140 @@ def _is_valid_elapsed_time(value: object) -> bool:
     )
 
 
+def _mean(values: Sequence[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
 def build_game_statistics(rounds: Sequence[RoundResult]) -> GameStatistics:
-    """Aggregate answer accuracy, response time, and weighted scores."""
+    """Aggregate accuracy, timing, streaks, and review data of all rounds."""
     if not rounds:
         raise ValueError("Final statistics require at least one completed round.")
 
-    topic_totals = {
-        topic: {"correct": 0, "incorrect": 0} for topic in SUPPORTED_TOPICS
-    }
-    all_records = []
-    round_scores = []
-    for round_number, result in enumerate(rounds, start=1):
-        for record in result.records:
-            topic_totals[record.question.data["topic"]][
-                "correct" if record.correct else "incorrect"
-            ] += 1
-            all_records.append(record)
-        round_scores.append(
-            RoundStatistics(
-                round_number=round_number,
-                earned_points=result.earned_points,
-                maximum_points=result.maximum_points,
-            )
-        )
+    all_records = [record for result in rounds for record in result.records]
+    elapsed_all = [record.elapsed_seconds for record in all_records]
 
     topic_results = tuple(
-        TopicStatistics(
-            topic=topic,
-            correct_count=topic_totals[topic]["correct"],
-            incorrect_count=topic_totals[topic]["incorrect"],
+        _topic_statistics(topic, all_records) for topic in SUPPORTED_TOPICS
+    )
+    difficulty_results = tuple(
+        _difficulty_statistics(difficulty, all_records)
+        for difficulty in SUPPORTED_DIFFICULTIES
+    )
+    round_scores = tuple(
+        RoundStatistics(
+            round_number=round_number,
+            earned_points=result.earned_points,
+            maximum_points=result.maximum_points,
+            correct_count=result.correct_count,
+            question_count=len(result.records),
+            average_response_time=result.average_response_time,
         )
-        for topic in SUPPORTED_TOPICS
+        for round_number, result in enumerate(rounds, start=1)
+    )
+    latest_round_answers = tuple(
+        AnswerSummary(
+            number=number,
+            question=record.question.data["question"],
+            topic=record.question.data["topic"],
+            difficulty=record.question.data["difficulty"],
+            correct=record.correct,
+            elapsed_seconds=record.elapsed_seconds,
+            weight=record.weight,
+        )
+        for number, record in enumerate(rounds[-1].records, start=1)
     )
     return GameStatistics(
         total_questions=len(all_records),
         correct_count=sum(record.correct for record in all_records),
         earned_points=sum(result.earned_points for result in rounds),
         maximum_points=sum(result.maximum_points for result in rounds),
-        average_response_time=(
-            sum(record.elapsed_seconds for record in all_records) / len(all_records)
-        ),
+        average_response_time=_mean(elapsed_all),
         topic_results=topic_results,
-        round_scores=tuple(round_scores),
+        round_scores=round_scores,
+        difficulty_results=difficulty_results,
+        median_response_time=median(elapsed_all),
+        fastest_seconds=min(elapsed_all),
+        slowest_seconds=max(elapsed_all),
+        best_streak=_longest_streak(all_records),
+        latest_round_answers=latest_round_answers,
+        missed_questions=_missed_questions(all_records),
+        slowest_questions=_slowest_questions(all_records),
     )
+
+
+def _topic_statistics(topic: str, records: Sequence[AnswerRecord]) -> TopicStatistics:
+    selected = [r for r in records if r.question.data["topic"] == topic]
+    return TopicStatistics(
+        topic=topic,
+        correct_count=sum(r.correct for r in selected),
+        incorrect_count=sum(not r.correct for r in selected),
+        average_response_time=_mean([r.elapsed_seconds for r in selected]),
+    )
+
+
+def _difficulty_statistics(
+    difficulty: str, records: Sequence[AnswerRecord]
+) -> DifficultyStatistics:
+    selected = [r for r in records if r.question.data["difficulty"] == difficulty]
+    return DifficultyStatistics(
+        difficulty=difficulty,
+        correct_count=sum(r.correct for r in selected),
+        incorrect_count=sum(not r.correct for r in selected),
+        average_response_time=_mean([r.elapsed_seconds for r in selected]),
+    )
+
+
+def _longest_streak(records: Sequence[AnswerRecord]) -> int:
+    best = current = 0
+    for record in records:
+        current = current + 1 if record.correct else 0
+        best = max(best, current)
+    return best
+
+
+def _missed_questions(records: Sequence[AnswerRecord]) -> tuple[MissedQuestion, ...]:
+    by_question: dict[int, list[AnswerRecord]] = {}
+    for record in records:
+        by_question.setdefault(record.question.question_id, []).append(record)
+    missed = []
+    for attempts in by_question.values():
+        misses = sum(not attempt.correct for attempt in attempts)
+        if misses == 0:
+            continue
+        data = attempts[0].question.data
+        label = data["correct_answer"]
+        missed.append(
+            MissedQuestion(
+                question=data["question"],
+                topic=data["topic"],
+                difficulty=data["difficulty"],
+                correct_answer=label,
+                correct_text=data["options"][label],
+                miss_count=misses,
+                attempt_count=len(attempts),
+            )
+        )
+    return tuple(sorted(missed, key=lambda item: (-item.miss_count, item.question)))
+
+
+def _slowest_questions(
+    records: Sequence[AnswerRecord], limit: int = 5
+) -> tuple[SlowQuestion, ...]:
+    by_question: dict[int, list[AnswerRecord]] = {}
+    for record in records:
+        by_question.setdefault(record.question.question_id, []).append(record)
+    slow = [
+        SlowQuestion(
+            question=attempts[0].question.data["question"],
+            topic=attempts[0].question.data["topic"],
+            difficulty=attempts[0].question.data["difficulty"],
+            average_seconds=_mean([a.elapsed_seconds for a in attempts]),
+            attempt_count=len(attempts),
+        )
+        for attempts in by_question.values()
+    ]
+    slow.sort(key=lambda item: (-item.average_seconds, item.question))
+    return tuple(slow[:limit])
 
 
 class QuizEngine:
@@ -281,7 +482,7 @@ class QuizEngine:
         self._round_questions: tuple[QuestionItem, ...] = ()
         self._records: list[AnswerRecord] = []
         self._round_results: list[RoundResult] = []
-        self._previous_round: RoundResult | None = None
+        self._previous_records: dict[int, AnswerRecord] = {}
         self._active = False
 
     @property
@@ -294,7 +495,7 @@ class QuizEngine:
 
     @property
     def current_question(self) -> QuestionItem | None:
-        if not self._active or len(self._records) >= len(self._round_questions):
+        if not self._active:
             return None
         return self._round_questions[len(self._records)]
 
@@ -315,6 +516,28 @@ class QuizEngine:
     @property
     def question_pool(self) -> tuple[QuestionItem, ...]:
         return self._question_pool
+
+    @property
+    def current_weight(self) -> Optional[int]:
+        """Points the current question is worth (None when there is none)."""
+        question = self.current_question
+        if question is None:
+            return None
+        return weight_for_question(
+            question, self._previous_records.get(question.question_id)
+        )
+
+    @property
+    def current_records(self) -> tuple[AnswerRecord, ...]:
+        """Answers recorded so far in the active round."""
+        return tuple(self._records)
+
+    @property
+    def round_points(self) -> tuple[int, int]:
+        """Earned and attempted points of the answers given in this round."""
+        earned = sum(record.weight for record in self._records if record.correct)
+        attempted = sum(record.weight for record in self._records)
+        return earned, attempted
 
     def start_round(self) -> tuple[QuestionItem, ...]:
         """Start the initial round; later rounds use continue_round."""
@@ -339,25 +562,17 @@ class QuizEngine:
 
         selected_answer = (
             answer.strip().upper()
-            if isinstance(answer, str) and answer.strip().upper() in ("A", "B", "C", "D")
+            if isinstance(answer, str) and answer.strip().upper() in OPTION_LABELS
             else None
         )
         correct = selected_answer == question.data["correct_answer"]
-        previous_records = (
-            {
-                record.question.question_id: record
-                for record in self._previous_round.records
-            }
-            if self._previous_round is not None
-            else {}
-        )
         record = AnswerRecord(
             question=question,
             selected_answer=selected_answer,
             correct=correct,
             elapsed_seconds=elapsed_seconds,
             weight=weight_for_question(
-                question, previous_records.get(question.question_id)
+                question, self._previous_records.get(question.question_id)
             ),
         )
         self._records.append(record)
@@ -371,7 +586,10 @@ class QuizEngine:
         """Repeat the selected 24-question session with adaptive scoring."""
         if self._active or not self._round_results:
             raise RuntimeError("A completed round is required before continuing.")
-        self._previous_round = self._round_results[-1]
+        self._previous_records = {
+            record.question.question_id: record
+            for record in self._round_results[-1].records
+        }
         return self._begin_round()
 
     def final_statistics(self) -> GameStatistics:

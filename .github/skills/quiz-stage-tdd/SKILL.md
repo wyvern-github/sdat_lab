@@ -44,6 +44,13 @@ or remove a test merely to make a failing implementation pass.
   Qt; use `PyQt6.QtTest.QTest` and an offscreen Qt platform for widget flow,
   chart data/rendering, and control visibility.
 
+Every test needs the structured docstring (`Title`, `Situation`, `Coverage`,
+`Detail`, `Expected`) from `TESTING_GUIDE.md`, tagged with the techniques it
+applies (`STATEMENT`, `BRANCH`, `MCDC`, `BOUNDARY`, `EQUIVALENCE`,
+`INTEGRATION`). The run enforces 100% statement, branch, and MC/DC coverage, so
+add an independence pair for each condition of a compound decision and test
+every limit below, on, and above.
+
 Prefer direct tests of pure logic. For interaction tests, inject input/output
 and assert questions are presented once with the required feedback. For loader
 errors, assert the specific failure rather than accepting any exception.
@@ -67,8 +74,9 @@ cd stage_four
 .venv/bin/python -m pytest -q tests/test_quiz_engine.py
 ```
 
-Before finishing, run the complete target-stage suite and report any
-requirements that remain unmet. When changing `quiz_questions.json`, run
+`run_tests.sh` also regenerates `test_reports/<stage>/` (Markdown, HTML, PDF).
+Before finishing, run the complete target-stage suite, check the coverage
+summary, and report any requirements that remain unmet. When changing `quiz_questions.json`, run
 Stage Two and Stage Three regression suites as well. Do not claim a behavior is
 verified unless its test or other direct validation was run.
 

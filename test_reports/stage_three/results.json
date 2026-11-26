@@ -1,0 +1,17 @@
+{
+  "stage_id": "stage_three",
+  "title": "Stage Three",
+  "generated_at": "2026-11-26 13:08:13 CET",
+  "git_revision": "de23c6a (working tree has uncommitted changes)",
+  "verdict": "PASSED",
+  "tests": 283,
+  "test_functions": 73,
+  "passed": 283,
+  "failed": 0,
+  "error": 0,
+  "skipped": 0,
+  "statement_coverage": 100.0,
+  "branch_coverage": 100.0,
+  "mcdc_coverage": 100.0,
+  "duration_seconds": 0.98
+}

@@ -9,7 +9,11 @@ applyTo: "**/*.py"
   clarity. Keep pure quiz rules separate from file, terminal, clock, and random
   number operations.
 - Add or update a focused test before changing behavior. Keep tests beside
-  their stage in that stage's `tests/` directory.
+  their stage in that stage's `tests/` directory. Give every test the
+  structured docstring described in `TESTING_GUIDE.md` (`Title`, `Situation`,
+  `Coverage`, `Detail`, `Expected`) and keep statement, branch, and MC/DC
+  coverage at 100% (each condition of an `and`/`or` decision needs an
+  independence pair; use `x if y is None else y` instead of `y or x`).
 - Use pytest and the existing stage test runner. Use `tmp_path` for file
   fixtures and mocks or injected functions for input/output.
 - Inject or control time and shuffling in Stage 3 and Stage 4 engine tests;
@@ -23,9 +27,11 @@ applyTo: "**/*.py"
   highlight, and color only the selected answer dark green/red by correctness.
   Keep the radio indicator visible and reserve feedback space so the question
   and choices do not move. Fit long question text without shifting the answer
-  area, and keep statistics controls in view. Test UI interaction with
-  `PyQt6.QtTest.QTest` on Qt's offscreen platform; assert chart data and
-  accessible/text labels rather than pixel-perfect images.
+  area, and keep statistics controls in view (900x700 minimum; the statistics
+  tabs scroll). The window also accepts A-D to answer and Enter/N for the next
+  question. Test UI interaction with `PyQt6.QtTest.QTest` on Qt's offscreen
+  platform; assert chart data and accessible/text labels rather than
+  pixel-perfect images.
 - Stage 4 uses the Python 3.9-compatible `PyQt6==6.7.1` and
   `PyQt6-Charts==6.7.0`; use `stage_four/setup_venv.sh` and
   `stage_four/run_tests.sh` instead of adding Qt dependencies to another stage.

@@ -153,9 +153,14 @@ def play_game(
         if not _ask_to_replay(input_fn, output_fn):
             return tuple(results)
 
+        previous_size = len(question_pool)
         question_pool = update_question_pool(question_pool, result)
         if len(question_pool) < MINIMUM_QUESTION_COUNT:
             raise RuntimeError("Question pool fell below the five-question minimum.")
+        output_fn(
+            f"Retired {previous_size - len(question_pool)} question(s); "
+            f"{len(question_pool)} remain for the next round."
+        )
         previous_round = result
         round_number += 1
 
@@ -168,7 +173,11 @@ def main() -> int:
         print(f"Error loading quiz questions: {error}", file=sys.stderr)
         return 1
 
-    play_game(questions)
+    try:
+        play_game(questions)
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
     return 0
 
 

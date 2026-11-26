@@ -16,7 +16,9 @@
   selected answer dark green/red with white text based on correctness. Keep
   the radio indicator visible and reserve feedback space so the question and
   choices do not move. Fit long questions in their centered area and keep
-  statistics controls visible at the minimum window size.
+  statistics controls visible at the minimum window size (900x700; the
+  default is 1100x800 and the statistics tabs scroll). Answers can also be given
+  with the keys A-D and the next question opened with Enter or N.
 - The Stage Four scope and approved six-topic/24-question session are recorded
   in `plans/03-stage-four.md`; the shared question-bank schema is described in
   `stage_four/README.md`.
@@ -36,7 +38,17 @@
   interaction boundary.
 - Use the existing per-stage test setup and test runner. The current
   environments use pytest; avoid adding runtime dependencies unless a
-  requirement calls for them.
+  requirement calls for them. Test tooling (`coverage`, `reportlab`) is listed
+  in each stage's `requirements.txt` and implemented once in `qa_tools/`.
+- Every test function needs the structured docstring (`Title`, `Situation`,
+  `Coverage`, `Detail`, `Expected`; see `TESTING_GUIDE.md`); the test run
+  rejects undocumented tests. Keep 100% statement, branch, and MC/DC coverage:
+  give each condition of a compound decision an independence pair, test limits
+  below, on, and above, and use `x if y is None else y` rather than `y or x`
+  for defaults.
+- A stage's `run_tests.sh` is its single start script: it runs all tests and
+  regenerates `test_reports/<stage>/` (Markdown, HTML, PDF). After behavior
+  changes, rerun it so the committed reports match the code.
 - Keep code compatible with Python 3.9, the available environment. Stage Four
   pins `PyQt6==6.7.1` and `PyQt6-Charts==6.7.0`; install and test it through
   its stage scripts.
@@ -69,6 +81,8 @@ bash stage_three/run_tests.sh
 bash stage_four/setup_venv.sh
 bash stage_four/run_tests.sh
 bash stage_four/run_quiz.sh
+
+bash run_all_tests.sh   # every stage, all reports
 ```
 
 Read `TESTING_GUIDE.md` and the README beside each stage's tests for test

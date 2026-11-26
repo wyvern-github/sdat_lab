@@ -38,7 +38,10 @@ class RoundResult:
 
     @property
     def percentage(self) -> int:
-        return round(self.earned_points * 100 / self.maximum_points)
+        """Earned share of the maximum as a whole percent, rounding halves up."""
+        return (self.earned_points * 200 + self.maximum_points) // (
+            2 * self.maximum_points
+        )
 
 
 def difficulty_weight(difficulty: str) -> int:

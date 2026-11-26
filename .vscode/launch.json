@@ -6,7 +6,7 @@
       "type": "debugpy",
       "request": "launch",
       "module": "pytest",
-      "args": ["-q", "tests/test_quiz.py"],
+      "args": ["-q", "tests"],
       "cwd": "${workspaceFolder}/stage_one",
       "console": "integratedTerminal"
     }

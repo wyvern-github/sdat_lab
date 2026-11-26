@@ -114,5 +114,15 @@ def play_quiz(
     return score, total
 
 
+def main() -> int:
+    """Play the built-in quiz; end cleanly if input is closed or interrupted."""
+    try:
+        play_quiz()
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
+    return 0
+
+
 if __name__ == "__main__":
-    play_quiz()
+    raise SystemExit(main())

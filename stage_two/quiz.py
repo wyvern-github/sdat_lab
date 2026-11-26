@@ -31,17 +31,16 @@ def is_correct_answer(answer: object, correct_answer: str) -> bool:
 
 def difficulty_weight(difficulty: str) -> int:
     """Return the Stage Two weight for a supported difficulty."""
-    try:
-        return WEIGHTS_BY_DIFFICULTY[difficulty]
-    except KeyError as error:
-        raise ValueError(f"Unsupported difficulty: {difficulty!r}.") from error
+    if not isinstance(difficulty, str) or difficulty not in WEIGHTS_BY_DIFFICULTY:
+        raise ValueError(f"Unsupported difficulty: {difficulty!r}.")
+    return WEIGHTS_BY_DIFFICULTY[difficulty]
 
 
 def calculate_percentage(earned_points: int, maximum_points: int) -> int:
-    """Return the earned score as a percentage rounded to a whole number."""
+    """Return the earned score as a percentage, rounding halves up."""
     if maximum_points <= 0:
         raise ValueError("The maximum score must be positive.")
-    return round(earned_points * 100 / maximum_points)
+    return (earned_points * 200 + maximum_points) // (2 * maximum_points)
 
 
 def calculate_score(
@@ -125,7 +124,11 @@ def main() -> int:
         print(f"Error loading quiz questions: {error}", file=sys.stderr)
         return 1
 
-    play_quiz(questions)
+    try:
+        play_quiz(questions)
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
     return 0
 
 
