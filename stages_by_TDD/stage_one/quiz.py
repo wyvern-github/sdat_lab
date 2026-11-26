@@ -12,12 +12,63 @@ class Question(TypedDict):
     correct_answer: str
 
 
-QUESTIONS: tuple[Question, ...] = ()
+QUESTIONS: tuple[Question, ...] = (
+    {
+        "question": "Which Python keyword defines a function?",
+        "options": {
+            "A": "func",
+            "B": "def",
+            "C": "function",
+            "D": "define",
+        },
+        "correct_answer": "B",
+    },
+    {
+        "question": "Which data type stores key-value pairs in Python?",
+        "options": {
+            "A": "list",
+            "B": "tuple",
+            "C": "dictionary",
+            "D": "string",
+        },
+        "correct_answer": "C",
+    },
+    {
+        "question": "Which operator checks whether two values are equal?",
+        "options": {
+            "A": "=",
+            "B": "!=",
+            "C": "is",
+            "D": "==",
+        },
+        "correct_answer": "D",
+    },
+    {
+        "question": "Which list method adds an item to the end of a list?",
+        "options": {
+            "A": "append()",
+            "B": "add()",
+            "C": "push()",
+            "D": "insert_end()",
+        },
+        "correct_answer": "A",
+    },
+    {
+        "question": "What does len('quiz') return?",
+        "options": {
+            "A": "3",
+            "B": "4",
+            "C": "5",
+            "D": "An error",
+        },
+        "correct_answer": "B",
+    },
+)
 
 
 def is_correct_answer(answer: object, correct_answer: str) -> bool:
     """Return whether a string A-D answer matches, ignoring case and outer spaces."""
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
+    return answer == correct_answer
 
 
 def calculate_score(results: Iterable[bool]) -> tuple[int, int]:

@@ -1,15 +1,15 @@
 # Stage One - test report
 
 **Result: FAILED**  
-1 of 152 test executions passed (0.7%). 151 failed and 0 ended with an error.
+96 of 152 test executions passed (63.2%). 56 failed and 0 ended with an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:54:27 CET |
-| Git revision | f29345b |
+| Generated | 2026-11-26 23:54:57 CET |
+| Git revision | 5230e82 (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 1.24 s |
+| Duration | 0.80 s |
 | Test cases (functions) | 19 |
 | Test executions (incl. parameter sets) | 152 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 1 | `....................` 0.7% |
-| FAIL | 151 | `####################` 99.3% |
+| PASS | 96 | `#############.......` 63.2% |
+| FAIL | 56 | `#######.............` 36.8% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -42,15 +42,15 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | Group | Cases | Executions | Passed | Failed | Errors | Skipped | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [test_answer_checking](groups/test_answer_checking.md) | 5 | 118 | 0 | 118 | 0 | 0 | FAIL |
+| [test_answer_checking](groups/test_answer_checking.md) | 5 | 118 | 94 | 24 | 0 | 0 | FAIL |
 | [test_quiz_flow](groups/test_quiz_flow.md) | 10 | 22 | 0 | 22 | 0 | 0 | FAIL |
-| [test_scoring_and_data](groups/test_scoring_and_data.md) | 4 | 12 | 1 | 11 | 0 | 0 | FAIL |
+| [test_scoring_and_data](groups/test_scoring_and_data.md) | 4 | 12 | 2 | 10 | 0 | 0 | FAIL |
 
 Group descriptions:
 
-- **test_answer_checking**: 0 of 118 executions passed across 5 test cases. Not successful: test_every_label_is_matched_against_every_correct_label, test_case_and_surrounding_whitespace_are_ignored, test_malformed_text_is_never_correct, test_characters_adjacent_to_the_label_range_are_rejected, test_non_string_answers_are_incorrect_without_exception.
+- **test_answer_checking**: 94 of 118 executions passed across 5 test cases. Not successful: test_case_and_surrounding_whitespace_are_ignored.
 - **test_quiz_flow**: 0 of 22 executions passed across 10 test cases. Not successful: test_full_quiz_shows_choices_feedback_and_final_score, test_wrong_answer_reveals_the_correct_choice_for_every_label, test_empty_quiz_reports_zero_out_of_zero, test_single_question_quiz_is_the_smallest_non_empty_boundary, test_non_string_input_scores_wrong_and_is_asked_only_once, test_default_input_and_output_use_the_console, test_each_default_is_independent_of_the_other, test_main_returns_zero_after_a_completed_quiz, test_main_cancels_cleanly_when_input_ends_or_is_interrupted, test_module_runs_as_a_script.
-- **test_scoring_and_data**: 1 of 12 executions passed across 4 test cases. Not successful: test_calculate_score_counts_correct_and_total, test_calculate_score_accepts_a_one_shot_iterator, test_built_in_questions_meet_the_brief.
+- **test_scoring_and_data**: 2 of 12 executions passed across 4 test cases. Not successful: test_calculate_score_counts_correct_and_total, test_calculate_score_accepts_a_one_shot_iterator.
 
 ## Test cases by coverage technique
 
@@ -65,23 +65,6 @@ Group descriptions:
 
 ## Unsuccessful tests
 
-- `test_answer_checking::test_every_label_is_matched_against_every_correct_label`
-  - `A-A`: failed
-  - `A-B`: failed
-  - `A-C`: failed
-  - `A-D`: failed
-  - `B-A`: failed
-  - `B-B`: failed
-  - `B-C`: failed
-  - `B-D`: failed
-  - `C-A`: failed
-  - `C-B`: failed
-  - `C-C`: failed
-  - `C-D`: failed
-  - `D-A`: failed
-  - `D-B`: failed
-  - `D-C`: failed
-  - `D-D`: failed
 - `test_answer_checking::test_case_and_surrounding_whitespace_are_ignored`
   - `'{lower}'-'A'`: failed
   - `' {lower} '-'A'`: failed
@@ -107,87 +90,6 @@ Group descriptions:
   - `'  {upper}'-'D'`: failed
   - `'{lower}   '-'D'`: failed
   - `'\\n\\n{lower}\\r\\n'-'D'`: failed
-- `test_answer_checking::test_malformed_text_is_never_correct`
-  - `''-A`: failed
-  - `''-B`: failed
-  - `''-C`: failed
-  - `''-D`: failed
-  - `' '-A`: failed
-  - `' '-B`: failed
-  - `' '-C`: failed
-  - `' '-D`: failed
-  - `'\\t\\n'-A`: failed
-  - `'\\t\\n'-B`: failed
-  - `'\\t\\n'-C`: failed
-  - `'\\t\\n'-D`: failed
-  - `'X'-A`: failed
-  - `'X'-B`: failed
-  - `'X'-C`: failed
-  - `'X'-D`: failed
-  - `'AA'-A`: failed
-  - `'AA'-B`: failed
-  - `'AA'-C`: failed
-  - `'AA'-D`: failed
-  - `'A B'-A`: failed
-  - `'A B'-B`: failed
-  - `'A B'-C`: failed
-  - `'A B'-D`: failed
-  - `'A!'-A`: failed
-  - `'A!'-B`: failed
-  - `'A!'-C`: failed
-  - `'A!'-D`: failed
-  - `'1'-A`: failed
-  - `'1'-B`: failed
-  - `'1'-C`: failed
-  - `'1'-D`: failed
-  - `'AB'-A`: failed
-  - `'AB'-B`: failed
-  - `'AB'-C`: failed
-  - `'AB'-D`: failed
-  - `'ab'-A`: failed
-  - `'ab'-B`: failed
-  - `'ab'-C`: failed
-  - `'ab'-D`: failed
-  - `'a.'-A`: failed
-  - `'a.'-B`: failed
-  - `'a.'-C`: failed
-  - `'a.'-D`: failed
-  - `'(a)'-A`: failed
-  - `'(a)'-B`: failed
-  - `'(a)'-C`: failed
-  - `'(a)'-D`: failed
-  - `'\uff41'-A`: failed
-  - `'\uff41'-B`: failed
-  - `'\uff41'-C`: failed
-  - `'\uff41'-D`: failed
-  - `'\uff21'-A`: failed
-  - `'\uff21'-B`: failed
-  - `'\uff21'-C`: failed
-  - `'\uff21'-D`: failed
-  - `'\xe9'-A`: failed
-  - `'\xe9'-B`: failed
-  - `'\xe9'-C`: failed
-  - `'\xe9'-D`: failed
-- `test_answer_checking::test_characters_adjacent_to_the_label_range_are_rejected`
-  - `@`: failed
-  - `E`: failed
-  - ```: failed
-  - `e`: failed
-  - `Z`: failed
-  - `[`: failed
-  - `/`: failed
-- `test_answer_checking::test_non_string_answers_are_incorrect_without_exception`
-  - `none`: failed
-  - `integer`: failed
-  - `zero`: failed
-  - `float`: failed
-  - `boolean`: failed
-  - `list`: failed
-  - `list-with-label`: failed
-  - `dict`: failed
-  - `tuple`: failed
-  - `bytes`: failed
-  - `object`: failed
 - `test_quiz_flow::test_full_quiz_shows_choices_feedback_and_final_score`
   - `no parameters`: failed
 - `test_quiz_flow::test_wrong_answer_reveals_the_correct_choice_for_every_label`
@@ -231,6 +133,4 @@ Group descriptions:
   - `last-only`: failed
   - `first-only`: failed
 - `test_scoring_and_data::test_calculate_score_accepts_a_one_shot_iterator`
-  - `no parameters`: failed
-- `test_scoring_and_data::test_built_in_questions_meet_the_brief`
   - `no parameters`: failed

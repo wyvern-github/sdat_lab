@@ -1,7 +1,7 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-26 23:54:48 CET (revision f29345b)
+Run: 2026-11-26 23:55:19 CET (revision 5230e82 (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
@@ -404,8 +404,8 @@ Tick interval 1.0 for 12 answers and 2.0 for 13.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12-questions | FAIL | 1.0 ms |
-| 13-questions | FAIL | 0.9 ms |
+| 12-questions | FAIL | 0.9 ms |
+| 13-questions | FAIL | 1.0 ms |
 
 </details>
 
@@ -703,8 +703,8 @@ A non-null image containing at least two distinct pixel colours.
 | overview | ERROR | 0.6 ms |
 | topics | ERROR | 0.7 ms |
 | timing | ERROR | 0.7 ms |
-| rounds | ERROR | 0.7 ms |
-| review | ERROR | 2.2 ms |
+| rounds | ERROR | 0.6 ms |
+| review | ERROR | 2.0 ms |
 
 </details>
 

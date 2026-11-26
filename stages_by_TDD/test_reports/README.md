@@ -4,7 +4,7 @@ Generated automatically by each stage's `run_tests.sh`. Every run rewrites that 
 
 | Stage | Result | Passed | Failed/errors | Statement | Branch | MC/DC | Generated | Full report |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| [Stage One](stage_one/README.md) | FAILED | 1/152 | 151 | 100.0% | 100.0% | 100.0% | 2026-11-26 23:54:27 CET | [HTML](stage_one/stage_one_test_report.html) / [PDF](stage_one/stage_one_test_report.pdf) |
-| [Stage Two](stage_two/README.md) | FAILED | 0/215 | 215 | 100.0% | 100.0% | 100.0% | 2026-11-26 23:54:31 CET | [HTML](stage_two/stage_two_test_report.html) / [PDF](stage_two/stage_two_test_report.pdf) |
-| [Stage Three](stage_three/README.md) | FAILED | 0/283 | 283 | 93.6% | 100.0% | 100.0% | 2026-11-26 23:54:37 CET | [HTML](stage_three/stage_three_test_report.html) / [PDF](stage_three/stage_three_test_report.pdf) |
-| [Stage Four](stage_four/README.md) | FAILED | 0/296 | 296 | 79.3% | 100.0% | 100.0% | 2026-11-26 23:54:48 CET | [HTML](stage_four/stage_four_test_report.html) / [PDF](stage_four/stage_four_test_report.pdf) |
+| [Stage One](stage_one/README.md) | FAILED | 96/152 | 56 | 100.0% | 100.0% | 100.0% | 2026-11-26 23:54:57 CET | [HTML](stage_one/stage_one_test_report.html) / [PDF](stage_one/stage_one_test_report.pdf) |
+| [Stage Two](stage_two/README.md) | FAILED | 0/215 | 215 | 100.0% | 100.0% | 100.0% | 2026-11-26 23:55:01 CET | [HTML](stage_two/stage_two_test_report.html) / [PDF](stage_two/stage_two_test_report.pdf) |
+| [Stage Three](stage_three/README.md) | FAILED | 0/283 | 283 | 93.6% | 100.0% | 100.0% | 2026-11-26 23:55:08 CET | [HTML](stage_three/stage_three_test_report.html) / [PDF](stage_three/stage_three_test_report.pdf) |
+| [Stage Four](stage_four/README.md) | FAILED | 0/296 | 296 | 79.3% | 100.0% | 100.0% | 2026-11-26 23:55:19 CET | [HTML](stage_four/stage_four_test_report.html) / [PDF](stage_four/stage_four_test_report.pdf) |

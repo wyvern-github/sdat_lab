@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_three/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:54:37 CET (revision f29345b)
+Run: 2026-11-26 23:55:08 CET (revision 5230e82 (working tree has uncommitted changes))
 
 Game flow: rounds, timing, replay prompt, pool updates, and entry point.
 
@@ -70,21 +70,21 @@ Correct exactly when the labels are identical.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | A-A | FAIL | 0.8 ms |
-| A-B | FAIL | 0.8 ms |
-| A-C | FAIL | 0.8 ms |
-| A-D | FAIL | 0.8 ms |
-| B-A | FAIL | 0.8 ms |
-| B-B | FAIL | 0.7 ms |
-| B-C | FAIL | 0.7 ms |
+| A-B | FAIL | 0.7 ms |
+| A-C | FAIL | 0.7 ms |
+| A-D | FAIL | 0.7 ms |
+| B-A | FAIL | 0.9 ms |
+| B-B | FAIL | 0.8 ms |
+| B-C | FAIL | 0.9 ms |
 | B-D | FAIL | 0.7 ms |
-| C-A | FAIL | 0.8 ms |
-| C-B | FAIL | 1.1 ms |
-| C-C | FAIL | 0.9 ms |
-| C-D | FAIL | 1.0 ms |
+| C-A | FAIL | 0.9 ms |
+| C-B | FAIL | 0.8 ms |
+| C-C | FAIL | 0.8 ms |
+| C-D | FAIL | 0.8 ms |
 | D-A | FAIL | 0.8 ms |
 | D-B | FAIL | 0.9 ms |
-| D-C | FAIL | 0.9 ms |
-| D-D | FAIL | 0.9 ms |
+| D-C | FAIL | 0.8 ms |
+| D-D | FAIL | 0.8 ms |
 
 </details>
 
@@ -271,11 +271,11 @@ Judged correct for correct label B.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| ' b ' | FAIL | 0.7 ms |
+| ' b ' | FAIL | 0.8 ms |
 | 'b' | FAIL | 0.7 ms |
 | '\\tB\\n' | FAIL | 0.7 ms |
-| '  B' | FAIL | 1.1 ms |
-| 'B   ' | FAIL | 0.7 ms |
+| '  B' | FAIL | 0.7 ms |
+| 'B   ' | FAIL | 0.8 ms |
 
 </details>
 
@@ -352,22 +352,22 @@ False, with no exception.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| str:'' | FAIL | 0.8 ms |
-| str:' ' | FAIL | 0.7 ms |
-| str:'X' | FAIL | 0.7 ms |
+| str:'' | FAIL | 0.7 ms |
+| str:' ' | FAIL | 0.8 ms |
+| str:'X' | FAIL | 1.0 ms |
 | str:'AB' | FAIL | 0.7 ms |
 | str:'@' | FAIL | 0.7 ms |
 | str:'E' | FAIL | 0.7 ms |
-| str:'`' | FAIL | 0.8 ms |
+| str:'`' | FAIL | 0.7 ms |
 | str:'e' | FAIL | 0.7 ms |
 | NoneType | FAIL | 0.7 ms |
 | int | FAIL | 0.7 ms |
-| float | FAIL | 0.8 ms |
-| bool | FAIL | 1.0 ms |
-| list | FAIL | 0.8 ms |
+| float | FAIL | 0.7 ms |
+| bool | FAIL | 0.8 ms |
+| list | FAIL | 0.7 ms |
 | dict | FAIL | 0.7 ms |
-| bytes | FAIL | 0.7 ms |
-| object | FAIL | 0.7 ms |
+| bytes | FAIL | 0.8 ms |
+| object | FAIL | 0.8 ms |
 
 </details>
 
@@ -614,10 +614,10 @@ Elapsed times 0.0, 2.5, 2.5, 2.5, 2.5 and the right correctness.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | correct | FAIL | 0.7 ms |
-| wrong | FAIL | 0.9 ms |
+| wrong | FAIL | 0.7 ms |
 | empty | FAIL | 0.7 ms |
 | none | FAIL | 0.7 ms |
-| int | FAIL | 0.7 ms |
+| int | FAIL | 0.8 ms |
 
 </details>
 
@@ -839,8 +839,8 @@ The injected function is used, the other falls back to console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.0 ms |
-| output | FAIL | 1.1 ms |
+| input | FAIL | 1.4 ms |
+| output | FAIL | 1.5 ms |
 
 </details>
 
@@ -916,9 +916,9 @@ Two rounds are played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'y' | FAIL | 0.9 ms |
-| 'Y' | FAIL | 0.9 ms |
-| 'yes' | FAIL | 0.7 ms |
+| 'y' | FAIL | 0.7 ms |
+| 'Y' | FAIL | 0.8 ms |
+| 'yes' | FAIL | 0.8 ms |
 | 'YES' | FAIL | 0.7 ms |
 | ' Yes ' | FAIL | 0.7 ms |
 | '\\ty\\n' | FAIL | 0.7 ms |
@@ -1009,11 +1009,11 @@ Exactly one round is played.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 'n' | FAIL | 0.7 ms |
-| 'N' | FAIL | 0.8 ms |
-| 'no' | FAIL | 0.8 ms |
-| 'NO' | FAIL | 1.0 ms |
-| ' No ' | FAIL | 0.7 ms |
-| '\\tn\\n' | FAIL | 0.7 ms |
+| 'N' | FAIL | 0.7 ms |
+| 'no' | FAIL | 0.9 ms |
+| 'NO' | FAIL | 0.7 ms |
+| ' No ' | FAIL | 1.1 ms |
+| '\\tn\\n' | FAIL | 1.0 ms |
 
 </details>
 
@@ -1106,11 +1106,11 @@ Expected result:
 | str:'maybe' | FAIL | 0.8 ms |
 | str:'yy' | FAIL | 0.7 ms |
 | str:'ye' | FAIL | 0.7 ms |
-| str:'nn' | FAIL | 0.8 ms |
-| str:'y n' | FAIL | 0.8 ms |
-| str:'1' | FAIL | 0.8 ms |
+| str:'nn' | FAIL | 0.7 ms |
+| str:'y n' | FAIL | 0.7 ms |
+| str:'1' | FAIL | 0.9 ms |
 | NoneType | FAIL | 0.7 ms |
-| int | FAIL | 1.1 ms |
+| int | FAIL | 0.7 ms |
 | list | FAIL | 0.7 ms |
 | bytes | FAIL | 0.7 ms |
 
@@ -1470,7 +1470,7 @@ The injected function is used, the other uses the console.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | input | FAIL | 1.3 ms |
-| output | FAIL | 1.2 ms |
+| output | FAIL | 1.3 ms |
 
 </details>
 
@@ -1575,8 +1575,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.2 ms |
-| KeyboardInterrupt | FAIL | 1.1 ms |
+| EOFError | FAIL | 1.3 ms |
+| KeyboardInterrupt | FAIL | 1.5 ms |
 
 </details>
 
