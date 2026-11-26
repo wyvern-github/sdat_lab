@@ -1,19 +1,19 @@
 # Test group: test_round_engine
 
 Source: `stage_three/tests/test_round_engine.py`  
-Run: 2026-11-26 23:59:39 CET (revision 3b69ba0 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:59 CET (revision fdf884e (working tree has uncommitted changes))
 
 Round engine: question pool, shuffling, adaptive weights, results, retirement.
 
 Unit under test: the pure functions of ``round_engine``. These tests carry the Stage Three rules: the five-question minimum, the 10-second slow threshold, "strictly faster than the average" eligibility, one-point weight increases, and retirement of eligible questions in pool order. Every compound decision has MC/DC pairs, and every numeric limit is tested below, on, and above the limit.
 
-**Status: FAIL** - 76 of 94 executions passed across 22 test cases. Not successful: test_only_correct_answers_strictly_faster_than_average_are_eligible, test_equal_to_average_is_not_faster_than_average, test_retirement_never_leaves_fewer_than_five_questions, test_retirement_follows_pool_order_not_answer_order, test_retirement_ignores_answers_for_questions_not_in_the_pool, test_update_pool_rejects_pools_below_the_minimum.
+**Status: PASS** - 94 of 94 executions passed across 22 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 76 | 18 | 0 | 0 | 94 |
+| 94 | 0 | 0 | 0 | 94 |
 
-`################....` 76/94 passed
+`####################` 94/94 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -33,12 +33,12 @@ Unit under test: the pure functions of ``round_engine``. These tests carry the S
 | [test_round_result_rejects_an_empty_round](#test_round_result_rejects_an_empty_round) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_round_result_rejects_invalid_elapsed_times](#test_round_result_rejects_invalid_elapsed_times) | MCDC, BOUNDARY, BRANCH | 5 | PASS |
 | [test_round_result_rejects_non_positive_weights](#test_round_result_rejects_non_positive_weights) | BOUNDARY, BRANCH | 2 | PASS |
-| [test_only_correct_answers_strictly_faster_than_average_are_eligible](#test_only_correct_answers_strictly_faster_than_average_are_eligible) | MCDC, BRANCH | 1 | FAIL |
-| [test_equal_to_average_is_not_faster_than_average](#test_equal_to_average_is_not_faster_than_average) | BOUNDARY, BRANCH | 6 | FAIL |
-| [test_retirement_never_leaves_fewer_than_five_questions](#test_retirement_never_leaves_fewer_than_five_questions) | MCDC, BOUNDARY, BRANCH | 7 | FAIL |
-| [test_retirement_follows_pool_order_not_answer_order](#test_retirement_follows_pool_order_not_answer_order) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_retirement_ignores_answers_for_questions_not_in_the_pool](#test_retirement_ignores_answers_for_questions_not_in_the_pool) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_update_pool_rejects_pools_below_the_minimum](#test_update_pool_rejects_pools_below_the_minimum) | BOUNDARY, BRANCH | 2 | FAIL |
+| [test_only_correct_answers_strictly_faster_than_average_are_eligible](#test_only_correct_answers_strictly_faster_than_average_are_eligible) | MCDC, BRANCH | 1 | PASS |
+| [test_equal_to_average_is_not_faster_than_average](#test_equal_to_average_is_not_faster_than_average) | BOUNDARY, BRANCH | 6 | PASS |
+| [test_retirement_never_leaves_fewer_than_five_questions](#test_retirement_never_leaves_fewer_than_five_questions) | MCDC, BOUNDARY, BRANCH | 7 | PASS |
+| [test_retirement_follows_pool_order_not_answer_order](#test_retirement_follows_pool_order_not_answer_order) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_retirement_ignores_answers_for_questions_not_in_the_pool](#test_retirement_ignores_answers_for_questions_not_in_the_pool) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_update_pool_rejects_pools_below_the_minimum](#test_update_pool_rejects_pools_below_the_minimum) | BOUNDARY, BRANCH | 2 | PASS |
 
 ## test_pool_needs_at_least_five_questions
 
@@ -63,12 +63,12 @@ Fewer than five raise ValueError; otherwise one QuestionItem per question with s
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.0 ms |
+| 0-False | PASS | 0.8 ms |
 | 1-False | PASS | 0.8 ms |
-| 4-False | PASS | 0.7 ms |
-| 5-True | PASS | 0.7 ms |
-| 6-True | PASS | 0.7 ms |
-| 146-True | PASS | 1.6 ms |
+| 4-False | PASS | 1.2 ms |
+| 5-True | PASS | 1.3 ms |
+| 6-True | PASS | 0.9 ms |
+| 146-True | PASS | 1.4 ms |
 
 </details>
 
@@ -95,8 +95,8 @@ easy 1, medium 2, hard 3.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1 | PASS | 1.1 ms |
-| medium-2 | PASS | 0.7 ms |
+| easy-1 | PASS | 0.7 ms |
+| medium-2 | PASS | 0.9 ms |
 | hard-3 | PASS | 0.8 ms |
 
 </details>
@@ -125,9 +125,9 @@ ValueError 'Unsupported difficulty' (never a TypeError).
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-null | PASS | 0.9 ms |
-| type-int | PASS | 0.8 ms |
-| type-unhashable-list | PASS | 0.7 ms |
-| value-unknown | PASS | 0.7 ms |
+| type-int | PASS | 0.7 ms |
+| type-unhashable-list | PASS | 1.1 ms |
+| value-unknown | PASS | 1.4 ms |
 | value-capitalised | PASS | 0.7 ms |
 | value-empty | PASS | 0.7 ms |
 
@@ -194,9 +194,9 @@ ValueError 'at least 5 questions' below the minimum.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.3 ms |
-| 4-False | PASS | 0.9 ms |
-| 5-True | PASS | 0.9 ms |
+| 0-False | PASS | 0.8 ms |
+| 4-False | PASS | 0.8 ms |
+| 5-True | PASS | 1.0 ms |
 | 6-True | PASS | 0.8 ms |
 
 </details>
@@ -224,9 +224,9 @@ The unchanged base weight.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy | PASS | 0.7 ms |
-| medium | PASS | 0.7 ms |
-| hard | PASS | 0.7 ms |
+| easy | PASS | 0.9 ms |
+| medium | PASS | 1.2 ms |
+| hard | PASS | 0.8 ms |
 
 </details>
 
@@ -273,39 +273,39 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | PASS | 0.9 ms |
-| easy-1-correct-fast | PASS | 1.2 ms |
-| easy-1-correct-just-below-10s | PASS | 1.5 ms |
-| easy-1-correct-exactly-10s | PASS | 1.0 ms |
+| easy-1-correct-instant | PASS | 1.0 ms |
+| easy-1-correct-fast | PASS | 1.3 ms |
+| easy-1-correct-just-below-10s | PASS | 1.1 ms |
+| easy-1-correct-exactly-10s | PASS | 1.1 ms |
 | easy-1-correct-just-above-10s | PASS | 1.0 ms |
-| easy-1-correct-very-slow | PASS | 1.2 ms |
-| easy-1-missed-instant | PASS | 1.0 ms |
+| easy-1-correct-very-slow | PASS | 1.1 ms |
+| easy-1-missed-instant | PASS | 1.8 ms |
 | easy-1-missed-fast | PASS | 1.0 ms |
-| easy-1-missed-just-below-10s | PASS | 0.9 ms |
-| easy-1-missed-and-exactly-slow | PASS | 0.9 ms |
-| easy-1-missed-and-very-slow | PASS | 1.2 ms |
+| easy-1-missed-just-below-10s | PASS | 1.0 ms |
+| easy-1-missed-and-exactly-slow | PASS | 1.2 ms |
+| easy-1-missed-and-very-slow | PASS | 1.0 ms |
 | medium-2-correct-instant | PASS | 1.1 ms |
-| medium-2-correct-fast | PASS | 1.2 ms |
+| medium-2-correct-fast | PASS | 1.0 ms |
 | medium-2-correct-just-below-10s | PASS | 1.0 ms |
 | medium-2-correct-exactly-10s | PASS | 1.2 ms |
-| medium-2-correct-just-above-10s | PASS | 1.0 ms |
-| medium-2-correct-very-slow | PASS | 0.9 ms |
-| medium-2-missed-instant | PASS | 0.9 ms |
-| medium-2-missed-fast | PASS | 0.9 ms |
-| medium-2-missed-just-below-10s | PASS | 1.2 ms |
-| medium-2-missed-and-exactly-slow | PASS | 1.1 ms |
-| medium-2-missed-and-very-slow | PASS | 1.3 ms |
+| medium-2-correct-just-above-10s | PASS | 1.3 ms |
+| medium-2-correct-very-slow | PASS | 1.2 ms |
+| medium-2-missed-instant | PASS | 1.1 ms |
+| medium-2-missed-fast | PASS | 1.0 ms |
+| medium-2-missed-just-below-10s | PASS | 1.0 ms |
+| medium-2-missed-and-exactly-slow | PASS | 1.2 ms |
+| medium-2-missed-and-very-slow | PASS | 1.0 ms |
 | hard-3-correct-instant | PASS | 1.0 ms |
-| hard-3-correct-fast | PASS | 1.3 ms |
-| hard-3-correct-just-below-10s | PASS | 1.0 ms |
-| hard-3-correct-exactly-10s | PASS | 0.9 ms |
-| hard-3-correct-just-above-10s | PASS | 0.9 ms |
-| hard-3-correct-very-slow | PASS | 1.0 ms |
-| hard-3-missed-instant | PASS | 1.1 ms |
-| hard-3-missed-fast | PASS | 0.9 ms |
-| hard-3-missed-just-below-10s | PASS | 1.0 ms |
-| hard-3-missed-and-exactly-slow | PASS | 1.4 ms |
-| hard-3-missed-and-very-slow | PASS | 1.3 ms |
+| hard-3-correct-fast | PASS | 1.6 ms |
+| hard-3-correct-just-below-10s | PASS | 1.1 ms |
+| hard-3-correct-exactly-10s | PASS | 1.0 ms |
+| hard-3-correct-just-above-10s | PASS | 1.1 ms |
+| hard-3-correct-very-slow | PASS | 1.1 ms |
+| hard-3-missed-instant | PASS | 1.0 ms |
+| hard-3-missed-fast | PASS | 1.3 ms |
+| hard-3-missed-just-below-10s | PASS | 1.2 ms |
+| hard-3-missed-and-exactly-slow | PASS | 1.1 ms |
+| hard-3-missed-and-very-slow | PASS | 1.4 ms |
 
 </details>
 
@@ -389,13 +389,13 @@ The documented percentage.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12.5-rounds-up | PASS | 0.8 ms |
+| 12.5-rounds-up | PASS | 0.9 ms |
 | 37.5-rounds-up | PASS | 0.9 ms |
 | 62.5-rounds-up | PASS | 0.8 ms |
-| 87.5-rounds-up | PASS | 0.9 ms |
-| 33.3-rounds-down | PASS | 0.8 ms |
-| 66.7-rounds-up | PASS | 1.3 ms |
-| full | PASS | 0.9 ms |
+| 87.5-rounds-up | PASS | 0.8 ms |
+| 33.3-rounds-down | PASS | 0.9 ms |
+| 66.7-rounds-up | PASS | 0.9 ms |
+| full | PASS | 1.5 ms |
 
 </details>
 
@@ -443,10 +443,10 @@ ValueError 'finite and non-negative'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-nan | PASS | 1.0 ms |
-| type-inf | PASS | 0.8 ms |
-| type-minus-inf | PASS | 0.9 ms |
-| value-just-below-zero | PASS | 0.9 ms |
-| value-negative | PASS | 0.8 ms |
+| type-inf | PASS | 0.9 ms |
+| type-minus-inf | PASS | 0.8 ms |
+| value-just-below-zero | PASS | 0.7 ms |
+| value-negative | PASS | 0.7 ms |
 
 </details>
 
@@ -482,7 +482,7 @@ ValueError 'weight must be positive'.
 
 **Eligible = correct AND strictly faster than the round average.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BRANCH
 
 Test situation:
@@ -497,21 +497,11 @@ Expected result:
 
 {0, 2}.
 
-Failure ``:
-
-```text
-tests/test_round_engine.py:422: in test_only_correct_answers_strictly_faster_than_average_are_eligible
-    assert eligible_question_ids(result) == {0, 2}
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
 ## test_equal_to_average_is_not_faster_than_average
 
 **The average boundary is strict: equal is not 'faster'.**
 
-- Result: **FAIL** (0 passed, 6 failed, 0 errors, 0 skipped of 6)
+- Result: **PASS** (6 passed, 0 failed, 0 errors, 0 skipped of 6)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -530,80 +520,20 @@ Only strictly-faster correct answers are eligible.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| all-equal-to-average | FAIL | 0.9 ms |
-| one-below-one-above | FAIL | 0.9 ms |
-| just-below-and-above-average | FAIL | 0.9 ms |
-| equal-to-average-excluded | FAIL | 0.9 ms |
-| all-wrong | FAIL | 0.9 ms |
-| single-answer-equals-average | FAIL | 0.9 ms |
+| all-equal-to-average | PASS | 1.0 ms |
+| one-below-one-above | PASS | 1.1 ms |
+| just-below-and-above-average | PASS | 1.3 ms |
+| equal-to-average-excluded | PASS | 1.0 ms |
+| all-wrong | PASS | 0.8 ms |
+| single-answer-equals-average | PASS | 0.8 ms |
 
 </details>
-
-Failure `all-equal-to-average`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
-Failure `one-below-one-above`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
-Failure `just-below-and-above-average`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
-Failure `equal-to-average-excluded`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
-Failure `all-wrong`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
-
-Failure `single-answer-equals-average`:
-
-```text
-tests/test_round_engine.py:446: in test_equal_to_average_is_not_faster_than_average
-    assert eligible_question_ids(make_result(*specs)) == expected
-round_engine.py:126: in eligible_question_ids
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
-E   NotImplementedError: eligible_question_ids is not implemented yet.
-```
 
 ## test_retirement_never_leaves_fewer_than_five_questions
 
 **Eligible questions are retired only while five or more remain.**
 
-- Result: **FAIL** (0 passed, 7 failed, 0 errors, 0 skipped of 7)
+- Result: **PASS** (7 passed, 0 failed, 0 errors, 0 skipped of 7)
 - Coverage type: MCDC, BOUNDARY, BRANCH
 
 Test situation:
@@ -623,91 +553,21 @@ The documented remaining ids, in pool order, never below five.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| pool-5-minimum-keeps-all | FAIL | 1.0 ms |
-| pool-6-one-eligible-leaves-5 | FAIL | 1.0 ms |
-| pool-6-two-eligible-retires-only-first | FAIL | 1.0 ms |
-| pool-7-three-eligible-retires-two | FAIL | 1.0 ms |
-| pool-8-three-eligible-leaves-5 | FAIL | 1.0 ms |
-| pool-10-many-eligible | FAIL | 1.1 ms |
-| no-eligible-keeps-all | FAIL | 1.1 ms |
+| pool-5-minimum-keeps-all | PASS | 1.0 ms |
+| pool-6-one-eligible-leaves-5 | PASS | 1.2 ms |
+| pool-6-two-eligible-retires-only-first | PASS | 1.1 ms |
+| pool-7-three-eligible-retires-two | PASS | 1.1 ms |
+| pool-8-three-eligible-leaves-5 | PASS | 1.4 ms |
+| pool-10-many-eligible | PASS | 1.6 ms |
+| no-eligible-keeps-all | PASS | 1.1 ms |
 
 </details>
-
-Failure `pool-5-minimum-keeps-all`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `pool-6-one-eligible-leaves-5`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `pool-6-two-eligible-retires-only-first`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `pool-7-three-eligible-retires-two`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `pool-8-three-eligible-leaves-5`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `pool-10-many-eligible`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `no-eligible-keeps-all`:
-
-```text
-tests/test_round_engine.py:491: in test_retirement_never_leaves_fewer_than_five_questions
-    remaining = update_question_pool(pool, result)
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
 
 ## test_retirement_follows_pool_order_not_answer_order
 
 **Which eligible question is retired is deterministic.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -722,21 +582,11 @@ Expected result:
 
 Question 1 retired, 0 2 3 4 5 remain.
 
-Failure ``:
-
-```text
-tests/test_round_engine.py:511: in test_retirement_follows_pool_order_not_answer_order
-    assert [item.question_id for item in update_question_pool(pool, result)] == [0, 2, 3, 4, 5]
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
 ## test_retirement_ignores_answers_for_questions_not_in_the_pool
 
 **Eligible ids that are no longer in the pool are harmless.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -751,21 +601,11 @@ Expected result:
 
 Question 9 changes nothing; the pool is returned unchanged.
 
-Failure ``:
-
-```text
-tests/test_round_engine.py:531: in test_retirement_ignores_answers_for_questions_not_in_the_pool
-    assert update_question_pool(pool, result) == pool
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
 ## test_update_pool_rejects_pools_below_the_minimum
 
 **A pool smaller than five can not be updated.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -784,27 +624,7 @@ ValueError 'at least 5 questions'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 0.9 ms |
-| 4 | FAIL | 2.2 ms |
+| 0 | PASS | 0.9 ms |
+| 4 | PASS | 2.2 ms |
 
 </details>
-
-Failure `0`:
-
-```text
-tests/test_round_engine.py:547: in test_update_pool_rejects_pools_below_the_minimum
-    update_question_pool(pool, make_result((True, 1.0)))
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```
-
-Failure `4`:
-
-```text
-tests/test_round_engine.py:547: in test_update_pool_rejects_pools_below_the_minimum
-    update_question_pool(pool, make_result((True, 1.0)))
-round_engine.py:134: in update_question_pool
-    raise NotImplementedError("update_question_pool is not implemented yet.")
-E   NotImplementedError: update_question_pool is not implemented yet.
-```

@@ -27,7 +27,9 @@ DEFAULT_QUESTION_FILE = Path(__file__).resolve().parents[1] / "quiz_questions.js
 
 def is_correct_answer(answer: object, correct_answer: str) -> bool:
     """Return whether a normalized A-D answer matches the correct label."""
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
+    if not isinstance(answer, str):
+        return False
+    return answer.strip().upper() == correct_answer
 
 
 def play_round(
@@ -40,7 +42,68 @@ def play_round(
     round_number: int = 1,
 ) -> RoundResult:
     """Shuffle, present, time, and score one round."""
-    raise NotImplementedError("play_round is not implemented yet.")
+    if input_fn is None:
+        input_fn = input
+    if output_fn is None:
+        output_fn = print
+
+    previous_records = (
+        {
+            record.question.question_id: record
+            for record in previous_round.records
+        }
+        if previous_round is not None
+        else {}
+    )
+    round_questions = prepare_round(question_pool, shuffle_fn)
+    records = []
+
+    output_fn(f"\nRound {round_number}")
+    for number, question_item in enumerate(round_questions, start=1):
+        question = question_item.data
+        output_fn(f"\nQuestion {number}: {question['question']}")
+        for label in ("A", "B", "C", "D"):
+            output_fn(f"{label}) {question['options'][label]}")
+
+        started_at = clock()
+        answer = input_fn("Your answer: ")
+        elapsed_seconds = clock() - started_at
+        correct = is_correct_answer(answer, question["correct_answer"])
+        weight = weight_for_question(
+            question_item,
+            previous_records.get(question_item.question_id),
+        )
+        records.append(
+            AnswerRecord(
+                question=question_item,
+                correct=correct,
+                elapsed_seconds=elapsed_seconds,
+                weight=weight,
+            )
+        )
+
+        if correct:
+            output_fn("Correct!")
+        else:
+            correct_label = question["correct_answer"]
+            correct_option = question["options"][correct_label]
+            output_fn(
+                f"Not quite. The correct answer is {correct_label}) {correct_option}."
+            )
+
+    result = calculate_round_result(records)
+    output_fn(
+        f"\nYou answered {result.correct_count} out of "
+        f"{len(result.records)} questions correctly."
+    )
+    output_fn(
+        f"Weighted score: {result.earned_points} out of "
+        f"{result.maximum_points} ({result.percentage}%)."
+    )
+    output_fn(
+        f"Average response time: {result.average_response_time:.2f} seconds."
+    )
+    return result
 
 
 def _ask_to_replay(

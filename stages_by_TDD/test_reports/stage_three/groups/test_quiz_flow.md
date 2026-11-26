@@ -1,34 +1,34 @@
 # Test group: test_quiz_flow
 
 Source: `stage_three/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:59:39 CET (revision 3b69ba0 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:59 CET (revision fdf884e (working tree has uncommitted changes))
 
 Game flow: rounds, timing, replay prompt, pool updates, and entry point.
 
 Unit under test: ``quiz.play_round``, ``quiz.play_game``, ``quiz.main`` and ``quiz.is_correct_answer``. The clock, the shuffle function, input, and output are all injected, so no test sleeps, depends on random order, or needs a terminal.
 
-**Status: FAIL** - 0 of 90 executions passed across 28 test cases. Not successful: test_answer_checking_matches_only_the_correct_label, test_answer_checking_normalises_case_and_whitespace, test_invalid_answers_are_incorrect, test_round_presents_every_question_once_in_the_shuffled_order, test_timer_runs_from_display_to_submission, test_elapsed_time_is_recorded_for_every_kind_of_answer, test_round_summary_lines_show_counts_weighted_score_and_average_time, test_later_round_weights_come_from_the_previous_round_only, test_previous_round_without_a_matching_question_keeps_base_weights, test_round_label_uses_the_given_round_number, test_round_uses_real_clock_random_shuffle_and_console_by_default, test_round_defaults_are_independent, test_declining_replay_finishes_after_one_round, test_affirmative_replies_start_another_round, test_negative_replies_end_the_game, test_invalid_replay_answers_are_asked_again, test_fast_correct_questions_are_retired_but_five_always_remain, test_retired_questions_never_return_in_later_rounds, test_five_question_pool_is_never_reduced, test_weights_depend_only_on_the_immediately_previous_round, test_game_needs_at_least_five_questions, test_pool_falling_below_five_is_a_hard_error, test_game_uses_console_and_real_services_by_default, test_game_defaults_are_independent, test_main_plays_the_shared_question_file_from_any_directory, test_main_reports_question_file_errors, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
+**Status: FAIL** - 51 of 90 executions passed across 28 test cases. Not successful: test_declining_replay_finishes_after_one_round, test_affirmative_replies_start_another_round, test_negative_replies_end_the_game, test_invalid_replay_answers_are_asked_again, test_fast_correct_questions_are_retired_but_five_always_remain, test_retired_questions_never_return_in_later_rounds, test_five_question_pool_is_never_reduced, test_weights_depend_only_on_the_immediately_previous_round, test_game_needs_at_least_five_questions, test_pool_falling_below_five_is_a_hard_error, test_game_uses_console_and_real_services_by_default, test_game_defaults_are_independent, test_main_plays_the_shared_question_file_from_any_directory, test_main_reports_question_file_errors, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 | 90 | 0 | 0 | 90 |
+| 51 | 39 | 0 | 0 | 90 |
 
-`....................` 0/90 passed
+`###########.........` 51/90 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
-| [test_answer_checking_matches_only_the_correct_label](#test_answer_checking_matches_only_the_correct_label) | STATEMENT, BRANCH, EQUIVALENCE, MCDC | 16 | FAIL |
-| [test_answer_checking_normalises_case_and_whitespace](#test_answer_checking_normalises_case_and_whitespace) | EQUIVALENCE, BOUNDARY | 5 | FAIL |
-| [test_invalid_answers_are_incorrect](#test_invalid_answers_are_incorrect) | BRANCH, BOUNDARY, EQUIVALENCE | 16 | FAIL |
-| [test_round_presents_every_question_once_in_the_shuffled_order](#test_round_presents_every_question_once_in_the_shuffled_order) | STATEMENT, BRANCH, INTEGRATION | 1 | FAIL |
-| [test_timer_runs_from_display_to_submission](#test_timer_runs_from_display_to_submission) | INTEGRATION, BRANCH | 1 | FAIL |
-| [test_elapsed_time_is_recorded_for_every_kind_of_answer](#test_elapsed_time_is_recorded_for_every_kind_of_answer) | EQUIVALENCE, BOUNDARY | 5 | FAIL |
-| [test_round_summary_lines_show_counts_weighted_score_and_average_time](#test_round_summary_lines_show_counts_weighted_score_and_average_time) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_later_round_weights_come_from_the_previous_round_only](#test_later_round_weights_come_from_the_previous_round_only) | MCDC, BOUNDARY, INTEGRATION | 1 | FAIL |
-| [test_previous_round_without_a_matching_question_keeps_base_weights](#test_previous_round_without_a_matching_question_keeps_base_weights) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_round_label_uses_the_given_round_number](#test_round_label_uses_the_given_round_number) | STATEMENT | 1 | FAIL |
-| [test_round_uses_real_clock_random_shuffle_and_console_by_default](#test_round_uses_real_clock_random_shuffle_and_console_by_default) | BRANCH, STATEMENT | 1 | FAIL |
-| [test_round_defaults_are_independent](#test_round_defaults_are_independent) | BRANCH, MCDC | 2 | FAIL |
+| [test_answer_checking_matches_only_the_correct_label](#test_answer_checking_matches_only_the_correct_label) | STATEMENT, BRANCH, EQUIVALENCE, MCDC | 16 | PASS |
+| [test_answer_checking_normalises_case_and_whitespace](#test_answer_checking_normalises_case_and_whitespace) | EQUIVALENCE, BOUNDARY | 5 | PASS |
+| [test_invalid_answers_are_incorrect](#test_invalid_answers_are_incorrect) | BRANCH, BOUNDARY, EQUIVALENCE | 16 | PASS |
+| [test_round_presents_every_question_once_in_the_shuffled_order](#test_round_presents_every_question_once_in_the_shuffled_order) | STATEMENT, BRANCH, INTEGRATION | 1 | PASS |
+| [test_timer_runs_from_display_to_submission](#test_timer_runs_from_display_to_submission) | INTEGRATION, BRANCH | 1 | PASS |
+| [test_elapsed_time_is_recorded_for_every_kind_of_answer](#test_elapsed_time_is_recorded_for_every_kind_of_answer) | EQUIVALENCE, BOUNDARY | 5 | PASS |
+| [test_round_summary_lines_show_counts_weighted_score_and_average_time](#test_round_summary_lines_show_counts_weighted_score_and_average_time) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_later_round_weights_come_from_the_previous_round_only](#test_later_round_weights_come_from_the_previous_round_only) | MCDC, BOUNDARY, INTEGRATION | 1 | PASS |
+| [test_previous_round_without_a_matching_question_keeps_base_weights](#test_previous_round_without_a_matching_question_keeps_base_weights) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_round_label_uses_the_given_round_number](#test_round_label_uses_the_given_round_number) | STATEMENT | 1 | PASS |
+| [test_round_uses_real_clock_random_shuffle_and_console_by_default](#test_round_uses_real_clock_random_shuffle_and_console_by_default) | BRANCH, STATEMENT | 1 | PASS |
+| [test_round_defaults_are_independent](#test_round_defaults_are_independent) | BRANCH, MCDC | 2 | PASS |
 | [test_declining_replay_finishes_after_one_round](#test_declining_replay_finishes_after_one_round) | STATEMENT, BRANCH | 1 | FAIL |
 | [test_affirmative_replies_start_another_round](#test_affirmative_replies_start_another_round) | EQUIVALENCE, BRANCH | 6 | FAIL |
 | [test_negative_replies_end_the_game](#test_negative_replies_end_the_game) | EQUIVALENCE, BRANCH | 6 | FAIL |
@@ -50,7 +50,7 @@ Unit under test: ``quiz.play_round``, ``quiz.play_game``, ``quiz.main`` and ``qu
 
 **All 16 label/correct-label pairs are judged correctly.**
 
-- Result: **FAIL** (0 passed, 16 failed, 0 errors, 0 skipped of 16)
+- Result: **PASS** (16 passed, 0 failed, 0 errors, 0 skipped of 16)
 - Coverage type: STATEMENT, BRANCH, EQUIVALENCE, MCDC
 
 Test situation:
@@ -69,190 +69,30 @@ Correct exactly when the labels are identical.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-A | FAIL | 1.0 ms |
-| A-B | FAIL | 0.8 ms |
-| A-C | FAIL | 1.7 ms |
-| A-D | FAIL | 1.0 ms |
-| B-A | FAIL | 1.9 ms |
-| B-B | FAIL | 1.0 ms |
-| B-C | FAIL | 0.9 ms |
-| B-D | FAIL | 1.0 ms |
-| C-A | FAIL | 2.5 ms |
-| C-B | FAIL | 0.9 ms |
-| C-C | FAIL | 1.5 ms |
-| C-D | FAIL | 0.9 ms |
-| D-A | FAIL | 0.9 ms |
-| D-B | FAIL | 1.0 ms |
-| D-C | FAIL | 1.4 ms |
-| D-D | FAIL | 1.2 ms |
+| A-A | PASS | 0.8 ms |
+| A-B | PASS | 0.8 ms |
+| A-C | PASS | 1.2 ms |
+| A-D | PASS | 1.0 ms |
+| B-A | PASS | 0.8 ms |
+| B-B | PASS | 0.7 ms |
+| B-C | PASS | 1.0 ms |
+| B-D | PASS | 1.7 ms |
+| C-A | PASS | 1.2 ms |
+| C-B | PASS | 1.7 ms |
+| C-C | PASS | 1.6 ms |
+| C-D | PASS | 0.7 ms |
+| D-A | PASS | 0.8 ms |
+| D-B | PASS | 0.7 ms |
+| D-C | PASS | 0.7 ms |
+| D-D | PASS | 1.1 ms |
 
 </details>
-
-Failure `A-A`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `A-B`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `A-C`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `A-D`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `B-A`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `B-B`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `B-C`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `B-D`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `C-A`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `C-B`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `C-C`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `C-D`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `D-A`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `D-B`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `D-C`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `D-D`:
-
-```text
-tests/test_quiz_flow.py:91: in test_answer_checking_matches_only_the_correct_label
-    assert is_correct_answer(answer, correct_answer) is (answer == correct_answer)
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
 
 ## test_answer_checking_normalises_case_and_whitespace
 
 **Lowercase and padded labels are accepted.**
 
-- Result: **FAIL** (0 passed, 5 failed, 0 errors, 0 skipped of 5)
+- Result: **PASS** (5 passed, 0 failed, 0 errors, 0 skipped of 5)
 - Coverage type: EQUIVALENCE, BOUNDARY
 
 Test situation:
@@ -271,69 +111,19 @@ Judged correct for correct label B.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| ' b ' | FAIL | 0.9 ms |
-| 'b' | FAIL | 1.2 ms |
-| '\\tB\\n' | FAIL | 1.0 ms |
-| '  B' | FAIL | 0.8 ms |
-| 'B   ' | FAIL | 0.8 ms |
+| ' b ' | PASS | 0.7 ms |
+| 'b' | PASS | 0.7 ms |
+| '\\tB\\n' | PASS | 0.7 ms |
+| '  B' | PASS | 1.5 ms |
+| 'B   ' | PASS | 1.3 ms |
 
 </details>
-
-Failure `' b '`:
-
-```text
-tests/test_quiz_flow.py:104: in test_answer_checking_normalises_case_and_whitespace
-    assert is_correct_answer(answer, "B") is True
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `'b'`:
-
-```text
-tests/test_quiz_flow.py:104: in test_answer_checking_normalises_case_and_whitespace
-    assert is_correct_answer(answer, "B") is True
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `'\\tB\\n'`:
-
-```text
-tests/test_quiz_flow.py:104: in test_answer_checking_normalises_case_and_whitespace
-    assert is_correct_answer(answer, "B") is True
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `'  B'`:
-
-```text
-tests/test_quiz_flow.py:104: in test_answer_checking_normalises_case_and_whitespace
-    assert is_correct_answer(answer, "B") is True
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `'B   '`:
-
-```text
-tests/test_quiz_flow.py:104: in test_answer_checking_normalises_case_and_whitespace
-    assert is_correct_answer(answer, "B") is True
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
 
 ## test_invalid_answers_are_incorrect
 
 **Empty, out-of-range, and non-string answers are wrong.**
 
-- Result: **FAIL** (0 passed, 16 failed, 0 errors, 0 skipped of 16)
+- Result: **PASS** (16 passed, 0 failed, 0 errors, 0 skipped of 16)
 - Coverage type: BRANCH, BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -352,190 +142,30 @@ False, with no exception.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| str:'' | FAIL | 1.2 ms |
-| str:' ' | FAIL | 0.8 ms |
-| str:'X' | FAIL | 0.9 ms |
-| str:'AB' | FAIL | 1.3 ms |
-| str:'@' | FAIL | 1.2 ms |
-| str:'E' | FAIL | 1.0 ms |
-| str:'`' | FAIL | 1.0 ms |
-| str:'e' | FAIL | 1.2 ms |
-| NoneType | FAIL | 0.8 ms |
-| int | FAIL | 0.8 ms |
-| float | FAIL | 0.9 ms |
-| bool | FAIL | 0.9 ms |
-| list | FAIL | 1.0 ms |
-| dict | FAIL | 0.9 ms |
-| bytes | FAIL | 0.9 ms |
-| object | FAIL | 0.9 ms |
+| str:'' | PASS | 0.7 ms |
+| str:' ' | PASS | 0.8 ms |
+| str:'X' | PASS | 0.9 ms |
+| str:'AB' | PASS | 0.8 ms |
+| str:'@' | PASS | 0.7 ms |
+| str:'E' | PASS | 0.8 ms |
+| str:'`' | PASS | 1.0 ms |
+| str:'e' | PASS | 1.5 ms |
+| NoneType | PASS | 0.7 ms |
+| int | PASS | 0.7 ms |
+| float | PASS | 0.8 ms |
+| bool | PASS | 1.1 ms |
+| list | PASS | 0.8 ms |
+| dict | PASS | 0.8 ms |
+| bytes | PASS | 0.6 ms |
+| object | PASS | 0.7 ms |
 
 </details>
-
-Failure `str:''`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:' '`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'X'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'AB'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'@'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'E'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'`'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `str:'e'`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `NoneType`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `int`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `float`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `bool`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `list`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `dict`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `bytes`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
-
-Failure `object`:
-
-```text
-tests/test_quiz_flow.py:122: in test_invalid_answers_are_incorrect
-    assert is_correct_answer(answer, "B") is False
-quiz.py:30: in is_correct_answer
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
-E   NotImplementedError: is_correct_answer is not implemented yet.
-```
 
 ## test_round_presents_every_question_once_in_the_shuffled_order
 
 **A round asks each pool question once, in shuffled order.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, INTEGRATION
 
 Test situation:
@@ -550,21 +180,11 @@ Expected result:
 
 Questions 4, 3, 2, 1, 0 are shown once each, in that order.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:141: in test_round_presents_every_question_once_in_the_shuffled_order
-    play_round(pool, None, lambda _p: "A", output.append, FakeClock([1] * 5),
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_timer_runs_from_display_to_submission
 
 **Time is measured from showing the question until the answer.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, BRANCH
 
 Test situation:
@@ -579,21 +199,11 @@ Expected result:
 
 For every question the event order is D) line, clock, input, clock.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:172: in test_timer_runs_from_display_to_submission
-    play_round(pool, None, input_fn, lambda text: events.append(f"out:{text[:2]}"), clock, no_shuffle)
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_elapsed_time_is_recorded_for_every_kind_of_answer
 
 **Correct, wrong, empty, and invalid answers are all timed.**
 
-- Result: **FAIL** (0 passed, 5 failed, 0 errors, 0 skipped of 5)
+- Result: **PASS** (5 passed, 0 failed, 0 errors, 0 skipped of 5)
 - Coverage type: EQUIVALENCE, BOUNDARY
 
 Test situation:
@@ -613,69 +223,19 @@ Elapsed times 0.0, 2.5, 2.5, 2.5, 2.5 and the right correctness.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| correct | FAIL | 0.9 ms |
-| wrong | FAIL | 0.9 ms |
-| empty | FAIL | 1.2 ms |
-| none | FAIL | 0.8 ms |
-| int | FAIL | 0.9 ms |
+| correct | PASS | 0.9 ms |
+| wrong | PASS | 1.0 ms |
+| empty | PASS | 0.9 ms |
+| none | PASS | 0.9 ms |
+| int | PASS | 1.1 ms |
 
 </details>
-
-Failure `correct`:
-
-```text
-tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
-Failure `wrong`:
-
-```text
-tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
-Failure `empty`:
-
-```text
-tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
-Failure `none`:
-
-```text
-tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
-Failure `int`:
-
-```text
-tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
 
 ## test_round_summary_lines_show_counts_weighted_score_and_average_time
 
 **The round ends with the correct count, weighted score, and time.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -690,21 +250,11 @@ Expected result:
 
 'Round 1', 'You answered 3 out of 5 questions correctly.', 'Weighted score: 4 out of 9 (44%).', 'Average response time: 3.00 seconds.'
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:215: in test_round_summary_lines_show_counts_weighted_score_and_average_time
-    result = play_round(pool, None, lambda _p: next(answers), output.append,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_later_round_weights_come_from_the_previous_round_only
 
 **Weights in round 2 depend on how round 1 went.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BOUNDARY, INTEGRATION
 
 Test situation:
@@ -719,21 +269,11 @@ Expected result:
 
 Round-2 weights are 2, 2, 1, 1, 1 for five easy questions.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:240: in test_later_round_weights_come_from_the_previous_round_only
-    first = play_round(pool, None, lambda _p: next(first_answers), lambda _t: None,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_previous_round_without_a_matching_question_keeps_base_weights
 
 **A question absent from the previous round gets its base weight.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -748,21 +288,11 @@ Expected result:
 
 Weights 2, 2, 1, 1, 1.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:261: in test_previous_round_without_a_matching_question_keeps_base_weights
-    seed = play_round(pool, None, lambda _p: "X", lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_round_label_uses_the_given_round_number
 
 **The round header shows the supplied round number.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT
 
 Test situation:
@@ -777,21 +307,11 @@ Expected result:
 
 'Round 3' header is printed.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:281: in test_round_label_uses_the_given_round_number
-    play_round(create_question_pool(make_questions(5)), None, lambda _p: "A", output.append,
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_round_uses_real_clock_random_shuffle_and_console_by_default
 
 **Default clock, shuffle, input, and output are the real ones.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, STATEMENT
 
 Test situation:
@@ -806,21 +326,11 @@ Expected result:
 
 The round completes with five records of non-negative time and every question appears exactly once (order is not asserted).
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:300: in test_round_uses_real_clock_random_shuffle_and_console_by_default
-    result = play_round(create_question_pool(make_questions(5)))
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
 ## test_round_defaults_are_independent
 
 **Injecting only input or only output keeps the other default.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BRANCH, MCDC
 
 Test situation:
@@ -839,30 +349,10 @@ The injected function is used, the other falls back to console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.3 ms |
-| output | FAIL | 1.6 ms |
+| input | PASS | 1.6 ms |
+| output | PASS | 1.5 ms |
 
 </details>
-
-Failure `input`:
-
-```text
-tests/test_quiz_flow.py:322: in test_round_defaults_are_independent
-    play_round(create_question_pool(make_questions(5)), None, clock=FakeClock([1] * 5),
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
-
-Failure `output`:
-
-```text
-tests/test_quiz_flow.py:322: in test_round_defaults_are_independent
-    play_round(create_question_pool(make_questions(5)), None, clock=FakeClock([1] * 5),
-quiz.py:43: in play_round
-    raise NotImplementedError("play_round is not implemented yet.")
-E   NotImplementedError: play_round is not implemented yet.
-```
 
 ## test_declining_replay_finishes_after_one_round
 
@@ -888,7 +378,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:347: in test_declining_replay_finishes_after_one_round
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -916,10 +406,10 @@ Two rounds are played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'y' | FAIL | 0.9 ms |
-| 'Y' | FAIL | 0.9 ms |
+| 'y' | FAIL | 1.2 ms |
+| 'Y' | FAIL | 0.8 ms |
 | 'yes' | FAIL | 0.8 ms |
-| 'YES' | FAIL | 1.1 ms |
+| 'YES' | FAIL | 1.0 ms |
 | ' Yes ' | FAIL | 0.9 ms |
 | '\\ty\\n' | FAIL | 1.0 ms |
 
@@ -930,7 +420,7 @@ Failure `'y'`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -940,7 +430,7 @@ Failure `'Y'`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -950,7 +440,7 @@ Failure `'yes'`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -960,7 +450,7 @@ Failure `'YES'`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -970,7 +460,7 @@ Failure `' Yes '`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -980,7 +470,7 @@ Failure `'\\ty\\n'`:
 ```text
 tests/test_quiz_flow.py:366: in test_affirmative_replies_start_another_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 10), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1008,12 +498,12 @@ Exactly one round is played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'n' | FAIL | 0.9 ms |
-| 'N' | FAIL | 1.4 ms |
-| 'no' | FAIL | 0.9 ms |
-| 'NO' | FAIL | 1.2 ms |
+| 'n' | FAIL | 1.0 ms |
+| 'N' | FAIL | 0.8 ms |
+| 'no' | FAIL | 1.0 ms |
+| 'NO' | FAIL | 0.9 ms |
 | ' No ' | FAIL | 0.8 ms |
-| '\\tn\\n' | FAIL | 0.9 ms |
+| '\\tn\\n' | FAIL | 0.8 ms |
 
 </details>
 
@@ -1022,7 +512,7 @@ Failure `'n'`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1032,7 +522,7 @@ Failure `'N'`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1042,7 +532,7 @@ Failure `'no'`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1052,7 +542,7 @@ Failure `'NO'`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1062,7 +552,7 @@ Failure `' No '`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1072,7 +562,7 @@ Failure `'\\tn\\n'`:
 ```text
 tests/test_quiz_flow.py:383: in test_negative_replies_end_the_game
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1102,17 +592,17 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | str:'' | FAIL | 1.0 ms |
-| str:' ' | FAIL | 0.9 ms |
-| str:'maybe' | FAIL | 0.9 ms |
-| str:'yy' | FAIL | 0.9 ms |
-| str:'ye' | FAIL | 0.8 ms |
-| str:'nn' | FAIL | 1.1 ms |
-| str:'y n' | FAIL | 1.1 ms |
-| str:'1' | FAIL | 0.8 ms |
-| NoneType | FAIL | 0.8 ms |
-| int | FAIL | 0.9 ms |
-| list | FAIL | 1.0 ms |
-| bytes | FAIL | 1.4 ms |
+| str:' ' | FAIL | 1.0 ms |
+| str:'maybe' | FAIL | 0.8 ms |
+| str:'yy' | FAIL | 0.8 ms |
+| str:'ye' | FAIL | 1.1 ms |
+| str:'nn' | FAIL | 1.2 ms |
+| str:'y n' | FAIL | 0.9 ms |
+| str:'1' | FAIL | 1.3 ms |
+| NoneType | FAIL | 1.4 ms |
+| int | FAIL | 1.2 ms |
+| list | FAIL | 0.8 ms |
+| bytes | FAIL | 0.8 ms |
 
 </details>
 
@@ -1121,7 +611,7 @@ Failure `str:''`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1131,7 +621,7 @@ Failure `str:' '`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1141,7 +631,7 @@ Failure `str:'maybe'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1151,7 +641,7 @@ Failure `str:'yy'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1161,7 +651,7 @@ Failure `str:'ye'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1171,7 +661,7 @@ Failure `str:'nn'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1181,7 +671,7 @@ Failure `str:'y n'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1191,7 +681,7 @@ Failure `str:'1'`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1201,7 +691,7 @@ Failure `NoneType`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1211,7 +701,7 @@ Failure `int`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1221,7 +711,7 @@ Failure `list`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1231,7 +721,7 @@ Failure `bytes`:
 ```text
 tests/test_quiz_flow.py:408: in test_invalid_replay_answers_are_asked_again
     results = play_game(make_questions(5), script, output.append, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1261,7 +751,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:431: in test_fast_correct_questions_are_retired_but_five_always_remain
     results = play_game(make_questions(8), script, output.append, clock, no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1290,7 +780,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:451: in test_retired_questions_never_return_in_later_rounds
     results = play_game(make_questions(6), script, lambda _t: None, clock, no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1319,7 +809,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:469: in test_five_question_pool_is_never_reduced
     results = play_game(make_questions(5), script, output.append,
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1348,7 +838,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:489: in test_weights_depend_only_on_the_immediately_previous_round
     results = play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 15), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1377,7 +867,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:510: in test_game_needs_at_least_five_questions
     play_game(make_questions(4), input_fn, lambda _t: None)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1406,7 +896,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:530: in test_pool_falling_below_five_is_a_hard_error
     play_game(make_questions(5), script, lambda _t: None, FakeClock([1] * 5), no_shuffle)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 During handling of the above exception, another exception occurred:
@@ -1441,7 +931,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:544: in test_game_uses_console_and_real_services_by_default
     results = play_game(make_questions(5))
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1469,8 +959,8 @@ The injected function is used, the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.1 ms |
-| output | FAIL | 1.1 ms |
+| input | FAIL | 1.3 ms |
+| output | FAIL | 1.5 ms |
 
 </details>
 
@@ -1479,7 +969,7 @@ Failure `input`:
 ```text
 tests/test_quiz_flow.py:566: in test_game_defaults_are_independent
     play_game(make_questions(5), clock=FakeClock([1] * 5), shuffle_fn=no_shuffle, **kwargs)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1489,7 +979,7 @@ Failure `output`:
 ```text
 tests/test_quiz_flow.py:566: in test_game_defaults_are_independent
     play_game(make_questions(5), clock=FakeClock([1] * 5), shuffle_fn=no_shuffle, **kwargs)
-quiz.py:61: in play_game
+quiz.py:124: in play_game
     raise NotImplementedError("play_game is not implemented yet.")
 E   NotImplementedError: play_game is not implemented yet.
 ```
@@ -1518,7 +1008,7 @@ Failure ``:
 ```text
 /Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_three/tests/test_quiz_flow.py:591: in test_main_plays_the_shared_question_file_from_any_directory
     assert quiz.main() == 0
-/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_three/quiz.py:66: in main
+/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_three/quiz.py:129: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -1547,7 +1037,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:608: in test_main_reports_question_file_errors
     assert quiz.main() == 1
-quiz.py:66: in main
+quiz.py:129: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -1575,8 +1065,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.6 ms |
-| KeyboardInterrupt | FAIL | 1.3 ms |
+| EOFError | FAIL | 1.4 ms |
+| KeyboardInterrupt | FAIL | 1.7 ms |
 
 </details>
 
@@ -1585,7 +1075,7 @@ Failure `EOFError`:
 ```text
 tests/test_quiz_flow.py:625: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:66: in main
+quiz.py:129: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -1595,7 +1085,7 @@ Failure `KeyboardInterrupt`:
 ```text
 tests/test_quiz_flow.py:625: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:66: in main
+quiz.py:129: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -1629,9 +1119,9 @@ Failure ``:
     _run_code(code, mod_globals, init_globals,
 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:87: in _run_code
     exec(code, run_globals)
-quiz.py:70: in <module>
+quiz.py:133: in <module>
     raise SystemExit(main())
-quiz.py:66: in main
+quiz.py:129: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```

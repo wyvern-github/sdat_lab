@@ -1,7 +1,7 @@
 # Test group: test_question_loader
 
 Source: `stage_three/tests/test_question_loader.py`  
-Run: 2026-11-26 23:59:39 CET (revision 3b69ba0 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:59 CET (revision fdf884e (working tree has uncommitted changes))
 
 Question loader: reading and strictly validating the JSON question file.
 
@@ -217,10 +217,10 @@ QuestionDataError 'Invalid JSON ... line N, column M'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| truncated | PASS | 4.0 ms |
-| empty-file | PASS | 2.4 ms |
-| plain-text | PASS | 1.8 ms |
-| byte-order-mark | PASS | 2.2 ms |
+| truncated | PASS | 3.3 ms |
+| empty-file | PASS | 1.9 ms |
+| plain-text | PASS | 2.7 ms |
+| byte-order-mark | PASS | 2.3 ms |
 
 </details>
 
@@ -247,11 +247,11 @@ QuestionDataError 'root must be a JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| list | PASS | 3.8 ms |
+| list | PASS | 6.0 ms |
 | str | PASS | 2.6 ms |
-| int | PASS | 1.7 ms |
-| null | PASS | 3.9 ms |
-| bool | PASS | 4.2 ms |
+| int | PASS | 3.3 ms |
+| null | PASS | 3.8 ms |
+| bool | PASS | 4.1 ms |
 
 </details>
 
@@ -278,11 +278,11 @@ QuestionDataError "'questions' must be a JSON array".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| no-key | PASS | 6.0 ms |
-| null | PASS | 3.8 ms |
-| string | PASS | 3.8 ms |
-| object | PASS | 6.3 ms |
-| wrong-key | PASS | 5.9 ms |
+| no-key | PASS | 3.6 ms |
+| null | PASS | 2.9 ms |
+| string | PASS | 5.8 ms |
+| object | PASS | 2.2 ms |
+| wrong-key | PASS | 2.2 ms |
 
 </details>
 
@@ -309,12 +309,12 @@ Fewer than five raise 'at least 5 questions'; five or more load.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 7.2 ms |
-| 1-False | PASS | 3.2 ms |
-| 4-False | PASS | 6.6 ms |
-| 5-True | PASS | 6.9 ms |
-| 6-True | PASS | 7.8 ms |
-| 146-True | PASS | 20.6 ms |
+| 0-False | PASS | 2.1 ms |
+| 1-False | PASS | 3.6 ms |
+| 4-False | PASS | 2.5 ms |
+| 5-True | PASS | 2.8 ms |
+| 6-True | PASS | 2.9 ms |
+| 146-True | PASS | 26.3 ms |
 
 </details>
 
@@ -341,16 +341,16 @@ QuestionDataError naming questions[index] and 'JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-malformed | PASS | 6.6 ms |
-| first-5 | PASS | 2.5 ms |
-| first-None | PASS | 2.3 ms |
-| first-bad3 | PASS | 4.7 ms |
-| first-True | PASS | 6.8 ms |
-| last-malformed | PASS | 14.5 ms |
-| last-5 | PASS | 7.3 ms |
-| last-None | PASS | 4.6 ms |
-| last-bad3 | PASS | 13.0 ms |
-| last-True | PASS | 4.1 ms |
+| first-malformed | PASS | 2.7 ms |
+| first-5 | PASS | 3.5 ms |
+| first-None | PASS | 3.0 ms |
+| first-bad3 | PASS | 2.1 ms |
+| first-True | PASS | 2.2 ms |
+| last-malformed | PASS | 2.8 ms |
+| last-5 | PASS | 2.9 ms |
+| last-None | PASS | 4.3 ms |
+| last-bad3 | PASS | 2.7 ms |
+| last-True | PASS | 2.3 ms |
 
 </details>
 
@@ -377,12 +377,12 @@ Error names questions[2] and every missing field.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| question | PASS | 5.0 ms |
-| options | PASS | 3.6 ms |
-| correct_answer | PASS | 3.0 ms |
-| difficulty | PASS | 4.5 ms |
-| question+options | PASS | 4.2 ms |
-| question+options+correct_answer+difficulty | PASS | 5.3 ms |
+| question | PASS | 2.2 ms |
+| options | PASS | 3.0 ms |
+| correct_answer | PASS | 2.5 ms |
+| difficulty | PASS | 2.0 ms |
+| question+options | PASS | 2.6 ms |
+| question+options+correct_answer+difficulty | PASS | 2.3 ms |
 
 </details>
 
@@ -411,12 +411,12 @@ QuestionDataError 'question must be a non-empty string'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 5.2 ms |
-| type-int | PASS | 3.6 ms |
-| type-list | PASS | 3.4 ms |
-| content-empty | PASS | 3.1 ms |
-| content-spaces | PASS | 3.1 ms |
-| content-whitespace | PASS | 6.5 ms |
+| type-null | PASS | 3.0 ms |
+| type-int | PASS | 3.0 ms |
+| type-list | PASS | 2.2 ms |
+| content-empty | PASS | 2.5 ms |
+| content-spaces | PASS | 2.4 ms |
+| content-whitespace | PASS | 3.7 ms |
 
 </details>
 
@@ -445,14 +445,14 @@ QuestionDataError 'options must contain exactly the labels'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 4.0 ms |
-| type-list | PASS | 2.9 ms |
-| type-string | PASS | 3.6 ms |
-| labels-empty | PASS | 5.1 ms |
-| labels-three | PASS | 3.4 ms |
-| labels-five | PASS | 2.5 ms |
-| labels-wrong | PASS | 5.7 ms |
-| labels-lowercase | PASS | 2.7 ms |
+| type-null | PASS | 2.2 ms |
+| type-list | PASS | 2.0 ms |
+| type-string | PASS | 2.6 ms |
+| labels-empty | PASS | 2.2 ms |
+| labels-three | PASS | 3.1 ms |
+| labels-five | PASS | 2.0 ms |
+| labels-wrong | PASS | 2.0 ms |
+| labels-lowercase | PASS | 2.6 ms |
 
 </details>
 
@@ -480,16 +480,16 @@ QuestionDataError 'options values must be non-empty strings'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-label-type-null | PASS | 20.5 ms |
-| first-label-type-int | PASS | 3.0 ms |
-| first-label-type-list | PASS | 4.0 ms |
-| first-label-content-empty | PASS | 2.5 ms |
-| first-label-content-space | PASS | 2.6 ms |
-| last-label-type-null | PASS | 2.9 ms |
-| last-label-type-int | PASS | 4.2 ms |
-| last-label-type-list | PASS | 2.4 ms |
-| last-label-content-empty | PASS | 3.8 ms |
-| last-label-content-space | PASS | 2.9 ms |
+| first-label-type-null | PASS | 2.6 ms |
+| first-label-type-int | PASS | 3.3 ms |
+| first-label-type-list | PASS | 2.7 ms |
+| first-label-content-empty | PASS | 2.7 ms |
+| first-label-content-space | PASS | 2.5 ms |
+| last-label-type-null | PASS | 3.5 ms |
+| last-label-type-int | PASS | 3.3 ms |
+| last-label-type-list | PASS | 3.2 ms |
+| last-label-content-empty | PASS | 2.8 ms |
+| last-label-content-space | PASS | 3.4 ms |
 
 </details>
 
@@ -518,14 +518,14 @@ QuestionDataError 'correct_answer must be one of A, B, C, or D'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.5 ms |
-| type-int | PASS | 2.2 ms |
-| type-list | PASS | 2.7 ms |
-| label-empty | PASS | 2.0 ms |
-| label-lowercase | PASS | 2.9 ms |
-| label-after-d | PASS | 2.7 ms |
-| label-before-a | PASS | 1.9 ms |
-| label-two-letters | PASS | 2.6 ms |
+| type-null | PASS | 2.3 ms |
+| type-int | PASS | 1.9 ms |
+| type-list | PASS | 2.1 ms |
+| label-empty | PASS | 2.2 ms |
+| label-lowercase | PASS | 2.4 ms |
+| label-after-d | PASS | 2.8 ms |
+| label-before-a | PASS | 2.2 ms |
+| label-two-letters | PASS | 2.7 ms |
 | label-padded | PASS | 2.1 ms |
 
 </details>
@@ -554,13 +554,13 @@ QuestionDataError 'difficulty must be easy, medium, or hard'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.8 ms |
-| type-int | PASS | 4.0 ms |
-| type-list | PASS | 3.3 ms |
-| value-empty | PASS | 3.1 ms |
-| value-unknown | PASS | 4.5 ms |
-| value-uppercase | PASS | 3.5 ms |
-| value-padded | PASS | 2.3 ms |
+| type-null | PASS | 3.3 ms |
+| type-int | PASS | 3.5 ms |
+| type-list | PASS | 2.6 ms |
+| value-empty | PASS | 2.4 ms |
+| value-unknown | PASS | 2.4 ms |
+| value-uppercase | PASS | 3.9 ms |
+| value-padded | PASS | 2.8 ms |
 
 </details>
 
@@ -587,18 +587,18 @@ The question is returned with the same difficulty and label.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-easy | PASS | 2.4 ms |
-| A-medium | PASS | 3.9 ms |
-| A-hard | PASS | 3.7 ms |
-| B-easy | PASS | 2.3 ms |
-| B-medium | PASS | 2.4 ms |
-| B-hard | PASS | 3.7 ms |
-| C-easy | PASS | 2.3 ms |
-| C-medium | PASS | 3.2 ms |
-| C-hard | PASS | 2.7 ms |
-| D-easy | PASS | 3.2 ms |
-| D-medium | PASS | 3.2 ms |
-| D-hard | PASS | 3.4 ms |
+| A-easy | PASS | 2.5 ms |
+| A-medium | PASS | 2.5 ms |
+| A-hard | PASS | 2.7 ms |
+| B-easy | PASS | 2.7 ms |
+| B-medium | PASS | 2.5 ms |
+| B-hard | PASS | 3.2 ms |
+| C-easy | PASS | 3.9 ms |
+| C-medium | PASS | 4.0 ms |
+| C-hard | PASS | 3.0 ms |
+| D-easy | PASS | 2.7 ms |
+| D-medium | PASS | 2.7 ms |
+| D-hard | PASS | 2.4 ms |
 
 </details>
 

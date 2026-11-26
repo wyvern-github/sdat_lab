@@ -123,7 +123,12 @@ def calculate_round_result(records: Sequence[AnswerRecord]) -> RoundResult:
 
 def eligible_question_ids(round_result: RoundResult) -> set[int]:
     """Return IDs answered correctly in strictly less than the round average."""
-    raise NotImplementedError("eligible_question_ids is not implemented yet.")
+    return {
+        record.question.question_id
+        for record in round_result.records
+        if record.correct
+        and record.elapsed_seconds < round_result.average_response_time
+    }
 
 
 def update_question_pool(
@@ -131,4 +136,24 @@ def update_question_pool(
     round_result: RoundResult,
 ) -> tuple[QuestionItem, ...]:
     """Retire eligible questions in pool order without going below five."""
-    raise NotImplementedError("update_question_pool is not implemented yet.")
+    if len(question_pool) < MINIMUM_QUESTION_COUNT:
+        raise ValueError(
+            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
+        )
+
+    eligible_ids = eligible_question_ids(round_result)
+    retired_ids = set()
+    remaining_count = len(question_pool)
+    for question in question_pool:
+        if (
+            question.question_id in eligible_ids
+            and remaining_count > MINIMUM_QUESTION_COUNT
+        ):
+            retired_ids.add(question.question_id)
+            remaining_count -= 1
+
+    return tuple(
+        question
+        for question in question_pool
+        if question.question_id not in retired_ids
+    )

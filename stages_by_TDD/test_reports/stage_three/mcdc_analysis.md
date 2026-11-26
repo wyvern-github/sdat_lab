@@ -1,10 +1,10 @@
 # Stage Three - MC/DC analysis
 
-Run: 2026-11-26 23:59:39 CET (revision 3b69ba0 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:59 CET (revision fdf884e (working tree has uncommitted changes))
 
 Every `and` / `or` expression of the stage source files is instrumented while the tests run. For each condition the report lists an independence pair: two evaluations in which only that condition (among the evaluated ones) differs and the decision outcome flips (masking MC/DC; short-circuited conditions are marked `-`).
 
-**MC/DC coverage: 100.0% (18/18 conditions)**
+**MC/DC coverage: 100.0% (22/22 conditions)**
 
 ## stage_three/question_loader.py:72
 
@@ -69,8 +69,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-exactly-10s]; test_unsupported_difficulty_is_rejected[type-int] | yes |
-| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-exactly-10s]; test_unsupported_difficulty_is_rejected[value-capitalised] | yes |
+| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_elapsed_time_is_recorded_for_every_kind_of_answer[correct]; test_unsupported_difficulty_is_rejected[type-int] | yes |
+| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_elapsed_time_is_recorded_for_every_kind_of_answer[correct]; test_unsupported_difficulty_is_rejected[value-capitalised] | yes |
 
 ## stage_three/round_engine.py:86
 
@@ -80,8 +80,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `previous_record is None` | FF -> False; T- -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-exactly-10s]; test_first_round_weight_is_the_base_weight[easy] | yes |
-| C2 | `previous_record.question.question_id != question.question_id` | FF -> False; FT -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-exactly-10s]; test_record_of_another_question_does_not_change_the_weight | yes |
+| C1 | `previous_record is None` | FF -> False; T- -> True | test_later_round_weights_come_from_the_previous_round_only; test_elapsed_time_is_recorded_for_every_kind_of_answer[correct] | yes |
+| C2 | `previous_record.question.question_id != question.question_id` | FF -> False; FT -> True | test_later_round_weights_come_from_the_previous_round_only; test_record_of_another_question_does_not_change_the_weight | yes |
 
 ## stage_three/round_engine.py:91
 
@@ -91,8 +91,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not previous_record.correct` | FF -> False; T- -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-fast]; test_adaptive_weight_adds_at_most_one_point[easy-1-missed-and-exactly-slow] | yes |
-| C2 | `previous_record.elapsed_seconds >= SLOW_ANSWER_SECONDS` | FF -> False; FT -> True | test_adaptive_weight_adds_at_most_one_point[easy-1-correct-fast]; test_adaptive_weight_adds_at_most_one_point[easy-1-correct-exactly-10s] | yes |
+| C1 | `not previous_record.correct` | FF -> False; T- -> True | test_later_round_weights_come_from_the_previous_round_only; test_later_round_weights_come_from_the_previous_round_only | yes |
+| C2 | `previous_record.elapsed_seconds >= SLOW_ANSWER_SECONDS` | FF -> False; FT -> True | test_later_round_weights_come_from_the_previous_round_only; test_later_round_weights_come_from_the_previous_round_only | yes |
 
 ## stage_three/round_engine.py:103
 
@@ -102,5 +102,27 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not isfinite(record.elapsed_seconds)` | FF -> False; T- -> True | test_equal_to_average_is_not_faster_than_average[all-equal-to-average]; test_round_result_rejects_invalid_elapsed_times[type-inf] | yes |
-| C2 | `record.elapsed_seconds < 0` | FF -> False; FT -> True | test_equal_to_average_is_not_faster_than_average[all-equal-to-average]; test_round_result_rejects_invalid_elapsed_times[value-just-below-zero] | yes |
+| C1 | `not isfinite(record.elapsed_seconds)` | FF -> False; T- -> True | test_elapsed_time_is_recorded_for_every_kind_of_answer[correct]; test_round_result_rejects_invalid_elapsed_times[type-inf] | yes |
+| C2 | `record.elapsed_seconds < 0` | FF -> False; FT -> True | test_elapsed_time_is_recorded_for_every_kind_of_answer[correct]; test_round_result_rejects_invalid_elapsed_times[value-just-below-zero] | yes |
+
+## stage_three/round_engine.py:129
+
+`record.correct and record.elapsed_seconds < round_result.average_response_time`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `record.correct` | F- -> False; TT -> True | test_equal_to_average_is_not_faster_than_average[all-wrong]; test_equal_to_average_is_not_faster_than_average[equal-to-average-excluded] | yes |
+| C2 | `record.elapsed_seconds < round_result.average_response_time` | TF -> False; TT -> True | test_equal_to_average_is_not_faster_than_average[all-equal-to-average]; test_equal_to_average_is_not_faster_than_average[equal-to-average-excluded] | yes |
+
+## stage_three/round_engine.py:149
+
+`question.question_id in eligible_ids and remaining_count > MINIMUM_QUESTION_COUNT`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `question.question_id in eligible_ids` | F- -> False; TT -> True | test_retirement_follows_pool_order_not_answer_order; test_retirement_follows_pool_order_not_answer_order | yes |
+| C2 | `remaining_count > MINIMUM_QUESTION_COUNT` | TF -> False; TT -> True | test_retirement_follows_pool_order_not_answer_order; test_retirement_follows_pool_order_not_answer_order | yes |
