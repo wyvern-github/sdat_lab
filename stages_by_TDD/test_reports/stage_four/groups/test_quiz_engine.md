@@ -1,7 +1,7 @@
 # Test group: test_quiz_engine
 
 Source: `stage_four/tests/test_quiz_engine.py`  
-Run: 2026-11-27 00:01:16 CET (revision a414cd1 (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:30 CET (revision 5fc7aac (working tree has uncommitted changes))
 
 Quiz engine: session selection, rounds, adaptive weights, and statistics.
 
@@ -98,16 +98,16 @@ The documented whole percentage.
 | zero | PASS | 0.7 ms |
 | full | PASS | 0.7 ms |
 | brief-example | PASS | 0.8 ms |
-| third-rounds-down | PASS | 0.8 ms |
-| two-thirds-rounds-up | PASS | 0.8 ms |
-| 12.5-rounds-up | PASS | 0.9 ms |
-| 37.5-rounds-up | PASS | 0.8 ms |
+| third-rounds-down | PASS | 0.7 ms |
+| two-thirds-rounds-up | PASS | 0.7 ms |
+| 12.5-rounds-up | PASS | 0.7 ms |
+| 37.5-rounds-up | PASS | 0.7 ms |
 | 62.5-rounds-up | PASS | 0.7 ms |
-| 0.5-rounds-up | PASS | 1.5 ms |
-| 99.5-rounds-up | PASS | 0.8 ms |
+| 0.5-rounds-up | PASS | 0.8 ms |
+| 99.5-rounds-up | PASS | 0.7 ms |
 | 0.497-rounds-down | PASS | 0.7 ms |
-| whole-zero-gives-zero | PASS | 0.8 ms |
-| whole-negative-gives-zero | PASS | 0.7 ms |
+| whole-zero-gives-zero | PASS | 0.9 ms |
+| whole-negative-gives-zero | PASS | 0.9 ms |
 
 </details>
 
@@ -172,11 +172,11 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 11.5 ms |
-| 1 | PASS | 12.3 ms |
-| 7 | PASS | 9.9 ms |
-| 42 | PASS | 11.6 ms |
-| 2024 | PASS | 11.4 ms |
+| 0 | PASS | 9.5 ms |
+| 1 | PASS | 9.9 ms |
+| 7 | PASS | 10.6 ms |
+| 42 | PASS | 9.6 ms |
+| 2024 | PASS | 10.5 ms |
 
 </details>
 
@@ -260,8 +260,8 @@ ValueError "Topic 'git_github' needs at least 4 questions".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 1.4 ms |
-| 3 | PASS | 1.1 ms |
+| 0 | PASS | 1.7 ms |
+| 3 | PASS | 1.2 ms |
 
 </details>
 
@@ -307,7 +307,7 @@ ValueError mentioning 'sampler'; no partial session is built.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty-result | PASS | 0.9 ms |
+| empty-result | PASS | 1.0 ms |
 | two-results | PASS | 0.8 ms |
 | foreign-question | PASS | 0.8 ms |
 
@@ -374,10 +374,10 @@ Only 24 prepares; others raise 'exactly 24 questions'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.0 ms |
+| 0-False | PASS | 0.8 ms |
 | 23-False | PASS | 0.8 ms |
-| 24-True | PASS | 0.8 ms |
-| 25-False | PASS | 1.5 ms |
+| 24-True | PASS | 0.9 ms |
+| 25-False | PASS | 1.0 ms |
 
 </details>
 
@@ -424,7 +424,7 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | easy-1 | PASS | 0.7 ms |
-| medium-2 | PASS | 0.8 ms |
+| medium-2 | PASS | 0.7 ms |
 | hard-3 | PASS | 0.6 ms |
 
 </details>
@@ -453,12 +453,12 @@ ValueError 'Unsupported difficulty'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-null | PASS | 0.8 ms |
-| type-int | PASS | 0.8 ms |
-| type-list | PASS | 0.7 ms |
-| type-dict | PASS | 0.8 ms |
-| value-unknown | PASS | 0.7 ms |
+| type-int | PASS | 0.6 ms |
+| type-list | PASS | 0.6 ms |
+| type-dict | PASS | 0.6 ms |
+| value-unknown | PASS | 0.6 ms |
 | value-capital | PASS | 0.6 ms |
-| value-empty | PASS | 1.5 ms |
+| value-empty | PASS | 0.8 ms |
 
 </details>
 
@@ -486,30 +486,30 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | PASS | 1.7 ms |
-| easy-1-correct-just-below-10s | PASS | 1.2 ms |
-| easy-1-correct-exactly-10s | PASS | 0.9 ms |
-| easy-1-correct-just-above-10s | PASS | 1.1 ms |
-| easy-1-missed-instant | PASS | 1.1 ms |
+| easy-1-correct-instant | PASS | 1.3 ms |
+| easy-1-correct-just-below-10s | PASS | 1.1 ms |
+| easy-1-correct-exactly-10s | PASS | 1.0 ms |
+| easy-1-correct-just-above-10s | PASS | 0.9 ms |
+| easy-1-missed-instant | PASS | 0.8 ms |
 | easy-1-missed-just-below-10s | PASS | 0.8 ms |
 | easy-1-missed-and-slow-still-plus-one | PASS | 0.9 ms |
-| easy-1-missed-very-slow | PASS | 1.9 ms |
-| medium-2-correct-instant | PASS | 1.1 ms |
-| medium-2-correct-just-below-10s | PASS | 1.0 ms |
-| medium-2-correct-exactly-10s | PASS | 0.8 ms |
-| medium-2-correct-just-above-10s | PASS | 0.8 ms |
-| medium-2-missed-instant | PASS | 1.0 ms |
-| medium-2-missed-just-below-10s | PASS | 0.8 ms |
-| medium-2-missed-and-slow-still-plus-one | PASS | 0.8 ms |
+| easy-1-missed-very-slow | PASS | 0.9 ms |
+| medium-2-correct-instant | PASS | 0.8 ms |
+| medium-2-correct-just-below-10s | PASS | 0.8 ms |
+| medium-2-correct-exactly-10s | PASS | 1.0 ms |
+| medium-2-correct-just-above-10s | PASS | 1.1 ms |
+| medium-2-missed-instant | PASS | 0.8 ms |
+| medium-2-missed-just-below-10s | PASS | 0.9 ms |
+| medium-2-missed-and-slow-still-plus-one | PASS | 0.9 ms |
 | medium-2-missed-very-slow | PASS | 0.8 ms |
-| hard-3-correct-instant | PASS | 0.9 ms |
-| hard-3-correct-just-below-10s | PASS | 1.9 ms |
-| hard-3-correct-exactly-10s | PASS | 1.2 ms |
-| hard-3-correct-just-above-10s | PASS | 1.0 ms |
+| hard-3-correct-instant | PASS | 0.8 ms |
+| hard-3-correct-just-below-10s | PASS | 0.9 ms |
+| hard-3-correct-exactly-10s | PASS | 0.8 ms |
+| hard-3-correct-just-above-10s | PASS | 0.8 ms |
 | hard-3-missed-instant | PASS | 0.9 ms |
-| hard-3-missed-just-below-10s | PASS | 0.8 ms |
-| hard-3-missed-and-slow-still-plus-one | PASS | 0.8 ms |
-| hard-3-missed-very-slow | PASS | 0.8 ms |
+| hard-3-missed-just-below-10s | PASS | 1.0 ms |
+| hard-3-missed-and-slow-still-plus-one | PASS | 1.2 ms |
+| hard-3-missed-very-slow | PASS | 1.2 ms |
 
 </details>
 
@@ -575,9 +575,9 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 12.5-up | PASS | 0.8 ms |
-| 37.5-up | PASS | 1.5 ms |
-| full | PASS | 1.0 ms |
-| zero | PASS | 1.0 ms |
+| 37.5-up | PASS | 0.8 ms |
+| full | PASS | 0.8 ms |
+| zero | PASS | 0.8 ms |
 
 </details>
 
@@ -625,7 +625,7 @@ ValueError 'finite and non-negative'.
 | --- | --- | ---: |
 | -0.001 | PASS | 0.8 ms |
 | -1.0 | PASS | 0.6 ms |
-| nan | PASS | 0.6 ms |
+| nan | PASS | 0.9 ms |
 | inf | PASS | 0.6 ms |
 | -inf | PASS | 0.6 ms |
 
@@ -654,8 +654,8 @@ ValueError 'weight must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 0.8 ms |
-| -1 | PASS | 0.7 ms |
+| 0 | PASS | 0.9 ms |
+| -1 | PASS | 0.6 ms |
 
 </details>
 
@@ -683,21 +683,21 @@ True only for the valid group.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| int-zero | PASS | 1.3 ms |
-| float-zero | PASS | 0.7 ms |
-| negative-zero | PASS | 0.9 ms |
-| float | PASS | 0.9 ms |
-| huge-finite | PASS | 0.7 ms |
+| int-zero | PASS | 0.6 ms |
+| float-zero | PASS | 0.6 ms |
+| negative-zero | PASS | 0.6 ms |
+| float | PASS | 0.6 ms |
+| huge-finite | PASS | 0.6 ms |
 | c1-string | PASS | 0.6 ms |
 | c1-null | PASS | 0.6 ms |
 | c1-list | PASS | 0.6 ms |
-| c2-bool-true | PASS | 0.7 ms |
-| c2-bool-false | PASS | 0.6 ms |
+| c2-bool-true | PASS | 1.1 ms |
+| c2-bool-false | PASS | 0.7 ms |
 | c3-nan | PASS | 0.7 ms |
-| c3-inf | PASS | 0.7 ms |
-| c3-minus-inf | PASS | 1.0 ms |
-| c4-just-below-zero | PASS | 0.7 ms |
-| c4-negative-int | PASS | 0.8 ms |
+| c3-inf | PASS | 0.8 ms |
+| c3-minus-inf | PASS | 0.6 ms |
+| c4-just-below-zero | PASS | 0.6 ms |
+| c4-negative-int | PASS | 0.6 ms |
 
 </details>
 
@@ -820,12 +820,12 @@ ValueError 'Elapsed'; no answer is recorded.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| -1.0 | PASS | 1.9 ms |
-| nan | PASS | 1.6 ms |
-| inf | PASS | 1.5 ms |
+| -1.0 | PASS | 1.5 ms |
+| nan | PASS | 1.3 ms |
+| inf | PASS | 1.4 ms |
 | True | PASS | 1.3 ms |
-| 2 | PASS | 1.3 ms |
-| None | PASS | 1.3 ms |
+| 2 | PASS | 1.2 ms |
+| None | PASS | 1.8 ms |
 
 </details>
 
@@ -853,19 +853,19 @@ selected_answer is the upper-case label or None; correct only when it equals the
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| lowercase | PASS | 1.4 ms |
-| padded | PASS | 1.4 ms |
-| tab-newline | PASS | 1.8 ms |
-| uppercase | PASS | 1.4 ms |
-| empty | PASS | 1.5 ms |
-| e | PASS | 1.5 ms |
-| at-sign | PASS | 1.4 ms |
-| two-letters | PASS | 1.3 ms |
-| null | PASS | 1.3 ms |
+| lowercase | PASS | 1.8 ms |
+| padded | PASS | 1.5 ms |
+| tab-newline | PASS | 1.4 ms |
+| uppercase | PASS | 1.3 ms |
+| empty | PASS | 1.3 ms |
+| e | PASS | 1.3 ms |
+| at-sign | PASS | 1.5 ms |
+| two-letters | PASS | 1.8 ms |
+| null | PASS | 1.4 ms |
 | int | PASS | 1.5 ms |
-| list | PASS | 2.0 ms |
-| dict | PASS | 1.8 ms |
-| bytes | PASS | 1.6 ms |
+| list | PASS | 1.4 ms |
+| dict | PASS | 1.4 ms |
+| bytes | PASS | 1.4 ms |
 
 </details>
 
@@ -1197,9 +1197,9 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| improvement | PASS | 4.1 ms |
-| decline | PASS | 4.2 ms |
-| unchanged | PASS | 4.6 ms |
+| improvement | PASS | 4.6 ms |
+| decline | PASS | 4.3 ms |
+| unchanged | PASS | 4.0 ms |
 
 </details>
 

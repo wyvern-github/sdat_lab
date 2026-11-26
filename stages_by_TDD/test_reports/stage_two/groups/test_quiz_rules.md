@@ -1,7 +1,7 @@
 # Test group: test_quiz_rules
 
 Source: `stage_two/tests/test_quiz_rules.py`  
-Run: 2026-11-27 00:01:10 CET (revision a414cd1 (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:20 CET (revision 5fc7aac (working tree has uncommitted changes))
 
 Quiz rules: answer checking, difficulty weights, weighted score, percentage.
 
@@ -55,20 +55,20 @@ Correct exactly when the two labels are identical.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | A-A | PASS | 0.7 ms |
-| A-B | PASS | 0.8 ms |
-| A-C | PASS | 0.8 ms |
-| A-D | PASS | 0.8 ms |
-| B-A | PASS | 0.7 ms |
-| B-B | PASS | 0.6 ms |
+| A-B | PASS | 0.6 ms |
+| A-C | PASS | 0.6 ms |
+| A-D | PASS | 0.6 ms |
+| B-A | PASS | 0.6 ms |
+| B-B | PASS | 1.1 ms |
 | B-C | PASS | 0.6 ms |
 | B-D | PASS | 0.6 ms |
-| C-A | PASS | 0.6 ms |
+| C-A | PASS | 0.7 ms |
 | C-B | PASS | 0.6 ms |
 | C-C | PASS | 0.6 ms |
 | C-D | PASS | 0.6 ms |
-| D-A | PASS | 0.7 ms |
-| D-B | PASS | 0.8 ms |
-| D-C | PASS | 0.8 ms |
+| D-A | PASS | 0.6 ms |
+| D-B | PASS | 0.6 ms |
+| D-C | PASS | 0.6 ms |
 | D-D | PASS | 0.6 ms |
 
 </details>
@@ -96,26 +96,26 @@ Judged correct.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'a'-'A' | PASS | 0.7 ms |
+| 'a'-'A' | PASS | 0.6 ms |
 | ' a '-'A' | PASS | 0.7 ms |
-| '\\tA\\n'-'A' | PASS | 0.6 ms |
-| '  A'-'A' | PASS | 0.7 ms |
-| 'A   '-'A' | PASS | 0.6 ms |
-| 'b'-'B' | PASS | 0.6 ms |
+| '\\tA\\n'-'A' | PASS | 0.7 ms |
+| '  A'-'A' | PASS | 0.8 ms |
+| 'A   '-'A' | PASS | 0.8 ms |
+| 'b'-'B' | PASS | 0.7 ms |
 | ' b '-'B' | PASS | 0.7 ms |
 | '\\tB\\n'-'B' | PASS | 0.6 ms |
-| '  B'-'B' | PASS | 0.7 ms |
+| '  B'-'B' | PASS | 0.6 ms |
 | 'B   '-'B' | PASS | 0.7 ms |
-| 'c'-'C' | PASS | 0.8 ms |
-| ' c '-'C' | PASS | 0.8 ms |
-| '\\tC\\n'-'C' | PASS | 0.7 ms |
-| '  C'-'C' | PASS | 0.7 ms |
+| 'c'-'C' | PASS | 0.6 ms |
+| ' c '-'C' | PASS | 0.6 ms |
+| '\\tC\\n'-'C' | PASS | 0.6 ms |
+| '  C'-'C' | PASS | 0.6 ms |
 | 'C   '-'C' | PASS | 0.7 ms |
-| 'd'-'D' | PASS | 0.6 ms |
-| ' d '-'D' | PASS | 0.6 ms |
+| 'd'-'D' | PASS | 0.7 ms |
+| ' d '-'D' | PASS | 0.8 ms |
 | '\\tD\\n'-'D' | PASS | 0.6 ms |
-| '  D'-'D' | PASS | 0.6 ms |
-| 'D   '-'D' | PASS | 0.6 ms |
+| '  D'-'D' | PASS | 0.8 ms |
+| 'D   '-'D' | PASS | 0.8 ms |
 
 </details>
 
@@ -145,22 +145,22 @@ False without raising an exception.
 | --- | --- | ---: |
 | str:'' | PASS | 0.6 ms |
 | str:' ' | PASS | 0.6 ms |
-| str:'X' | PASS | 0.7 ms |
-| str:'AA' | PASS | 0.6 ms |
-| str:'A!' | PASS | 0.9 ms |
-| str:'1' | PASS | 0.6 ms |
-| str:'@' | PASS | 0.6 ms |
-| str:'E' | PASS | 0.7 ms |
+| str:'X' | PASS | 0.5 ms |
+| str:'AA' | PASS | 0.5 ms |
+| str:'A!' | PASS | 0.5 ms |
+| str:'1' | PASS | 0.5 ms |
+| str:'@' | PASS | 0.5 ms |
+| str:'E' | PASS | 0.6 ms |
 | str:'`' | PASS | 0.6 ms |
-| str:'e' | PASS | 0.6 ms |
-| NoneType: | PASS | 0.6 ms |
-| int: | PASS | 0.6 ms |
-| float: | PASS | 0.7 ms |
-| bool: | PASS | 0.7 ms |
+| str:'e' | PASS | 0.8 ms |
+| NoneType: | PASS | 0.7 ms |
+| int: | PASS | 0.7 ms |
+| float: | PASS | 0.6 ms |
+| bool: | PASS | 0.6 ms |
 | list: | PASS | 0.6 ms |
-| dict: | PASS | 0.7 ms |
-| bytes: | PASS | 0.7 ms |
-| object: | PASS | 0.9 ms |
+| dict: | PASS | 0.5 ms |
+| bytes: | PASS | 0.6 ms |
+| object: | PASS | 0.5 ms |
 
 </details>
 
@@ -187,9 +187,9 @@ The weight from the brief's table.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1 | PASS | 0.7 ms |
-| medium-2 | PASS | 0.7 ms |
-| hard-3 | PASS | 0.7 ms |
+| easy-1 | PASS | 0.6 ms |
+| medium-2 | PASS | 0.6 ms |
+| hard-3 | PASS | 0.6 ms |
 
 </details>
 
@@ -219,12 +219,12 @@ ValueError 'Unsupported difficulty'.
 | --- | --- | ---: |
 | type-null | PASS | 0.8 ms |
 | type-int | PASS | 0.6 ms |
-| type-unhashable-list | PASS | 0.6 ms |
+| type-unhashable-list | PASS | 0.8 ms |
 | type-unhashable-dict | PASS | 0.6 ms |
 | value-unknown | PASS | 0.6 ms |
-| value-capitalised | PASS | 0.6 ms |
+| value-capitalised | PASS | 0.7 ms |
 | value-empty | PASS | 0.6 ms |
-| value-padded | PASS | 0.7 ms |
+| value-padded | PASS | 0.6 ms |
 
 </details>
 
@@ -253,8 +253,8 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | one-wrong | PASS | 0.7 ms |
-| all-wrong | PASS | 0.9 ms |
-| all-correct | PASS | 0.8 ms |
+| all-wrong | PASS | 0.7 ms |
+| all-correct | PASS | 0.7 ms |
 | only-last-medium | PASS | 0.7 ms |
 | only-first-easy | PASS | 0.7 ms |
 | only-hard | PASS | 0.7 ms |
@@ -285,8 +285,8 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | easy | PASS | 0.6 ms |
-| medium | PASS | 0.6 ms |
-| hard | PASS | 0.6 ms |
+| medium | PASS | 1.0 ms |
+| hard | PASS | 0.7 ms |
 
 </details>
 
@@ -314,9 +314,9 @@ ValueError 'same number'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | one-answer-missing | PASS | 0.8 ms |
-| one-answer-extra | PASS | 0.7 ms |
-| no-answers | PASS | 0.8 ms |
-| extra-for-one-question | PASS | 1.1 ms |
+| one-answer-extra | PASS | 0.8 ms |
+| no-answers | PASS | 0.7 ms |
+| extra-for-one-question | PASS | 0.7 ms |
 
 </details>
 
@@ -381,23 +381,23 @@ The documented percentage.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| zero-of-one | PASS | 1.0 ms |
-| full-of-one | PASS | 0.8 ms |
-| brief-example | PASS | 1.1 ms |
-| zero | PASS | 0.9 ms |
-| full | PASS | 0.8 ms |
+| zero-of-one | PASS | 0.7 ms |
+| full-of-one | PASS | 0.7 ms |
+| brief-example | PASS | 0.7 ms |
+| zero | PASS | 0.7 ms |
+| full | PASS | 0.9 ms |
 | third-rounds-down | PASS | 0.8 ms |
 | two-thirds-rounds-up | PASS | 0.7 ms |
-| half-12.5-rounds-up | PASS | 1.7 ms |
-| half-37.5-rounds-up | PASS | 1.4 ms |
-| half-62.5-rounds-up | PASS | 1.2 ms |
-| half-87.5-rounds-up | PASS | 0.9 ms |
-| half-0.5-rounds-up | PASS | 1.5 ms |
-| half-99.5-rounds-up | PASS | 0.9 ms |
-| just-below-half | PASS | 0.8 ms |
-| 0.497-rounds-down | PASS | 1.0 ms |
-| 99-percent | PASS | 1.6 ms |
-| tiny-share | PASS | 2.3 ms |
+| half-12.5-rounds-up | PASS | 0.7 ms |
+| half-37.5-rounds-up | PASS | 0.7 ms |
+| half-62.5-rounds-up | PASS | 0.8 ms |
+| half-87.5-rounds-up | PASS | 0.8 ms |
+| half-0.5-rounds-up | PASS | 0.8 ms |
+| half-99.5-rounds-up | PASS | 0.7 ms |
+| just-below-half | PASS | 0.7 ms |
+| 0.497-rounds-down | PASS | 0.7 ms |
+| 99-percent | PASS | 0.8 ms |
+| tiny-share | PASS | 1.0 ms |
 | large-values-99.95 | PASS | 1.0 ms |
 
 </details>
@@ -425,8 +425,8 @@ ValueError 'maximum score must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 1.0 ms |
-| -1 | PASS | 1.3 ms |
-| -10 | PASS | 4.0 ms |
+| 0 | PASS | 0.9 ms |
+| -1 | PASS | 1.0 ms |
+| -10 | PASS | 2.6 ms |
 
 </details>

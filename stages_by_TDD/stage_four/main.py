@@ -16,7 +16,18 @@ DEFAULT_QUESTION_FILE = Path(__file__).resolve().parents[1] / "quiz_questions.js
 
 def main() -> int:
     """Load the shared bank and show the quiz window."""
-    raise NotImplementedError("main is not implemented yet.")
+    app = QApplication(sys.argv)
+    try:
+        questions = load_questions(DEFAULT_QUESTION_FILE)
+    except QuestionDataError as error:
+        message = f"Error loading quiz questions: {error}"
+        print(message, file=sys.stderr)
+        QMessageBox.critical(None, "Quiz startup error", str(error))
+        return 1
+
+    window = MainWindow(questions)
+    window.show()
+    return app.exec()
 
 
 if __name__ == "__main__":
