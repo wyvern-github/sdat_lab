@@ -1,7 +1,7 @@
 # Test group: test_answer_checking
 
 Source: `stage_one/tests/test_answer_checking.py`  
-Run: 2026-11-26 23:56:44 CET (revision 16783ef (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:09 CET (revision a1b915d (working tree has uncommitted changes))
 
 Answer checking: how a typed answer is matched against the correct label.
 
@@ -47,22 +47,22 @@ The answer is correct exactly when both labels are identical.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-A | PASS | 0.8 ms |
+| A-A | PASS | 1.1 ms |
 | A-B | PASS | 0.7 ms |
-| A-C | PASS | 0.7 ms |
+| A-C | PASS | 0.6 ms |
 | A-D | PASS | 0.8 ms |
 | B-A | PASS | 0.6 ms |
-| B-B | PASS | 0.6 ms |
-| B-C | PASS | 0.7 ms |
+| B-B | PASS | 1.2 ms |
+| B-C | PASS | 1.0 ms |
 | B-D | PASS | 0.7 ms |
-| C-A | PASS | 0.7 ms |
-| C-B | PASS | 0.9 ms |
-| C-C | PASS | 0.7 ms |
-| C-D | PASS | 0.6 ms |
-| D-A | PASS | 0.6 ms |
-| D-B | PASS | 0.7 ms |
-| D-C | PASS | 0.7 ms |
-| D-D | PASS | 0.8 ms |
+| C-A | PASS | 0.8 ms |
+| C-B | PASS | 0.8 ms |
+| C-C | PASS | 1.2 ms |
+| C-D | PASS | 0.8 ms |
+| D-A | PASS | 0.7 ms |
+| D-B | PASS | 0.8 ms |
+| D-C | PASS | 0.6 ms |
+| D-D | PASS | 0.6 ms |
 
 </details>
 
@@ -90,30 +90,30 @@ Every variant of the correct label is judged correct.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| '{lower}'-'A' | PASS | 0.8 ms |
-| ' {lower} '-'A' | PASS | 0.6 ms |
-| '\\t{upper}\\n'-'A' | PASS | 0.6 ms |
-| '  {upper}'-'A' | PASS | 0.7 ms |
-| '{lower}   '-'A' | PASS | 0.6 ms |
-| '\\n\\n{lower}\\r\\n'-'A' | PASS | 0.8 ms |
-| '{lower}'-'B' | PASS | 0.8 ms |
-| ' {lower} '-'B' | PASS | 0.7 ms |
-| '\\t{upper}\\n'-'B' | PASS | 0.7 ms |
-| '  {upper}'-'B' | PASS | 0.7 ms |
-| '{lower}   '-'B' | PASS | 0.7 ms |
+| '{lower}'-'A' | PASS | 0.7 ms |
+| ' {lower} '-'A' | PASS | 0.7 ms |
+| '\\t{upper}\\n'-'A' | PASS | 0.8 ms |
+| '  {upper}'-'A' | PASS | 0.8 ms |
+| '{lower}   '-'A' | PASS | 0.8 ms |
+| '\\n\\n{lower}\\r\\n'-'A' | PASS | 0.7 ms |
+| '{lower}'-'B' | PASS | 1.1 ms |
+| ' {lower} '-'B' | PASS | 1.2 ms |
+| '\\t{upper}\\n'-'B' | PASS | 1.0 ms |
+| '  {upper}'-'B' | PASS | 0.8 ms |
+| '{lower}   '-'B' | PASS | 0.9 ms |
 | '\\n\\n{lower}\\r\\n'-'B' | PASS | 0.8 ms |
-| '{lower}'-'C' | PASS | 0.6 ms |
-| ' {lower} '-'C' | PASS | 0.6 ms |
-| '\\t{upper}\\n'-'C' | PASS | 0.6 ms |
-| '  {upper}'-'C' | PASS | 0.6 ms |
-| '{lower}   '-'C' | PASS | 0.7 ms |
-| '\\n\\n{lower}\\r\\n'-'C' | PASS | 0.7 ms |
-| '{lower}'-'D' | PASS | 0.9 ms |
-| ' {lower} '-'D' | PASS | 0.7 ms |
-| '\\t{upper}\\n'-'D' | PASS | 0.6 ms |
-| '  {upper}'-'D' | PASS | 0.6 ms |
+| '{lower}'-'C' | PASS | 0.7 ms |
+| ' {lower} '-'C' | PASS | 0.9 ms |
+| '\\t{upper}\\n'-'C' | PASS | 0.7 ms |
+| '  {upper}'-'C' | PASS | 1.2 ms |
+| '{lower}   '-'C' | PASS | 0.9 ms |
+| '\\n\\n{lower}\\r\\n'-'C' | PASS | 0.8 ms |
+| '{lower}'-'D' | PASS | 0.7 ms |
+| ' {lower} '-'D' | PASS | 0.8 ms |
+| '\\t{upper}\\n'-'D' | PASS | 0.8 ms |
+| '  {upper}'-'D' | PASS | 0.7 ms |
 | '{lower}   '-'D' | PASS | 0.7 ms |
-| '\\n\\n{lower}\\r\\n'-'D' | PASS | 0.7 ms |
+| '\\n\\n{lower}\\r\\n'-'D' | PASS | 0.8 ms |
 
 </details>
 
@@ -141,66 +141,66 @@ The answer is judged incorrect, without raising an exception.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| ''-A | PASS | 0.8 ms |
+| ''-A | PASS | 0.7 ms |
 | ''-B | PASS | 0.6 ms |
-| ''-C | PASS | 0.6 ms |
-| ''-D | PASS | 0.6 ms |
-| ' '-A | PASS | 0.6 ms |
+| ''-C | PASS | 0.8 ms |
+| ''-D | PASS | 0.9 ms |
+| ' '-A | PASS | 1.0 ms |
 | ' '-B | PASS | 0.7 ms |
-| ' '-C | PASS | 0.9 ms |
-| ' '-D | PASS | 0.8 ms |
+| ' '-C | PASS | 0.6 ms |
+| ' '-D | PASS | 0.6 ms |
 | '\\t\\n'-A | PASS | 0.7 ms |
-| '\\t\\n'-B | PASS | 0.7 ms |
-| '\\t\\n'-C | PASS | 0.6 ms |
+| '\\t\\n'-B | PASS | 0.9 ms |
+| '\\t\\n'-C | PASS | 1.0 ms |
 | '\\t\\n'-D | PASS | 0.7 ms |
-| 'X'-A | PASS | 0.8 ms |
-| 'X'-B | PASS | 0.7 ms |
-| 'X'-C | PASS | 0.6 ms |
-| 'X'-D | PASS | 0.6 ms |
-| 'AA'-A | PASS | 0.6 ms |
-| 'AA'-B | PASS | 0.7 ms |
-| 'AA'-C | PASS | 0.7 ms |
-| 'AA'-D | PASS | 1.2 ms |
-| 'A B'-A | PASS | 0.7 ms |
-| 'A B'-B | PASS | 0.6 ms |
+| 'X'-A | PASS | 0.7 ms |
+| 'X'-B | PASS | 0.9 ms |
+| 'X'-C | PASS | 0.8 ms |
+| 'X'-D | PASS | 1.0 ms |
+| 'AA'-A | PASS | 0.7 ms |
+| 'AA'-B | PASS | 0.6 ms |
+| 'AA'-C | PASS | 0.9 ms |
+| 'AA'-D | PASS | 1.0 ms |
+| 'A B'-A | PASS | 0.8 ms |
+| 'A B'-B | PASS | 0.7 ms |
 | 'A B'-C | PASS | 0.6 ms |
 | 'A B'-D | PASS | 0.6 ms |
-| 'A!'-A | PASS | 0.7 ms |
-| 'A!'-B | PASS | 0.8 ms |
-| 'A!'-C | PASS | 0.7 ms |
+| 'A!'-A | PASS | 0.6 ms |
+| 'A!'-B | PASS | 1.1 ms |
+| 'A!'-C | PASS | 0.8 ms |
 | 'A!'-D | PASS | 0.6 ms |
-| '1'-A | PASS | 0.6 ms |
-| '1'-B | PASS | 0.6 ms |
-| '1'-C | PASS | 0.7 ms |
-| '1'-D | PASS | 0.8 ms |
-| 'AB'-A | PASS | 0.9 ms |
-| 'AB'-B | PASS | 1.0 ms |
+| '1'-A | PASS | 0.7 ms |
+| '1'-B | PASS | 0.7 ms |
+| '1'-C | PASS | 0.8 ms |
+| '1'-D | PASS | 0.7 ms |
+| 'AB'-A | PASS | 0.8 ms |
+| 'AB'-B | PASS | 0.6 ms |
 | 'AB'-C | PASS | 0.6 ms |
-| 'AB'-D | PASS | 0.6 ms |
-| 'ab'-A | PASS | 0.7 ms |
-| 'ab'-B | PASS | 1.3 ms |
-| 'ab'-C | PASS | 0.7 ms |
-| 'ab'-D | PASS | 0.6 ms |
+| 'AB'-D | PASS | 0.7 ms |
+| 'ab'-A | PASS | 0.6 ms |
+| 'ab'-B | PASS | 2.3 ms |
+| 'ab'-C | PASS | 0.8 ms |
+| 'ab'-D | PASS | 0.7 ms |
 | 'a.'-A | PASS | 0.6 ms |
 | 'a.'-B | PASS | 0.6 ms |
-| 'a.'-C | PASS | 0.6 ms |
-| 'a.'-D | PASS | 0.6 ms |
-| '(a)'-A | PASS | 1.0 ms |
-| '(a)'-B | PASS | 0.7 ms |
-| '(a)'-C | PASS | 0.6 ms |
-| '(a)'-D | PASS | 0.7 ms |
-| '\uff41'-A | PASS | 0.7 ms |
-| '\uff41'-B | PASS | 0.7 ms |
-| '\uff41'-C | PASS | 0.8 ms |
+| 'a.'-C | PASS | 0.9 ms |
+| 'a.'-D | PASS | 0.9 ms |
+| '(a)'-A | PASS | 0.7 ms |
+| '(a)'-B | PASS | 0.6 ms |
+| '(a)'-C | PASS | 0.7 ms |
+| '(a)'-D | PASS | 0.6 ms |
+| '\uff41'-A | PASS | 1.3 ms |
+| '\uff41'-B | PASS | 0.8 ms |
+| '\uff41'-C | PASS | 0.7 ms |
 | '\uff41'-D | PASS | 0.6 ms |
 | '\uff21'-A | PASS | 0.6 ms |
-| '\uff21'-B | PASS | 0.6 ms |
-| '\uff21'-C | PASS | 0.6 ms |
+| '\uff21'-B | PASS | 0.7 ms |
+| '\uff21'-C | PASS | 1.0 ms |
 | '\uff21'-D | PASS | 0.7 ms |
-| '\xe9'-A | PASS | 0.9 ms |
-| '\xe9'-B | PASS | 0.8 ms |
-| '\xe9'-C | PASS | 0.6 ms |
-| '\xe9'-D | PASS | 0.6 ms |
+| '\xe9'-A | PASS | 0.6 ms |
+| '\xe9'-B | PASS | 0.6 ms |
+| '\xe9'-C | PASS | 0.7 ms |
+| '\xe9'-D | PASS | 1.1 ms |
 
 </details>
 
@@ -227,11 +227,11 @@ None of them is correct for any correct label.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| @ | PASS | 0.6 ms |
+| @ | PASS | 0.8 ms |
 | E | PASS | 0.6 ms |
 | ` | PASS | 0.6 ms |
 | e | PASS | 0.7 ms |
-| Z | PASS | 0.6 ms |
+| Z | PASS | 0.7 ms |
 | [ | PASS | 0.6 ms |
 | / | PASS | 0.6 ms |
 
@@ -264,13 +264,13 @@ The result is False and no exception is raised.
 | none | PASS | 0.6 ms |
 | integer | PASS | 0.6 ms |
 | zero | PASS | 0.6 ms |
-| float | PASS | 0.7 ms |
-| boolean | PASS | 0.7 ms |
-| list | PASS | 0.7 ms |
+| float | PASS | 0.6 ms |
+| boolean | PASS | 0.6 ms |
+| list | PASS | 0.9 ms |
 | list-with-label | PASS | 0.6 ms |
-| dict | PASS | 0.6 ms |
-| tuple | PASS | 0.8 ms |
+| dict | PASS | 0.7 ms |
+| tuple | PASS | 0.7 ms |
 | bytes | PASS | 0.7 ms |
-| object | PASS | 0.6 ms |
+| object | PASS | 0.7 ms |
 
 </details>

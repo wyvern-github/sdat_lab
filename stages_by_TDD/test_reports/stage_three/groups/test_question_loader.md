@@ -1,7 +1,7 @@
 # Test group: test_question_loader
 
 Source: `stage_three/tests/test_question_loader.py`  
-Run: 2026-11-26 23:56:54 CET (revision 16783ef (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:18 CET (revision a1b915d (working tree has uncommitted changes))
 
 Question loader: reading and strictly validating the JSON question file.
 
@@ -297,10 +297,10 @@ QuestionDataError 'Invalid JSON ... line N, column M'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| truncated | FAIL | 2.2 ms |
-| empty-file | FAIL | 1.5 ms |
-| plain-text | FAIL | 1.8 ms |
-| byte-order-mark | FAIL | 1.7 ms |
+| truncated | FAIL | 1.7 ms |
+| empty-file | FAIL | 1.8 ms |
+| plain-text | FAIL | 1.7 ms |
+| byte-order-mark | FAIL | 1.8 ms |
 
 </details>
 
@@ -367,11 +367,11 @@ QuestionDataError 'root must be a JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| list | FAIL | 1.9 ms |
+| list | FAIL | 1.8 ms |
 | str | FAIL | 1.7 ms |
-| int | FAIL | 1.7 ms |
-| null | FAIL | 1.8 ms |
-| bool | FAIL | 2.1 ms |
+| int | FAIL | 1.5 ms |
+| null | FAIL | 1.7 ms |
+| bool | FAIL | 1.6 ms |
 
 </details>
 
@@ -458,11 +458,11 @@ QuestionDataError "'questions' must be a JSON array".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| no-key | FAIL | 2.2 ms |
-| null | FAIL | 2.2 ms |
-| string | FAIL | 2.3 ms |
-| object | FAIL | 2.1 ms |
-| wrong-key | FAIL | 1.8 ms |
+| no-key | FAIL | 1.7 ms |
+| null | FAIL | 1.6 ms |
+| string | FAIL | 1.6 ms |
+| object | FAIL | 1.6 ms |
+| wrong-key | FAIL | 1.6 ms |
 
 </details>
 
@@ -549,12 +549,12 @@ Fewer than five raise 'at least 5 questions'; five or more load.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | FAIL | 2.5 ms |
+| 0-False | FAIL | 1.8 ms |
 | 1-False | FAIL | 1.9 ms |
-| 4-False | FAIL | 1.8 ms |
-| 5-True | FAIL | 1.7 ms |
-| 6-True | FAIL | 2.1 ms |
-| 146-True | FAIL | 2.3 ms |
+| 4-False | FAIL | 2.1 ms |
+| 5-True | FAIL | 1.8 ms |
+| 6-True | FAIL | 2.0 ms |
+| 146-True | FAIL | 3.0 ms |
 
 </details>
 
@@ -641,16 +641,16 @@ QuestionDataError naming questions[index] and 'JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-malformed | FAIL | 2.2 ms |
+| first-malformed | FAIL | 2.5 ms |
 | first-5 | FAIL | 2.1 ms |
-| first-None | FAIL | 2.0 ms |
-| first-bad3 | FAIL | 1.9 ms |
+| first-None | FAIL | 2.1 ms |
+| first-bad3 | FAIL | 1.8 ms |
 | first-True | FAIL | 1.9 ms |
-| last-malformed | FAIL | 2.0 ms |
-| last-5 | FAIL | 2.0 ms |
+| last-malformed | FAIL | 2.3 ms |
+| last-5 | FAIL | 1.8 ms |
 | last-None | FAIL | 1.8 ms |
-| last-bad3 | FAIL | 1.7 ms |
-| last-True | FAIL | 1.7 ms |
+| last-bad3 | FAIL | 1.8 ms |
+| last-True | FAIL | 1.9 ms |
 
 </details>
 
@@ -797,12 +797,12 @@ Error names questions[2] and every missing field.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| question | FAIL | 1.6 ms |
-| options | FAIL | 2.1 ms |
-| correct_answer | FAIL | 1.7 ms |
+| question | FAIL | 2.0 ms |
+| options | FAIL | 1.7 ms |
+| correct_answer | FAIL | 2.0 ms |
 | difficulty | FAIL | 1.9 ms |
-| question+options | FAIL | 1.9 ms |
-| question+options+correct_answer+difficulty | FAIL | 1.8 ms |
+| question+options | FAIL | 2.1 ms |
+| question+options+correct_answer+difficulty | FAIL | 1.7 ms |
 
 </details>
 
@@ -891,12 +891,12 @@ QuestionDataError 'question must be a non-empty string'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.0 ms |
-| type-int | FAIL | 1.8 ms |
-| type-list | FAIL | 1.8 ms |
+| type-null | FAIL | 2.1 ms |
+| type-int | FAIL | 1.7 ms |
+| type-list | FAIL | 1.7 ms |
 | content-empty | FAIL | 1.8 ms |
-| content-spaces | FAIL | 1.7 ms |
-| content-whitespace | FAIL | 1.7 ms |
+| content-spaces | FAIL | 2.1 ms |
+| content-whitespace | FAIL | 2.3 ms |
 
 </details>
 
@@ -997,14 +997,14 @@ QuestionDataError 'options must contain exactly the labels'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.0 ms |
-| type-list | FAIL | 1.7 ms |
-| type-string | FAIL | 1.8 ms |
-| labels-empty | FAIL | 1.8 ms |
-| labels-three | FAIL | 1.7 ms |
-| labels-five | FAIL | 1.8 ms |
+| type-null | FAIL | 2.2 ms |
+| type-list | FAIL | 2.1 ms |
+| type-string | FAIL | 2.1 ms |
+| labels-empty | FAIL | 1.9 ms |
+| labels-three | FAIL | 1.8 ms |
+| labels-five | FAIL | 1.7 ms |
 | labels-wrong | FAIL | 1.8 ms |
-| labels-lowercase | FAIL | 1.7 ms |
+| labels-lowercase | FAIL | 1.8 ms |
 
 </details>
 
@@ -1129,15 +1129,15 @@ QuestionDataError 'options values must be non-empty strings'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | first-label-type-null | FAIL | 2.1 ms |
-| first-label-type-int | FAIL | 2.0 ms |
-| first-label-type-list | FAIL | 2.3 ms |
-| first-label-content-empty | FAIL | 2.7 ms |
-| first-label-content-space | FAIL | 2.2 ms |
-| last-label-type-null | FAIL | 2.2 ms |
-| last-label-type-int | FAIL | 2.2 ms |
+| first-label-type-int | FAIL | 1.8 ms |
+| first-label-type-list | FAIL | 1.8 ms |
+| first-label-content-empty | FAIL | 1.8 ms |
+| first-label-content-space | FAIL | 1.9 ms |
+| last-label-type-null | FAIL | 1.9 ms |
+| last-label-type-int | FAIL | 1.8 ms |
 | last-label-type-list | FAIL | 1.9 ms |
-| last-label-content-empty | FAIL | 1.9 ms |
-| last-label-content-space | FAIL | 1.9 ms |
+| last-label-content-empty | FAIL | 2.0 ms |
+| last-label-content-space | FAIL | 2.2 ms |
 
 </details>
 
@@ -1286,15 +1286,15 @@ QuestionDataError 'correct_answer must be one of A, B, C, or D'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.8 ms |
+| type-null | FAIL | 2.1 ms |
 | type-int | FAIL | 2.1 ms |
-| type-list | FAIL | 1.9 ms |
-| label-empty | FAIL | 1.8 ms |
-| label-lowercase | FAIL | 1.8 ms |
-| label-after-d | FAIL | 1.7 ms |
-| label-before-a | FAIL | 1.7 ms |
-| label-two-letters | FAIL | 1.7 ms |
-| label-padded | FAIL | 1.7 ms |
+| type-list | FAIL | 1.8 ms |
+| label-empty | FAIL | 1.7 ms |
+| label-lowercase | FAIL | 1.7 ms |
+| label-after-d | FAIL | 1.8 ms |
+| label-before-a | FAIL | 1.8 ms |
+| label-two-letters | FAIL | 2.1 ms |
+| label-padded | FAIL | 1.8 ms |
 
 </details>
 
@@ -1430,12 +1430,12 @@ QuestionDataError 'difficulty must be easy, medium, or hard'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 1.9 ms |
-| type-int | FAIL | 1.7 ms |
-| type-list | FAIL | 1.7 ms |
-| value-empty | FAIL | 1.8 ms |
+| type-null | FAIL | 2.0 ms |
+| type-int | FAIL | 1.8 ms |
+| type-list | FAIL | 2.3 ms |
+| value-empty | FAIL | 1.9 ms |
 | value-unknown | FAIL | 1.8 ms |
-| value-uppercase | FAIL | 1.9 ms |
+| value-uppercase | FAIL | 2.2 ms |
 | value-padded | FAIL | 1.8 ms |
 
 </details>
@@ -1547,17 +1547,17 @@ The question is returned with the same difficulty and label.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-easy | FAIL | 1.9 ms |
-| A-medium | FAIL | 2.0 ms |
-| A-hard | FAIL | 1.9 ms |
-| B-easy | FAIL | 2.0 ms |
+| A-easy | FAIL | 1.7 ms |
+| A-medium | FAIL | 2.2 ms |
+| A-hard | FAIL | 2.4 ms |
+| B-easy | FAIL | 1.9 ms |
 | B-medium | FAIL | 1.8 ms |
-| B-hard | FAIL | 2.0 ms |
-| C-easy | FAIL | 1.8 ms |
-| C-medium | FAIL | 2.1 ms |
+| B-hard | FAIL | 1.9 ms |
+| C-easy | FAIL | 2.2 ms |
+| C-medium | FAIL | 1.8 ms |
 | C-hard | FAIL | 2.0 ms |
 | D-easy | FAIL | 1.9 ms |
-| D-medium | FAIL | 1.8 ms |
+| D-medium | FAIL | 2.2 ms |
 | D-hard | FAIL | 1.8 ms |
 
 </details>

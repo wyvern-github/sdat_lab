@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_one/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:56:44 CET (revision 16783ef (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:09 CET (revision a1b915d (working tree has uncommitted changes))
 
 Quiz flow: terminal interaction, feedback, and the program entry point.
 
@@ -72,9 +72,9 @@ Output contains 'Not quite. The correct answer is X) text.'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | A | PASS | 0.6 ms |
-| B | PASS | 0.6 ms |
+| B | PASS | 0.7 ms |
 | C | PASS | 0.6 ms |
-| D | PASS | 0.8 ms |
+| D | PASS | 0.6 ms |
 
 </details>
 
@@ -147,7 +147,7 @@ Result (0, 1) and the input function is called exactly once.
 | list | PASS | 0.8 ms |
 | dict | PASS | 0.7 ms |
 | bytes | PASS | 0.7 ms |
-| object | PASS | 0.9 ms |
+| object | PASS | 0.7 ms |
 
 </details>
 
@@ -193,8 +193,8 @@ The injected function is used and the other falls back to the console implementa
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| default-input-only | PASS | 1.6 ms |
-| default-output-only | PASS | 1.0 ms |
+| default-input-only | PASS | 1.3 ms |
+| default-output-only | PASS | 1.2 ms |
 
 </details>
 
@@ -240,7 +240,7 @@ main() prints 'Quiz cancelled.' and returns 1.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | PASS | 1.0 ms |
+| EOFError | PASS | 1.2 ms |
 | KeyboardInterrupt | PASS | 1.3 ms |
 
 </details>

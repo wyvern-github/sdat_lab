@@ -1,7 +1,7 @@
 # Test group: test_question_loader
 
 Source: `stage_four/tests/test_question_loader.py`  
-Run: 2026-11-26 23:57:06 CET (revision 16783ef (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:30 CET (revision a1b915d (working tree has uncommitted changes))
 
 Question loader: file, schema, and whole-bank validation for Stage Four.
 
@@ -209,9 +209,9 @@ QuestionDataError 'Invalid JSON ... line N, column M'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| truncated | FAIL | 2.4 ms |
-| empty-file | FAIL | 2.4 ms |
-| plain-text | FAIL | 2.2 ms |
+| truncated | FAIL | 2.3 ms |
+| empty-file | FAIL | 1.6 ms |
+| plain-text | FAIL | 1.6 ms |
 
 </details>
 
@@ -268,10 +268,10 @@ QuestionDataError 'root must be a JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| list | FAIL | 2.2 ms |
-| str | FAIL | 1.8 ms |
-| int | FAIL | 2.5 ms |
-| null | FAIL | 1.9 ms |
+| list | FAIL | 1.8 ms |
+| str | FAIL | 1.7 ms |
+| int | FAIL | 1.8 ms |
+| null | FAIL | 1.7 ms |
 
 </details>
 
@@ -346,10 +346,10 @@ QuestionDataError "'questions' must be a JSON array".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| missing | FAIL | 2.2 ms |
+| missing | FAIL | 1.7 ms |
 | null | FAIL | 2.0 ms |
-| string | FAIL | 2.6 ms |
-| object | FAIL | 2.2 ms |
+| string | FAIL | 2.2 ms |
+| object | FAIL | 1.7 ms |
 
 </details>
 
@@ -424,9 +424,9 @@ Fewer than 140 raise 'at least 140 questions'; 140+ load.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty | FAIL | 2.0 ms |
-| one-below-minimum | FAIL | 3.2 ms |
-| minimum | FAIL | 2.5 ms |
+| empty | FAIL | 1.9 ms |
+| one-below-minimum | FAIL | 2.9 ms |
+| minimum | FAIL | 2.7 ms |
 | one-above-minimum | FAIL | 2.6 ms |
 
 </details>
@@ -498,11 +498,11 @@ QuestionDataError naming questions[2] and 'JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| text | FAIL | 3.8 ms |
-| 1 | FAIL | 2.5 ms |
-| None | FAIL | 2.9 ms |
-| bad3 | FAIL | 2.9 ms |
-| True | FAIL | 2.5 ms |
+| text | FAIL | 2.7 ms |
+| 1 | FAIL | 2.8 ms |
+| None | FAIL | 2.6 ms |
+| bad3 | FAIL | 2.6 ms |
+| True | FAIL | 3.0 ms |
 
 </details>
 
@@ -589,13 +589,13 @@ Error names questions[1] and every missing field.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| question | FAIL | 3.5 ms |
-| options | FAIL | 4.6 ms |
-| correct_answer | FAIL | 4.0 ms |
-| difficulty | FAIL | 4.0 ms |
-| topic | FAIL | 2.9 ms |
-| topic+difficulty | FAIL | 3.1 ms |
-| question+options+correct_answer+difficulty+topic | FAIL | 2.9 ms |
+| question | FAIL | 2.5 ms |
+| options | FAIL | 2.8 ms |
+| correct_answer | FAIL | 3.0 ms |
+| difficulty | FAIL | 2.8 ms |
+| topic | FAIL | 2.5 ms |
+| topic+difficulty | FAIL | 3.4 ms |
+| question+options+correct_answer+difficulty+topic | FAIL | 3.1 ms |
 
 </details>
 
@@ -693,12 +693,12 @@ QuestionDataError 'question must be a non-empty string'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 3.5 ms |
-| type-int | FAIL | 3.1 ms |
-| type-list | FAIL | 2.6 ms |
-| content-empty | FAIL | 2.5 ms |
-| content-spaces | FAIL | 3.3 ms |
-| content-whitespace | FAIL | 3.3 ms |
+| type-null | FAIL | 3.6 ms |
+| type-int | FAIL | 2.6 ms |
+| type-list | FAIL | 2.5 ms |
+| content-empty | FAIL | 2.6 ms |
+| content-spaces | FAIL | 3.2 ms |
+| content-whitespace | FAIL | 2.7 ms |
 
 </details>
 
@@ -797,9 +797,9 @@ QuestionDataError 'questions[5].question is duplicated'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| lower-case | FAIL | 3.2 ms |
-| padded | FAIL | 2.8 ms |
-| exact | FAIL | 2.6 ms |
+| lower-case | FAIL | 3.6 ms |
+| padded | FAIL | 2.7 ms |
+| exact | FAIL | 2.5 ms |
 
 </details>
 
@@ -863,13 +863,13 @@ QuestionDataError 'options must contain exactly the labels'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.9 ms |
-| type-list | FAIL | 2.8 ms |
-| type-string | FAIL | 2.5 ms |
-| labels-empty | FAIL | 3.2 ms |
-| labels-three | FAIL | 3.3 ms |
-| labels-five | FAIL | 2.8 ms |
-| labels-lowercase | FAIL | 3.4 ms |
+| type-null | FAIL | 3.4 ms |
+| type-list | FAIL | 2.9 ms |
+| type-string | FAIL | 2.6 ms |
+| labels-empty | FAIL | 3.0 ms |
+| labels-three | FAIL | 2.7 ms |
+| labels-five | FAIL | 2.5 ms |
+| labels-lowercase | FAIL | 2.9 ms |
 
 </details>
 
@@ -981,14 +981,14 @@ QuestionDataError 'options values must be non-empty strings'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-label-type-null | FAIL | 2.8 ms |
-| first-label-type-int | FAIL | 3.2 ms |
-| first-label-type-list | FAIL | 2.6 ms |
-| first-label-content-empty | FAIL | 3.5 ms |
-| first-label-content-spaces | FAIL | 2.7 ms |
-| last-label-type-null | FAIL | 2.8 ms |
-| last-label-type-int | FAIL | 3.6 ms |
-| last-label-type-list | FAIL | 2.7 ms |
+| first-label-type-null | FAIL | 3.0 ms |
+| first-label-type-int | FAIL | 2.7 ms |
+| first-label-type-list | FAIL | 2.7 ms |
+| first-label-content-empty | FAIL | 2.6 ms |
+| first-label-content-spaces | FAIL | 2.8 ms |
+| last-label-type-null | FAIL | 2.6 ms |
+| last-label-type-int | FAIL | 2.6 ms |
+| last-label-type-list | FAIL | 3.0 ms |
 | last-label-content-empty | FAIL | 2.8 ms |
 | last-label-content-spaces | FAIL | 2.6 ms |
 
@@ -1137,8 +1137,8 @@ QuestionDataError 'four distinct answers'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A=B | FAIL | 3.5 ms |
-| A=D | FAIL | 3.9 ms |
+| A=B | FAIL | 3.2 ms |
+| A=D | FAIL | 2.6 ms |
 | C=D | FAIL | 2.5 ms |
 
 </details>
@@ -1203,15 +1203,15 @@ QuestionDataError 'correct_answer must be one of A, B, C, or D'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.8 ms |
-| type-int | FAIL | 2.5 ms |
-| type-list | FAIL | 3.0 ms |
-| label-empty | FAIL | 3.3 ms |
-| label-lowercase | FAIL | 2.5 ms |
-| label-after-d | FAIL | 3.0 ms |
-| label-before-a | FAIL | 2.8 ms |
+| type-null | FAIL | 2.9 ms |
+| type-int | FAIL | 3.5 ms |
+| type-list | FAIL | 2.9 ms |
+| label-empty | FAIL | 2.7 ms |
+| label-lowercase | FAIL | 2.9 ms |
+| label-after-d | FAIL | 2.6 ms |
+| label-before-a | FAIL | 3.4 ms |
 | label-two-letters | FAIL | 2.7 ms |
-| label-padded | FAIL | 2.5 ms |
+| label-padded | FAIL | 2.9 ms |
 
 </details>
 
@@ -1346,12 +1346,12 @@ QuestionDataError 'difficulty must be easy, medium, or hard'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 3.3 ms |
-| type-int | FAIL | 2.8 ms |
-| type-list | FAIL | 2.6 ms |
-| value-empty | FAIL | 2.7 ms |
+| type-null | FAIL | 3.7 ms |
+| type-int | FAIL | 3.7 ms |
+| type-list | FAIL | 2.9 ms |
+| value-empty | FAIL | 3.3 ms |
 | value-unknown | FAIL | 2.7 ms |
-| value-uppercase | FAIL | 2.6 ms |
+| value-uppercase | FAIL | 3.1 ms |
 
 </details>
 
@@ -1450,12 +1450,12 @@ QuestionDataError 'topic must be one of ...' listing the keys.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | FAIL | 2.9 ms |
-| type-int | FAIL | 2.7 ms |
-| type-list | FAIL | 2.6 ms |
-| value-empty | FAIL | 2.7 ms |
-| value-unknown | FAIL | 2.8 ms |
-| value-capitalised | FAIL | 2.8 ms |
+| type-null | FAIL | 3.0 ms |
+| type-int | FAIL | 2.9 ms |
+| type-list | FAIL | 2.8 ms |
+| value-empty | FAIL | 3.8 ms |
+| value-unknown | FAIL | 3.3 ms |
+| value-capitalised | FAIL | 4.1 ms |
 
 </details>
 
@@ -1554,8 +1554,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| topic-has-exactly-20 | FAIL | 2.7 ms |
-| topic-has-19 | FAIL | 3.2 ms |
+| topic-has-exactly-20 | FAIL | 3.4 ms |
+| topic-has-19 | FAIL | 4.8 ms |
 
 </details>
 
@@ -1604,8 +1604,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| cell-has-exactly-5 | FAIL | 2.6 ms |
-| cell-has-4 | FAIL | 3.0 ms |
+| cell-has-exactly-5 | FAIL | 2.7 ms |
+| cell-has-4 | FAIL | 4.0 ms |
 
 </details>
 
@@ -1654,12 +1654,12 @@ Accepted when the spread is <= 1; otherwise 'balanced within one question'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect-balance | FAIL | 3.2 ms |
-| spread-1-extra-A | FAIL | 3.5 ms |
-| spread-1-extra-D | FAIL | 3.3 ms |
-| spread-2-extra-A | FAIL | 3.7 ms |
-| spread-2-two-sided | FAIL | 3.3 ms |
-| heavy-skew | FAIL | 3.1 ms |
+| perfect-balance | FAIL | 2.8 ms |
+| spread-1-extra-A | FAIL | 3.4 ms |
+| spread-1-extra-D | FAIL | 3.5 ms |
+| spread-2-extra-A | FAIL | 3.3 ms |
+| spread-2-two-sided | FAIL | 3.6 ms |
+| heavy-skew | FAIL | 2.7 ms |
 
 </details>
 
