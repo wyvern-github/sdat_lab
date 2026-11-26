@@ -1,19 +1,19 @@
 # Test group: test_quiz_engine
 
 Source: `stage_four/tests/test_quiz_engine.py`  
-Run: 2026-11-27 00:01:06 CET (revision 59f854c (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:16 CET (revision a414cd1 (working tree has uncommitted changes))
 
 Quiz engine: session selection, rounds, adaptive weights, and statistics.
 
 Unit under test: ``quiz_engine`` (pure Python, no Qt). The tests cover the 24-question session selector (4 per topic, all difficulties), the sampler safety checks, strict timing validation, adaptive weights with the 10-second boundary, the round life cycle of ``QuizEngine``, and every number of the cumulative statistics used by the charts. All compound decisions get MC/DC pairs and all limits are tested below, on, and above the limit. Sampling, shuffling, and time are injected, so nothing is random or slow.
 
-**Status: FAIL** - 102 of 148 executions passed across 53 test cases. Not successful: test_new_engine_has_not_started, test_start_round_activates_the_first_question, test_starting_twice_or_after_a_finished_round_is_rejected, test_submitting_before_start_or_after_the_round_is_rejected, test_answers_must_follow_the_question_order, test_engine_rejects_invalid_elapsed_times_without_recording, test_answer_normalisation_and_invalid_answers, test_round_completes_after_the_last_answer, test_continuing_requires_a_finished_round, test_replay_repeats_the_same_24_questions_and_adapts_weights, test_weights_reset_when_the_previous_round_was_good, test_live_points_follow_the_answers_of_the_active_round, test_final_statistics_need_a_completed_round_and_no_active_round, test_engine_with_default_random_functions_builds_a_valid_session, test_shuffle_function_is_used_for_selection_and_every_round, test_statistics_summarise_a_hand_made_round, test_statistics_list_latest_round_answers_in_order, test_missed_questions_are_collected_with_correct_answers, test_slowest_questions_are_limited_to_five_and_sorted, test_statistics_over_several_rounds_aggregate_attempts_per_question, test_best_streak_continues_across_a_round_boundary, test_perfect_game_has_no_review_items_and_full_streak, test_all_wrong_game_is_reported_as_zero_percent, test_accuracy_change_compares_the_first_and_the_last_round, test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties, test_statistics_reject_an_empty_game, test_real_bank_session_runs_end_to_end.
+**Status: PASS** - 148 of 148 executions passed across 53 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 102 | 46 | 0 | 0 | 148 |
+| 148 | 0 | 0 | 0 | 148 |
 
-`##############......` 102/148 passed
+`####################` 148/148 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -41,35 +41,35 @@ Unit under test: ``quiz_engine`` (pure Python, no Qt). The tests cover the 24-qu
 | [test_round_result_rejects_invalid_elapsed_times](#test_round_result_rejects_invalid_elapsed_times) | BOUNDARY, BRANCH | 5 | PASS |
 | [test_round_result_rejects_non_positive_weights](#test_round_result_rejects_non_positive_weights) | BOUNDARY, BRANCH | 2 | PASS |
 | [test_elapsed_time_validation_decides_on_four_independent_conditions](#test_elapsed_time_validation_decides_on_four_independent_conditions) | MCDC, BOUNDARY, EQUIVALENCE | 15 | PASS |
-| [test_new_engine_has_not_started](#test_new_engine_has_not_started) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
-| [test_start_round_activates_the_first_question](#test_start_round_activates_the_first_question) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
-| [test_starting_twice_or_after_a_finished_round_is_rejected](#test_starting_twice_or_after_a_finished_round_is_rejected) | MCDC, BRANCH | 1 | FAIL |
-| [test_submitting_before_start_or_after_the_round_is_rejected](#test_submitting_before_start_or_after_the_round_is_rejected) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_answers_must_follow_the_question_order](#test_answers_must_follow_the_question_order) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_engine_rejects_invalid_elapsed_times_without_recording](#test_engine_rejects_invalid_elapsed_times_without_recording) | BRANCH, EQUIVALENCE | 6 | FAIL |
-| [test_answer_normalisation_and_invalid_answers](#test_answer_normalisation_and_invalid_answers) | MCDC, BRANCH, BOUNDARY, EQUIVALENCE | 13 | FAIL |
-| [test_round_completes_after_the_last_answer](#test_round_completes_after_the_last_answer) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
-| [test_continuing_requires_a_finished_round](#test_continuing_requires_a_finished_round) | MCDC, BRANCH | 1 | FAIL |
-| [test_replay_repeats_the_same_24_questions_and_adapts_weights](#test_replay_repeats_the_same_24_questions_and_adapts_weights) | BOUNDARY, INTEGRATION, MCDC | 1 | FAIL |
-| [test_weights_reset_when_the_previous_round_was_good](#test_weights_reset_when_the_previous_round_was_good) | INTEGRATION, BOUNDARY | 1 | FAIL |
-| [test_live_points_follow_the_answers_of_the_active_round](#test_live_points_follow_the_answers_of_the_active_round) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_final_statistics_need_a_completed_round_and_no_active_round](#test_final_statistics_need_a_completed_round_and_no_active_round) | BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_engine_with_default_random_functions_builds_a_valid_session](#test_engine_with_default_random_functions_builds_a_valid_session) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_shuffle_function_is_used_for_selection_and_every_round](#test_shuffle_function_is_used_for_selection_and_every_round) | STATEMENT | 1 | FAIL |
-| [test_statistics_summarise_a_hand_made_round](#test_statistics_summarise_a_hand_made_round) | STATEMENT, BRANCH, EQUIVALENCE | 1 | FAIL |
-| [test_statistics_list_latest_round_answers_in_order](#test_statistics_list_latest_round_answers_in_order) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_missed_questions_are_collected_with_correct_answers](#test_missed_questions_are_collected_with_correct_answers) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_slowest_questions_are_limited_to_five_and_sorted](#test_slowest_questions_are_limited_to_five_and_sorted) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
-| [test_statistics_over_several_rounds_aggregate_attempts_per_question](#test_statistics_over_several_rounds_aggregate_attempts_per_question) | INTEGRATION, EQUIVALENCE | 1 | FAIL |
-| [test_best_streak_continues_across_a_round_boundary](#test_best_streak_continues_across_a_round_boundary) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
-| [test_perfect_game_has_no_review_items_and_full_streak](#test_perfect_game_has_no_review_items_and_full_streak) | BOUNDARY, INTEGRATION | 1 | FAIL |
-| [test_all_wrong_game_is_reported_as_zero_percent](#test_all_wrong_game_is_reported_as_zero_percent) | BOUNDARY, INTEGRATION | 1 | FAIL |
-| [test_accuracy_change_compares_the_first_and_the_last_round](#test_accuracy_change_compares_the_first_and_the_last_round) | BOUNDARY, BRANCH, EQUIVALENCE | 3 | FAIL |
-| [test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties](#test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties) | EQUIVALENCE, BOUNDARY | 1 | FAIL |
-| [test_statistics_reject_an_empty_game](#test_statistics_reject_an_empty_game) | BOUNDARY, BRANCH | 1 | FAIL |
+| [test_new_engine_has_not_started](#test_new_engine_has_not_started) | STATEMENT, BRANCH, MCDC | 1 | PASS |
+| [test_start_round_activates_the_first_question](#test_start_round_activates_the_first_question) | STATEMENT, BRANCH, MCDC | 1 | PASS |
+| [test_starting_twice_or_after_a_finished_round_is_rejected](#test_starting_twice_or_after_a_finished_round_is_rejected) | MCDC, BRANCH | 1 | PASS |
+| [test_submitting_before_start_or_after_the_round_is_rejected](#test_submitting_before_start_or_after_the_round_is_rejected) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_answers_must_follow_the_question_order](#test_answers_must_follow_the_question_order) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_engine_rejects_invalid_elapsed_times_without_recording](#test_engine_rejects_invalid_elapsed_times_without_recording) | BRANCH, EQUIVALENCE | 6 | PASS |
+| [test_answer_normalisation_and_invalid_answers](#test_answer_normalisation_and_invalid_answers) | MCDC, BRANCH, BOUNDARY, EQUIVALENCE | 13 | PASS |
+| [test_round_completes_after_the_last_answer](#test_round_completes_after_the_last_answer) | STATEMENT, BRANCH, MCDC | 1 | PASS |
+| [test_continuing_requires_a_finished_round](#test_continuing_requires_a_finished_round) | MCDC, BRANCH | 1 | PASS |
+| [test_replay_repeats_the_same_24_questions_and_adapts_weights](#test_replay_repeats_the_same_24_questions_and_adapts_weights) | BOUNDARY, INTEGRATION, MCDC | 1 | PASS |
+| [test_weights_reset_when_the_previous_round_was_good](#test_weights_reset_when_the_previous_round_was_good) | INTEGRATION, BOUNDARY | 1 | PASS |
+| [test_live_points_follow_the_answers_of_the_active_round](#test_live_points_follow_the_answers_of_the_active_round) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_final_statistics_need_a_completed_round_and_no_active_round](#test_final_statistics_need_a_completed_round_and_no_active_round) | BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_engine_with_default_random_functions_builds_a_valid_session](#test_engine_with_default_random_functions_builds_a_valid_session) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_shuffle_function_is_used_for_selection_and_every_round](#test_shuffle_function_is_used_for_selection_and_every_round) | STATEMENT | 1 | PASS |
+| [test_statistics_summarise_a_hand_made_round](#test_statistics_summarise_a_hand_made_round) | STATEMENT, BRANCH, EQUIVALENCE | 1 | PASS |
+| [test_statistics_list_latest_round_answers_in_order](#test_statistics_list_latest_round_answers_in_order) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_missed_questions_are_collected_with_correct_answers](#test_missed_questions_are_collected_with_correct_answers) | STATEMENT, EQUIVALENCE | 1 | PASS |
+| [test_slowest_questions_are_limited_to_five_and_sorted](#test_slowest_questions_are_limited_to_five_and_sorted) | BOUNDARY, EQUIVALENCE | 1 | PASS |
+| [test_statistics_over_several_rounds_aggregate_attempts_per_question](#test_statistics_over_several_rounds_aggregate_attempts_per_question) | INTEGRATION, EQUIVALENCE | 1 | PASS |
+| [test_best_streak_continues_across_a_round_boundary](#test_best_streak_continues_across_a_round_boundary) | BOUNDARY, EQUIVALENCE | 1 | PASS |
+| [test_perfect_game_has_no_review_items_and_full_streak](#test_perfect_game_has_no_review_items_and_full_streak) | BOUNDARY, INTEGRATION | 1 | PASS |
+| [test_all_wrong_game_is_reported_as_zero_percent](#test_all_wrong_game_is_reported_as_zero_percent) | BOUNDARY, INTEGRATION | 1 | PASS |
+| [test_accuracy_change_compares_the_first_and_the_last_round](#test_accuracy_change_compares_the_first_and_the_last_round) | BOUNDARY, BRANCH, EQUIVALENCE | 3 | PASS |
+| [test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties](#test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties) | EQUIVALENCE, BOUNDARY | 1 | PASS |
+| [test_statistics_reject_an_empty_game](#test_statistics_reject_an_empty_game) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_group_statistics_properties](#test_group_statistics_properties) | BOUNDARY, EQUIVALENCE | 2 | PASS |
 | [test_round_statistics_percent_properties](#test_round_statistics_percent_properties) | BOUNDARY, EQUIVALENCE | 1 | PASS |
-| [test_real_bank_session_runs_end_to_end](#test_real_bank_session_runs_end_to_end) | INTEGRATION, EQUIVALENCE | 1 | FAIL |
+| [test_real_bank_session_runs_end_to_end](#test_real_bank_session_runs_end_to_end) | INTEGRATION, EQUIVALENCE | 1 | PASS |
 
 ## test_percent_of_rounds_halves_up_and_tolerates_empty_groups
 
@@ -97,15 +97,15 @@ The documented whole percentage.
 | --- | --- | ---: |
 | zero | PASS | 0.7 ms |
 | full | PASS | 0.7 ms |
-| brief-example | PASS | 0.7 ms |
-| third-rounds-down | PASS | 0.7 ms |
-| two-thirds-rounds-up | PASS | 0.7 ms |
-| 12.5-rounds-up | PASS | 0.7 ms |
-| 37.5-rounds-up | PASS | 0.7 ms |
+| brief-example | PASS | 0.8 ms |
+| third-rounds-down | PASS | 0.8 ms |
+| two-thirds-rounds-up | PASS | 0.8 ms |
+| 12.5-rounds-up | PASS | 0.9 ms |
+| 37.5-rounds-up | PASS | 0.8 ms |
 | 62.5-rounds-up | PASS | 0.7 ms |
-| 0.5-rounds-up | PASS | 1.0 ms |
-| 99.5-rounds-up | PASS | 0.9 ms |
-| 0.497-rounds-down | PASS | 0.8 ms |
+| 0.5-rounds-up | PASS | 1.5 ms |
+| 99.5-rounds-up | PASS | 0.8 ms |
+| 0.497-rounds-down | PASS | 0.7 ms |
 | whole-zero-gives-zero | PASS | 0.8 ms |
 | whole-negative-gives-zero | PASS | 0.7 ms |
 
@@ -172,11 +172,11 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 10.1 ms |
-| 1 | PASS | 9.4 ms |
-| 7 | PASS | 10.0 ms |
-| 42 | PASS | 10.2 ms |
-| 2024 | PASS | 9.6 ms |
+| 0 | PASS | 11.5 ms |
+| 1 | PASS | 12.3 ms |
+| 7 | PASS | 9.9 ms |
+| 42 | PASS | 11.6 ms |
+| 2024 | PASS | 11.4 ms |
 
 </details>
 
@@ -261,7 +261,7 @@ ValueError "Topic 'git_github' needs at least 4 questions".
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 0 | PASS | 1.4 ms |
-| 3 | PASS | 1.0 ms |
+| 3 | PASS | 1.1 ms |
 
 </details>
 
@@ -374,10 +374,10 @@ Only 24 prepares; others raise 'exactly 24 questions'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.1 ms |
+| 0-False | PASS | 1.0 ms |
 | 23-False | PASS | 0.8 ms |
 | 24-True | PASS | 0.8 ms |
-| 25-False | PASS | 0.9 ms |
+| 25-False | PASS | 1.5 ms |
 
 </details>
 
@@ -424,7 +424,7 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | easy-1 | PASS | 0.7 ms |
-| medium-2 | PASS | 0.6 ms |
+| medium-2 | PASS | 0.8 ms |
 | hard-3 | PASS | 0.6 ms |
 
 </details>
@@ -453,12 +453,12 @@ ValueError 'Unsupported difficulty'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-null | PASS | 0.8 ms |
-| type-int | PASS | 0.6 ms |
-| type-list | PASS | 0.6 ms |
-| type-dict | PASS | 0.7 ms |
-| value-unknown | PASS | 0.6 ms |
-| value-capital | PASS | 1.1 ms |
-| value-empty | PASS | 0.7 ms |
+| type-int | PASS | 0.8 ms |
+| type-list | PASS | 0.7 ms |
+| type-dict | PASS | 0.8 ms |
+| value-unknown | PASS | 0.7 ms |
+| value-capital | PASS | 0.6 ms |
+| value-empty | PASS | 1.5 ms |
 
 </details>
 
@@ -486,30 +486,30 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | PASS | 1.0 ms |
-| easy-1-correct-just-below-10s | PASS | 0.9 ms |
-| easy-1-correct-exactly-10s | PASS | 0.8 ms |
-| easy-1-correct-just-above-10s | PASS | 0.9 ms |
-| easy-1-missed-instant | PASS | 0.8 ms |
+| easy-1-correct-instant | PASS | 1.7 ms |
+| easy-1-correct-just-below-10s | PASS | 1.2 ms |
+| easy-1-correct-exactly-10s | PASS | 0.9 ms |
+| easy-1-correct-just-above-10s | PASS | 1.1 ms |
+| easy-1-missed-instant | PASS | 1.1 ms |
 | easy-1-missed-just-below-10s | PASS | 0.8 ms |
-| easy-1-missed-and-slow-still-plus-one | PASS | 0.8 ms |
-| easy-1-missed-very-slow | PASS | 0.8 ms |
-| medium-2-correct-instant | PASS | 0.8 ms |
-| medium-2-correct-just-below-10s | PASS | 1.2 ms |
-| medium-2-correct-exactly-10s | PASS | 0.9 ms |
-| medium-2-correct-just-above-10s | PASS | 1.0 ms |
-| medium-2-missed-instant | PASS | 0.9 ms |
+| easy-1-missed-and-slow-still-plus-one | PASS | 0.9 ms |
+| easy-1-missed-very-slow | PASS | 1.9 ms |
+| medium-2-correct-instant | PASS | 1.1 ms |
+| medium-2-correct-just-below-10s | PASS | 1.0 ms |
+| medium-2-correct-exactly-10s | PASS | 0.8 ms |
+| medium-2-correct-just-above-10s | PASS | 0.8 ms |
+| medium-2-missed-instant | PASS | 1.0 ms |
 | medium-2-missed-just-below-10s | PASS | 0.8 ms |
 | medium-2-missed-and-slow-still-plus-one | PASS | 0.8 ms |
 | medium-2-missed-very-slow | PASS | 0.8 ms |
-| hard-3-correct-instant | PASS | 0.8 ms |
-| hard-3-correct-just-below-10s | PASS | 0.8 ms |
-| hard-3-correct-exactly-10s | PASS | 1.0 ms |
-| hard-3-correct-just-above-10s | PASS | 0.9 ms |
-| hard-3-missed-instant | PASS | 1.3 ms |
-| hard-3-missed-just-below-10s | PASS | 1.1 ms |
-| hard-3-missed-and-slow-still-plus-one | PASS | 1.2 ms |
-| hard-3-missed-very-slow | PASS | 0.9 ms |
+| hard-3-correct-instant | PASS | 0.9 ms |
+| hard-3-correct-just-below-10s | PASS | 1.9 ms |
+| hard-3-correct-exactly-10s | PASS | 1.2 ms |
+| hard-3-correct-just-above-10s | PASS | 1.0 ms |
+| hard-3-missed-instant | PASS | 0.9 ms |
+| hard-3-missed-just-below-10s | PASS | 0.8 ms |
+| hard-3-missed-and-slow-still-plus-one | PASS | 0.8 ms |
+| hard-3-missed-very-slow | PASS | 0.8 ms |
 
 </details>
 
@@ -575,9 +575,9 @@ Expected result:
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 12.5-up | PASS | 0.8 ms |
-| 37.5-up | PASS | 0.8 ms |
-| full | PASS | 0.8 ms |
-| zero | PASS | 0.8 ms |
+| 37.5-up | PASS | 1.5 ms |
+| full | PASS | 1.0 ms |
+| zero | PASS | 1.0 ms |
 
 </details>
 
@@ -623,10 +623,10 @@ ValueError 'finite and non-negative'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| -0.001 | PASS | 1.2 ms |
+| -0.001 | PASS | 0.8 ms |
 | -1.0 | PASS | 0.6 ms |
-| nan | PASS | 0.7 ms |
-| inf | PASS | 0.8 ms |
+| nan | PASS | 0.6 ms |
+| inf | PASS | 0.6 ms |
 | -inf | PASS | 0.6 ms |
 
 </details>
@@ -655,7 +655,7 @@ ValueError 'weight must be positive'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 0 | PASS | 0.8 ms |
-| -1 | PASS | 0.6 ms |
+| -1 | PASS | 0.7 ms |
 
 </details>
 
@@ -683,21 +683,21 @@ True only for the valid group.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| int-zero | PASS | 0.6 ms |
-| float-zero | PASS | 0.6 ms |
-| negative-zero | PASS | 0.6 ms |
-| float | PASS | 0.6 ms |
-| huge-finite | PASS | 0.8 ms |
-| c1-string | PASS | 1.0 ms |
-| c1-null | PASS | 0.8 ms |
-| c1-list | PASS | 1.0 ms |
-| c2-bool-true | PASS | 0.8 ms |
-| c2-bool-false | PASS | 0.7 ms |
-| c3-nan | PASS | 0.6 ms |
-| c3-inf | PASS | 0.6 ms |
-| c3-minus-inf | PASS | 0.7 ms |
-| c4-just-below-zero | PASS | 0.6 ms |
-| c4-negative-int | PASS | 0.6 ms |
+| int-zero | PASS | 1.3 ms |
+| float-zero | PASS | 0.7 ms |
+| negative-zero | PASS | 0.9 ms |
+| float | PASS | 0.9 ms |
+| huge-finite | PASS | 0.7 ms |
+| c1-string | PASS | 0.6 ms |
+| c1-null | PASS | 0.6 ms |
+| c1-list | PASS | 0.6 ms |
+| c2-bool-true | PASS | 0.7 ms |
+| c2-bool-false | PASS | 0.6 ms |
+| c3-nan | PASS | 0.7 ms |
+| c3-inf | PASS | 0.7 ms |
+| c3-minus-inf | PASS | 1.0 ms |
+| c4-just-below-zero | PASS | 0.7 ms |
+| c4-negative-int | PASS | 0.8 ms |
 
 </details>
 
@@ -705,7 +705,7 @@ True only for the valid group.
 
 **A fresh engine has a pool but no active round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -721,23 +721,11 @@ Expected result:
 
 Round 1 pending, 24-question pool, no current question or result, no weight, no records, zero points.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:617: in test_new_engine_has_not_started
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_start_round_activates_the_first_question
 
 **Starting exposes the 24 shuffled questions and the first one.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -752,23 +740,11 @@ Expected result:
 
 24 questions, current question is the first, weight is the base weight, round_result is still None (active round).
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:642: in test_start_round_activates_the_first_question
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_starting_twice_or_after_a_finished_round_is_rejected
 
 **start_round() is only valid once.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BRANCH
 
 Test situation:
@@ -783,23 +759,11 @@ Expected result:
 
 RuntimeError 'already started' both times.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:663: in test_starting_twice_or_after_a_finished_round_is_rejected
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_submitting_before_start_or_after_the_round_is_rejected
 
 **Answers need an active round with an unanswered question.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -814,23 +778,11 @@ Expected result:
 
 RuntimeError 'no unanswered question'.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:682: in test_submitting_before_start_or_after_the_round_is_rejected
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_answers_must_follow_the_question_order
 
 **Duplicate or out-of-order answers are rejected.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -845,23 +797,11 @@ Expected result:
 
 ValueError 'current question'; answered_count stays 1.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:702: in test_answers_must_follow_the_question_order
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_engine_rejects_invalid_elapsed_times_without_recording
 
 **Invalid response times never become answers.**
 
-- Result: **FAIL** (0 passed, 6 failed, 0 errors, 0 skipped of 6)
+- Result: **PASS** (6 passed, 0 failed, 0 errors, 0 skipped of 6)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -880,92 +820,20 @@ ValueError 'Elapsed'; no answer is recorded.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| -1.0 | FAIL | 0.8 ms |
-| nan | FAIL | 0.8 ms |
-| inf | FAIL | 0.8 ms |
-| True | FAIL | 0.9 ms |
-| 2 | FAIL | 0.8 ms |
-| None | FAIL | 0.8 ms |
+| -1.0 | PASS | 1.9 ms |
+| nan | PASS | 1.6 ms |
+| inf | PASS | 1.5 ms |
+| True | PASS | 1.3 ms |
+| 2 | PASS | 1.3 ms |
+| None | PASS | 1.3 ms |
 
 </details>
-
-Failure `-1.0`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `nan`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `inf`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `True`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `2`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `None`:
-
-```text
-tests/test_quiz_engine.py:722: in test_engine_rejects_invalid_elapsed_times_without_recording
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
 
 ## test_answer_normalisation_and_invalid_answers
 
 **Answers are normalised; anything else counts as wrong.**
 
-- Result: **FAIL** (0 passed, 13 failed, 0 errors, 0 skipped of 13)
+- Result: **PASS** (13 passed, 0 failed, 0 errors, 0 skipped of 13)
 - Coverage type: MCDC, BRANCH, BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -985,183 +853,27 @@ selected_answer is the upper-case label or None; correct only when it equals the
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| lowercase | FAIL | 0.9 ms |
-| padded | FAIL | 0.9 ms |
-| tab-newline | FAIL | 1.0 ms |
-| uppercase | FAIL | 2.3 ms |
-| empty | FAIL | 0.9 ms |
-| e | FAIL | 1.0 ms |
-| at-sign | FAIL | 0.9 ms |
-| two-letters | FAIL | 0.9 ms |
-| null | FAIL | 0.9 ms |
-| int | FAIL | 0.9 ms |
-| list | FAIL | 1.1 ms |
-| dict | FAIL | 0.9 ms |
-| bytes | FAIL | 0.9 ms |
+| lowercase | PASS | 1.4 ms |
+| padded | PASS | 1.4 ms |
+| tab-newline | PASS | 1.8 ms |
+| uppercase | PASS | 1.4 ms |
+| empty | PASS | 1.5 ms |
+| e | PASS | 1.5 ms |
+| at-sign | PASS | 1.4 ms |
+| two-letters | PASS | 1.3 ms |
+| null | PASS | 1.3 ms |
+| int | PASS | 1.5 ms |
+| list | PASS | 2.0 ms |
+| dict | PASS | 1.8 ms |
+| bytes | PASS | 1.6 ms |
 
 </details>
-
-Failure `lowercase`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `padded`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `tab-newline`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `uppercase`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `empty`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `e`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `at-sign`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `two-letters`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `null`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `int`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `list`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `dict`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `bytes`:
-
-```text
-tests/test_quiz_engine.py:762: in test_answer_normalisation_and_invalid_answers
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
 
 ## test_round_completes_after_the_last_answer
 
 **The 24th answer finishes the round and stores its result.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -1176,23 +888,11 @@ Expected result:
 
 round_result has 24 correct answers; no current question; the round count is 1 and round_number advances to 2.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:782: in test_round_completes_after_the_last_answer
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_continuing_requires_a_finished_round
 
 **continue_round() is only valid after a completed round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: MCDC, BRANCH
 
 Test situation:
@@ -1207,23 +907,11 @@ Expected result:
 
 RuntimeError 'completed round is required'.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:809: in test_continuing_requires_a_finished_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_replay_repeats_the_same_24_questions_and_adapts_weights
 
 **Round 2 repeats the questions; a miss or slow answer adds a point.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, INTEGRATION, MCDC
 
 Test situation:
@@ -1239,23 +927,11 @@ Expected result:
 
 Same 24 ids in round 2; weights are base+1, base+1, base, base... and round 2 is round_number 2 with its own empty progress.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:831: in test_replay_repeats_the_same_24_questions_and_adapts_weights
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_weights_reset_when_the_previous_round_was_good
 
 **An extra point lasts one round only.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, BOUNDARY
 
 Test situation:
@@ -1270,23 +946,11 @@ Expected result:
 
 Weights of question 0 over the rounds: base, base+1, base.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:860: in test_weights_reset_when_the_previous_round_was_good
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_live_points_follow_the_answers_of_the_active_round
 
 **round_points and current_records track the active round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -1301,23 +965,11 @@ Expected result:
 
 earned = weight of the right answer, attempted = both weights, and current_records holds both records in order.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:885: in test_live_points_follow_the_answers_of_the_active_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_final_statistics_need_a_completed_round_and_no_active_round
 
 **Statistics exist only between rounds.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -1332,23 +984,11 @@ Expected result:
 
 Matching errors, then a GameStatistics with 24 answers.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:908: in test_final_statistics_need_a_completed_round_and_no_active_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_engine_with_default_random_functions_builds_a_valid_session
 
 **Without injected functions the engine uses random.sample/shuffle.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -1363,21 +1003,11 @@ Expected result:
 
 24 unique questions, four per topic.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:930: in test_engine_with_default_random_functions_builds_a_valid_session
-    engine = QuizEngine(load_questions(QUESTION_FILE))
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_shuffle_function_is_used_for_selection_and_every_round
 
 **Every round reshuffles through the injected function.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT
 
 Test situation:
@@ -1392,21 +1022,11 @@ Expected result:
 
 Three calls after two rounds have been started.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:947: in test_shuffle_function_is_used_for_selection_and_every_round
-    engine = QuizEngine(make_bank(), first, lambda items: calls.append(len(items)))
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_statistics_summarise_a_hand_made_round
 
 **Every aggregate of a known round is computed correctly.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, EQUIVALENCE
 
 Test situation:
@@ -1421,21 +1041,11 @@ Expected result:
 
 The documented numbers.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:987: in test_statistics_summarise_a_hand_made_round
-    stats = build_game_statistics([scenario_round()])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_statistics_list_latest_round_answers_in_order
 
 **The latest round is listed answer by answer for the timeline.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -1450,21 +1060,11 @@ Expected result:
 
 Six summaries numbered 1-6 matching the records.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1019: in test_statistics_list_latest_round_answers_in_order
-    stats = build_game_statistics([scenario_round()])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_missed_questions_are_collected_with_correct_answers
 
 **Missed questions come with their correct answer for review.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -1479,21 +1079,11 @@ Expected result:
 
 Two entries, one miss out of one attempt each, sorted by prompt.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1038: in test_missed_questions_are_collected_with_correct_answers
-    stats = build_game_statistics([scenario_round()])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_slowest_questions_are_limited_to_five_and_sorted
 
 **The slowest-question list holds the five slowest questions.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -1508,21 +1098,11 @@ Expected result:
 
 12, 10, 5, 3, 2 seconds in that order.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1055: in test_slowest_questions_are_limited_to_five_and_sorted
-    stats = build_game_statistics([scenario_round()])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_statistics_over_several_rounds_aggregate_attempts_per_question
 
 **Several rounds are merged per question and per game.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, EQUIVALENCE
 
 Test situation:
@@ -1537,21 +1117,11 @@ Expected result:
 
 Question 0: 2 of 2 missed; question 1: 1 of 2 missed; the missed list is ordered by miss count then prompt; two RoundStatistics entries.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1084: in test_statistics_over_several_rounds_aggregate_attempts_per_question
-    stats = build_game_statistics([first_round, second_round])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_best_streak_continues_across_a_round_boundary
 
 **The best streak counts correct answers in a row over rounds.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -1566,21 +1136,11 @@ Expected result:
 
 Best streak 5; an all-wrong game has streak 0.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1118: in test_best_streak_continues_across_a_round_boundary
-    assert build_game_statistics([round_one, round_two]).best_streak == 5
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_perfect_game_has_no_review_items_and_full_streak
 
 **A perfect round has no missed questions.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, INTEGRATION
 
 Test situation:
@@ -1595,23 +1155,11 @@ Expected result:
 
 percentage 100, best streak 24, missed list empty, five slowest questions listed, accuracy change None.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1132: in test_perfect_game_has_no_review_items_and_full_streak
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_all_wrong_game_is_reported_as_zero_percent
 
 **A round without a single correct answer is handled.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, INTEGRATION
 
 Test situation:
@@ -1626,23 +1174,11 @@ Expected result:
 
 percentages 0, 24 missed questions, topic accuracies all 0.
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1154: in test_all_wrong_game_is_reported_as_zero_percent
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
 ## test_accuracy_change_compares_the_first_and_the_last_round
 
 **Accuracy change = last round minus first round, in points.**
 
-- Result: **FAIL** (0 passed, 3 failed, 0 errors, 0 skipped of 3)
+- Result: **PASS** (3 passed, 0 failed, 0 errors, 0 skipped of 3)
 - Coverage type: BOUNDARY, BRANCH, EQUIVALENCE
 
 Test situation:
@@ -1661,53 +1197,17 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| improvement | FAIL | 1.0 ms |
-| decline | FAIL | 1.0 ms |
-| unchanged | FAIL | 1.2 ms |
+| improvement | PASS | 4.1 ms |
+| decline | PASS | 4.2 ms |
+| unchanged | PASS | 4.6 ms |
 
 </details>
-
-Failure `improvement`:
-
-```text
-tests/test_quiz_engine.py:1183: in test_accuracy_change_compares_the_first_and_the_last_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `decline`:
-
-```text
-tests/test_quiz_engine.py:1183: in test_accuracy_change_compares_the_first_and_the_last_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
-
-Failure `unchanged`:
-
-```text
-tests/test_quiz_engine.py:1183: in test_accuracy_change_compares_the_first_and_the_last_round
-    engine = new_engine()
-tests/test_quiz_engine.py:78: in new_engine
-    return QuizEngine(bank if bank is not None else make_bank(), first, no_shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```
 
 ## test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties
 
 **Best and worst topic are picked by accuracy; ties use list order.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: EQUIVALENCE, BOUNDARY
 
 Test situation:
@@ -1722,21 +1222,11 @@ Expected result:
 
 Strongest c_programming; weakest versioning_release (first 0%).
 
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1203: in test_strongest_and_weakest_topics_prefer_the_first_topic_on_ties
-    stats = build_game_statistics([scenario_round()])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
-
 ## test_statistics_reject_an_empty_game
 
 **Statistics need at least one completed round.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -1750,16 +1240,6 @@ Why this test exists and what it covers:
 Expected result:
 
 ValueError 'at least one completed round'.
-
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1219: in test_statistics_reject_an_empty_game
-    build_game_statistics([])
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
-```
 
 ## test_group_statistics_properties
 
@@ -1784,7 +1264,7 @@ total 4 and 75 percent; total 0 and 0 percent.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| topic | PASS | 0.7 ms |
+| topic | PASS | 0.6 ms |
 | difficulty | PASS | 0.6 ms |
 
 </details>
@@ -1812,7 +1292,7 @@ Expected result:
 
 **A full game on the real bank produces consistent statistics.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: INTEGRATION, EQUIVALENCE
 
 Test situation:
@@ -1826,13 +1306,3 @@ Why this test exists and what it covers:
 Expected result:
 
 48 answers, per-topic totals of 8, matching correct counts and two round scores.
-
-Failure ``:
-
-```text
-tests/test_quiz_engine.py:1270: in test_real_bank_session_runs_end_to_end
-    engine = QuizEngine(load_questions(QUESTION_FILE), rng.sample, rng.shuffle)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
-```

@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_one/tests/test_quiz_flow.py`  
-Run: 2026-11-27 00:00:56 CET (revision 59f854c (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:08 CET (revision a414cd1 (working tree has uncommitted changes))
 
 Quiz flow: terminal interaction, feedback, and the program entry point.
 
@@ -140,12 +140,12 @@ Result (0, 1) and the input function is called exactly once.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| none | PASS | 0.7 ms |
-| int | PASS | 0.7 ms |
+| none | PASS | 1.1 ms |
+| int | PASS | 0.9 ms |
 | float | PASS | 0.8 ms |
-| bool | PASS | 0.7 ms |
+| bool | PASS | 0.8 ms |
 | list | PASS | 0.8 ms |
-| dict | PASS | 0.9 ms |
+| dict | PASS | 0.7 ms |
 | bytes | PASS | 0.8 ms |
 | object | PASS | 0.7 ms |
 
@@ -193,8 +193,8 @@ The injected function is used and the other falls back to the console implementa
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| default-input-only | PASS | 1.0 ms |
-| default-output-only | PASS | 1.4 ms |
+| default-input-only | PASS | 0.9 ms |
+| default-output-only | PASS | 1.0 ms |
 
 </details>
 
@@ -240,8 +240,8 @@ main() prints 'Quiz cancelled.' and returns 1.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | PASS | 1.1 ms |
-| KeyboardInterrupt | PASS | 1.0 ms |
+| EOFError | PASS | 1.5 ms |
+| KeyboardInterrupt | PASS | 1.5 ms |
 
 </details>
 

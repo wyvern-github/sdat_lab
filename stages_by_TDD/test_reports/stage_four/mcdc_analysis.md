@@ -1,10 +1,10 @@
 # Stage Four - MC/DC analysis
 
-Run: 2026-11-27 00:01:06 CET (revision 59f854c (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:16 CET (revision a414cd1 (working tree has uncommitted changes))
 
 Every `and` / `or` expression of the stage source files is instrumented while the tests run. For each condition the report lists an independence pair: two evaluations in which only that condition (among the evaluated ones) differs and the decision outcome flips (masking MC/DC; short-circuited conditions are marked `-`).
 
-**MC/DC coverage: 100.0% (26/26 conditions)**
+**MC/DC coverage: 100.0% (34/34 conditions)**
 
 ## stage_four/question_loader.py:95
 
@@ -80,8 +80,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s]; test_unsupported_difficulty_raises_value_error[type-dict] | yes |
-| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s]; test_unsupported_difficulty_raises_value_error[value-capital] | yes |
+| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_unsupported_difficulty_raises_value_error[type-dict] | yes |
+| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_unsupported_difficulty_raises_value_error[value-capital] | yes |
 
 ## stage_four/quiz_engine.py:218
 
@@ -113,8 +113,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `previous_record is None` | FF -> False; T- -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s]; test_weight_ignores_missing_or_foreign_previous_records | yes |
-| C2 | `previous_record.question.question_id != question.question_id` | FF -> False; FT -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s]; test_weight_ignores_missing_or_foreign_previous_records | yes |
+| C1 | `previous_record is None` | FF -> False; T- -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+| C2 | `previous_record.question.question_id != question.question_id` | FF -> False; FT -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_weight_ignores_missing_or_foreign_previous_records | yes |
 
 ## stage_four/quiz_engine.py:292
 
@@ -124,8 +124,8 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not previous_record.correct` | FF -> False; T- -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-instant]; test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-missed-and-slow-still-plus-one] | yes |
-| C2 | `previous_record.elapsed_seconds >= SLOW_ANSWER_SECONDS` | FF -> False; FT -> True | test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-instant]; test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s] | yes |
+| C1 | `not previous_record.correct` | FF -> False; T- -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_accuracy_change_compares_the_first_and_the_last_round[improvement] | yes |
+| C2 | `previous_record.elapsed_seconds >= SLOW_ANSWER_SECONDS` | FF -> False; FT -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_adaptive_weight_adds_one_point_for_a_miss_or_a_slow_answer[easy-1-correct-exactly-10s] | yes |
 
 ## stage_four/quiz_engine.py:326
 
@@ -135,7 +135,51 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `isinstance(value, (int, float))` | F--- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c1-list]; test_best_streak_continues_across_a_round_boundary | yes |
-| C2 | `not isinstance(value, bool)` | TF-- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c2-bool-false]; test_best_streak_continues_across_a_round_boundary | yes |
-| C3 | `isfinite(value)` | TTF- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c3-inf]; test_best_streak_continues_across_a_round_boundary | yes |
-| C4 | `value >= 0` | TTTF -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c4-just-below-zero]; test_best_streak_continues_across_a_round_boundary | yes |
+| C1 | `isinstance(value, (int, float))` | F--- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c1-list]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+| C2 | `not isinstance(value, bool)` | TF-- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c2-bool-false]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+| C3 | `isfinite(value)` | TTF- -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c3-inf]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+| C4 | `value >= 0` | TTTF -> False; TTTT -> True | test_elapsed_time_validation_decides_on_four_independent_conditions[c4-just-below-zero]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+
+## stage_four/quiz_engine.py:504
+
+`self._active or not self._round_results`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `self._active` | FF -> False; T- -> True | test_round_completes_after_the_last_answer; test_replay_repeats_the_same_24_questions_and_adapts_weights | yes |
+| C2 | `not self._round_results` | FF -> False; FT -> True | test_round_completes_after_the_last_answer; test_new_engine_has_not_started | yes |
+
+## stage_four/quiz_engine.py:544
+
+`self._active or self._round_results`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `self._active` | FF -> False; T- -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_starting_twice_or_after_a_finished_round_is_rejected | yes |
+| C2 | `self._round_results` | FF -> False; FT -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_starting_twice_or_after_a_finished_round_is_rejected | yes |
+
+## stage_four/quiz_engine.py:565
+
+`isinstance(answer, str) and answer.strip().upper() in OPTION_LABELS`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `isinstance(answer, str)` | F- -> False; TT -> True | test_answer_normalisation_and_invalid_answers[bytes]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+| C2 | `answer.strip().upper() in OPTION_LABELS` | TF -> False; TT -> True | test_answer_normalisation_and_invalid_answers[at-sign]; test_accuracy_change_compares_the_first_and_the_last_round[decline] | yes |
+
+## stage_four/quiz_engine.py:587
+
+`self._active or not self._round_results`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `self._active` | FF -> False; T- -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_continuing_requires_a_finished_round | yes |
+| C2 | `not self._round_results` | FF -> False; FT -> True | test_accuracy_change_compares_the_first_and_the_last_round[decline]; test_continuing_requires_a_finished_round | yes |

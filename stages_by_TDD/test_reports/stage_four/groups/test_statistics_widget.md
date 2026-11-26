@@ -1,7 +1,7 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-27 00:01:06 CET (revision 59f854c (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:16 CET (revision a414cd1 (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
@@ -11,33 +11,33 @@ Unit under test: ``statistics_widget.StatisticsWidget`` fed with statistics of r
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 | 8 | 18 | 0 | 26 |
+| 0 | 26 | 0 | 0 | 26 |
 
 `....................` 0/26 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
 | [test_kpi_cards_show_the_headline_numbers_of_one_round](#test_kpi_cards_show_the_headline_numbers_of_one_round) | STATEMENT, BRANCH, INTEGRATION | 1 | FAIL |
-| [test_kpi_cards_show_the_change_between_rounds](#test_kpi_cards_show_the_change_between_rounds) | BRANCH, INTEGRATION | 1 | ERROR |
-| [test_widget_is_labelled_for_accessibility](#test_widget_is_labelled_for_accessibility) | STATEMENT, EQUIVALENCE | 1 | ERROR |
+| [test_kpi_cards_show_the_change_between_rounds](#test_kpi_cards_show_the_change_between_rounds) | BRANCH, INTEGRATION | 1 | FAIL |
+| [test_widget_is_labelled_for_accessibility](#test_widget_is_labelled_for_accessibility) | STATEMENT, EQUIVALENCE | 1 | FAIL |
 | [test_tabs_are_scrollable_pages_in_a_fixed_order](#test_tabs_are_scrollable_pages_in_a_fixed_order) | STATEMENT, EQUIVALENCE | 1 | FAIL |
-| [test_accuracy_donut_lists_correct_and_incorrect_counts](#test_accuracy_donut_lists_correct_and_incorrect_counts) | STATEMENT, INTEGRATION | 1 | ERROR |
-| [test_difficulty_accuracy_chart_matches_the_statistics](#test_difficulty_accuracy_chart_matches_the_statistics) | STATEMENT, INTEGRATION | 1 | ERROR |
-| [test_topic_accuracy_chart_lists_the_first_topic_on_top](#test_topic_accuracy_chart_lists_the_first_topic_on_top) | EQUIVALENCE, INTEGRATION | 1 | ERROR |
-| [test_topic_chart_stacks_correct_and_incorrect_answers](#test_topic_chart_stacks_correct_and_incorrect_answers) | STATEMENT, INTEGRATION | 1 | ERROR |
-| [test_topic_table_lists_every_topic](#test_topic_table_lists_every_topic) | STATEMENT, BRANCH, MCDC | 1 | ERROR |
-| [test_response_time_chart_plots_every_answer_of_the_latest_round](#test_response_time_chart_plots_every_answer_of_the_latest_round) | STATEMENT, INTEGRATION | 1 | ERROR |
+| [test_accuracy_donut_lists_correct_and_incorrect_counts](#test_accuracy_donut_lists_correct_and_incorrect_counts) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_difficulty_accuracy_chart_matches_the_statistics](#test_difficulty_accuracy_chart_matches_the_statistics) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_topic_accuracy_chart_lists_the_first_topic_on_top](#test_topic_accuracy_chart_lists_the_first_topic_on_top) | EQUIVALENCE, INTEGRATION | 1 | FAIL |
+| [test_topic_chart_stacks_correct_and_incorrect_answers](#test_topic_chart_stacks_correct_and_incorrect_answers) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_topic_table_lists_every_topic](#test_topic_table_lists_every_topic) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
+| [test_response_time_chart_plots_every_answer_of_the_latest_round](#test_response_time_chart_plots_every_answer_of_the_latest_round) | STATEMENT, INTEGRATION | 1 | FAIL |
 | [test_response_time_chart_separates_wrong_answers_and_scales_the_axes](#test_response_time_chart_separates_wrong_answers_and_scales_the_axes) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
 | [test_response_time_axis_tick_interval_changes_above_twelve_answers](#test_response_time_axis_tick_interval_changes_above_twelve_answers) | BOUNDARY, BRANCH | 2 | FAIL |
-| [test_average_time_charts_use_the_statistics](#test_average_time_charts_use_the_statistics) | STATEMENT, INTEGRATION | 1 | ERROR |
-| [test_trend_chart_plots_accuracy_and_weighted_score_per_round](#test_trend_chart_plots_accuracy_and_weighted_score_per_round) | STATEMENT, INTEGRATION | 1 | ERROR |
+| [test_average_time_charts_use_the_statistics](#test_average_time_charts_use_the_statistics) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_trend_chart_plots_accuracy_and_weighted_score_per_round](#test_trend_chart_plots_accuracy_and_weighted_score_per_round) | STATEMENT, INTEGRATION | 1 | FAIL |
 | [test_trend_chart_with_a_single_round_keeps_its_point_visible](#test_trend_chart_with_a_single_round_keeps_its_point_visible) | BOUNDARY | 1 | FAIL |
-| [test_cumulative_chart_adds_up_points_round_by_round](#test_cumulative_chart_adds_up_points_round_by_round) | STATEMENT, INTEGRATION | 1 | ERROR |
-| [test_round_table_lists_each_round](#test_round_table_lists_each_round) | STATEMENT, EQUIVALENCE | 1 | ERROR |
+| [test_cumulative_chart_adds_up_points_round_by_round](#test_cumulative_chart_adds_up_points_round_by_round) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_round_table_lists_each_round](#test_round_table_lists_each_round) | STATEMENT, EQUIVALENCE | 1 | FAIL |
 | [test_review_table_lists_missed_questions_with_their_answers](#test_review_table_lists_missed_questions_with_their_answers) | STATEMENT, BRANCH, MCDC | 1 | FAIL |
 | [test_review_tab_celebrates_a_perfect_game](#test_review_tab_celebrates_a_perfect_game) | BRANCH, BOUNDARY | 1 | FAIL |
-| [test_slowest_question_table_has_five_rows_ordered_by_time](#test_slowest_question_table_has_five_rows_ordered_by_time) | BOUNDARY, EQUIVALENCE | 1 | ERROR |
-| [test_every_tab_renders_offscreen](#test_every_tab_renders_offscreen) | INTEGRATION, STATEMENT | 5 | ERROR |
+| [test_slowest_question_table_has_five_rows_ordered_by_time](#test_slowest_question_table_has_five_rows_ordered_by_time) | BOUNDARY, EQUIVALENCE | 1 | FAIL |
+| [test_every_tab_renders_offscreen](#test_every_tab_renders_offscreen) | INTEGRATION, STATEMENT | 5 | FAIL |
 
 ## test_kpi_cards_show_the_headline_numbers_of_one_round
 
@@ -64,18 +64,18 @@ Failure ``:
 ```text
 tests/test_statistics_widget.py:115: in test_kpi_cards_show_the_headline_numbers_of_one_round
     widget = build(qapp, play_game())
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_kpi_cards_show_the_change_between_rounds
 
 **With two rounds the rounds card shows the accuracy change.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, INTEGRATION
 
 Test situation:
@@ -93,20 +93,20 @@ Rounds card '2' with '+25 pts vs round 1'; accuracy 88% (42 of 48).
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:140: in test_kpi_cards_show_the_change_between_rounds
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_widget_is_labelled_for_accessibility
 
 **The dashboard has an accessible name and description.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -124,13 +124,13 @@ Name 'Final quiz statistics charts'; description mentions the accuracy, topic, t
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:159: in test_widget_is_labelled_for_accessibility
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_tabs_are_scrollable_pages_in_a_fixed_order
@@ -157,18 +157,18 @@ Failure ``:
 ```text
 tests/test_statistics_widget.py:178: in test_tabs_are_scrollable_pages_in_a_fixed_order
     widget = build(qapp, play_game())
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_accuracy_donut_lists_correct_and_incorrect_counts
 
 **The donut shows correct versus incorrect answers.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -186,20 +186,20 @@ Slices 'Correct: 42' (42) and 'Incorrect: 6' (6); title 'Overall accuracy: 88%'.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:200: in test_accuracy_donut_lists_correct_and_incorrect_counts
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_difficulty_accuracy_chart_matches_the_statistics
 
 **The difficulty chart plots accuracy per level.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -217,20 +217,20 @@ Bars equal the DifficultyStatistics accuracy values.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:218: in test_difficulty_accuracy_chart_matches_the_statistics
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_topic_accuracy_chart_lists_the_first_topic_on_top
 
 **The horizontal topic chart is reversed so topic 1 is on top.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: EQUIVALENCE, INTEGRATION
 
 Test situation:
@@ -248,20 +248,20 @@ Categories and values are in reverse topic order.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:239: in test_topic_accuracy_chart_lists_the_first_topic_on_top
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_topic_chart_stacks_correct_and_incorrect_answers
 
 **The topic chart stacks correct and incorrect counts per topic.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -279,20 +279,20 @@ Series 'Correct' and 'Incorrect' equal the TopicStatistics values and every stac
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:261: in test_topic_chart_stacks_correct_and_incorrect_answers
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_topic_table_lists_every_topic
 
 **The topic table repeats the chart numbers as text.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, MCDC
 
 Test situation:
@@ -310,20 +310,20 @@ Six rows with topic name, counts, accuracy, and average time; all columns stretc
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:288: in test_topic_table_lists_every_topic
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_response_time_chart_plots_every_answer_of_the_latest_round
 
 **The timeline shows one point per answer with threshold lines.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -341,13 +341,13 @@ Expected result:
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:318: in test_response_time_chart_plots_every_answer_of_the_latest_round
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_response_time_chart_separates_wrong_answers_and_scales_the_axes
@@ -372,13 +372,13 @@ Two incorrect markers at x = 1 and 6; y maximum >= 600; x range 0.5-24.5 with a 
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:344: in test_response_time_chart_separates_wrong_answers_and_scales_the_axes
-    stats = play_game((frozenset({0, 5}),), lambda r, i: 600.0 if i == 9 else 2.0)
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:345: in test_response_time_chart_separates_wrong_answers_and_scales_the_axes
+    widget = build(qapp, stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_response_time_axis_tick_interval_changes_above_twelve_answers
@@ -404,8 +404,8 @@ Tick interval 1.0 for 12 answers and 2.0 for 13.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12-questions | FAIL | 1.1 ms |
-| 13-questions | FAIL | 1.2 ms |
+| 12-questions | FAIL | 1.6 ms |
+| 13-questions | FAIL | 1.4 ms |
 
 </details>
 
@@ -414,9 +414,9 @@ Failure `12-questions`:
 ```text
 tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
     widget = StatisticsWidget(build_game_statistics([result]))
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 Failure `13-questions`:
@@ -424,16 +424,16 @@ Failure `13-questions`:
 ```text
 tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
     widget = StatisticsWidget(build_game_statistics([result]))
-quiz_engine.py:339: in build_game_statistics
-    raise NotImplementedError("build_game_statistics is not implemented yet.")
-E   NotImplementedError: build_game_statistics is not implemented yet.
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_average_time_charts_use_the_statistics
 
 **Topic and difficulty time charts show mean response times.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -451,20 +451,20 @@ Series values equal the rounded averages; axis max >= 10.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:391: in test_average_time_charts_use_the_statistics
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_trend_chart_plots_accuracy_and_weighted_score_per_round
 
 **The trend chart has one point per round for two measures.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -482,13 +482,13 @@ Accuracy points (1, 75) and (2, 100); weighted points equal the round weighted p
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:422: in test_trend_chart_plots_accuracy_and_weighted_score_per_round
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_trend_chart_with_a_single_round_keeps_its_point_visible
@@ -515,18 +515,18 @@ Failure ``:
 ```text
 tests/test_statistics_widget.py:445: in test_trend_chart_with_a_single_round_keeps_its_point_visible
     widget = build(qapp, play_game())
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_cumulative_chart_adds_up_points_round_by_round
 
 **Cumulative earned and possible points grow with each round.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -544,20 +544,20 @@ Earned [r1, r1 + r2], possible [m1, m1 + m2]; the second earned value is higher 
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:463: in test_cumulative_chart_adds_up_points_round_by_round
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_round_table_lists_each_round
 
 **The round table gives the exact numbers of every round.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, EQUIVALENCE
 
 Test situation:
@@ -575,13 +575,13 @@ Row 1 starts 'Round 1', '18 of 24', '75%'; row 2 'Round 2', '24 of 24', '100%'.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:484: in test_round_table_lists_each_round
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_review_table_lists_missed_questions_with_their_answers
@@ -608,11 +608,11 @@ Failure ``:
 ```text
 tests/test_statistics_widget.py:509: in test_review_table_lists_missed_questions_with_their_answers
     widget = build(qapp, play_game((frozenset({0, 1}),)))
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_review_tab_celebrates_a_perfect_game
@@ -639,18 +639,18 @@ Failure ``:
 ```text
 tests/test_statistics_widget.py:539: in test_review_tab_celebrates_a_perfect_game
     widget = build(qapp, play_game())
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_slowest_question_table_has_five_rows_ordered_by_time
 
 **The slowest-question table lists the five slowest questions.**
 
-- Result: **ERROR** (0 passed, 0 failed, 1 errors, 0 skipped of 1)
+- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -668,20 +668,20 @@ Five rows with decreasing 'N.N s' values.
 Failure ``:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:554: in test_slowest_question_table_has_five_rows_ordered_by_time
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 ## test_every_tab_renders_offscreen
 
 **Each tab can be painted into an image without errors.**
 
-- Result: **ERROR** (0 passed, 0 failed, 5 errors, 0 skipped of 5)
+- Result: **FAIL** (0 passed, 5 failed, 0 errors, 0 skipped of 5)
 - Coverage type: INTEGRATION, STATEMENT
 
 Test situation:
@@ -700,70 +700,70 @@ A non-null image containing at least two distinct pixel colours.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| overview | ERROR | 0.6 ms |
-| topics | ERROR | 0.6 ms |
-| timing | ERROR | 0.7 ms |
-| rounds | ERROR | 0.6 ms |
-| review | ERROR | 2.1 ms |
+| overview | FAIL | 4.0 ms |
+| topics | FAIL | 4.7 ms |
+| timing | FAIL | 4.1 ms |
+| rounds | FAIL | 4.4 ms |
+| review | FAIL | 6.2 ms |
 
 </details>
 
 Failure `overview`:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 Failure `topics`:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 Failure `timing`:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 Failure `rounds`:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
 
 Failure `review`:
 
 ```text
-tests/test_statistics_widget.py:68: in two_round_stats
-    return play_game(
-tests/test_statistics_widget.py:53: in play_game
-    engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:375: in __init__
-    raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
-E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
+tests/test_statistics_widget.py:579: in test_every_tab_renders_offscreen
+    widget = build(qapp, two_round_stats)
+tests/test_statistics_widget.py:75: in build
+    widget = StatisticsWidget(stats)
+statistics_widget.py:109: in __init__
+    raise NotImplementedError("StatisticsWidget.__init__ is not implemented yet.")
+E   NotImplementedError: StatisticsWidget.__init__ is not implemented yet.
 ```
