@@ -44,12 +44,21 @@ class RoundResult:
 
 def difficulty_weight(difficulty: str) -> int:
     """Return the base Stage Two weight for a supported difficulty."""
-    raise NotImplementedError("difficulty_weight is not implemented yet.")
+    if not isinstance(difficulty, str) or difficulty not in WEIGHTS_BY_DIFFICULTY:
+        raise ValueError(f"Unsupported difficulty: {difficulty!r}.")
+    return WEIGHTS_BY_DIFFICULTY[difficulty]
 
 
 def create_question_pool(questions: Sequence[Question]) -> tuple[QuestionItem, ...]:
     """Assign stable identities to questions and enforce the five-question minimum."""
-    raise NotImplementedError("create_question_pool is not implemented yet.")
+    if len(questions) < MINIMUM_QUESTION_COUNT:
+        raise ValueError(
+            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
+        )
+    return tuple(
+        QuestionItem(question_id=index, data=question)
+        for index, question in enumerate(questions)
+    )
 
 
 def prepare_round(
@@ -57,7 +66,13 @@ def prepare_round(
     shuffle_fn: Callable[[list[QuestionItem]], None],
 ) -> tuple[QuestionItem, ...]:
     """Return a shuffled copy of the currently available question pool."""
-    raise NotImplementedError("prepare_round is not implemented yet.")
+    if len(question_pool) < MINIMUM_QUESTION_COUNT:
+        raise ValueError(
+            f"A round must start with at least {MINIMUM_QUESTION_COUNT} questions."
+        )
+    round_questions = list(question_pool)
+    shuffle_fn(round_questions)
+    return tuple(round_questions)
 
 
 def weight_for_question(

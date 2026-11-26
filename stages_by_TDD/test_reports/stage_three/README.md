@@ -1,15 +1,15 @@
 # Stage Three - test report
 
 **Result: FAILED**  
-99 of 283 test executions passed (35.0%). 184 failed and 0 ended with an error.
+120 of 283 test executions passed (42.4%). 163 failed and 0 ended with an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:58:55 CET |
-| Git revision | 537cb97 (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:59:17 CET |
+| Git revision | 4d44375 (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 4.00 s |
+| Duration | 3.85 s |
 | Test cases (functions) | 73 |
 | Test executions (incl. parameter sets) | 283 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_three_test_report.html), [PDF](stage_thre
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 99 | `#######.............` 35.0% |
-| FAIL | 184 | `#############.......` 65.0% |
+| PASS | 120 | `########............` 42.4% |
+| FAIL | 163 | `############........` 57.6% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -28,25 +28,25 @@ Full reports of this run: [HTML](stage_three_test_report.html), [PDF](stage_thre
 
 | Metric | Result | Required | Meaning |
 | --- | --- | ---: | --- |
-| Statement | `###################.` 95.8% | 100% | Share of executable statements run by the tests. |
+| Statement | `###################.` 96.8% | 100% | Share of executable statements run by the tests. |
 | Branch | `####################` 100.0% | 100% | Share of decision outcomes (true/false jumps) taken. |
-| MC/DC | `####################` 100.0% (10/10 conditions) | 100% | Conditions of multi-condition decisions with a measured independence pair. |
+| MC/DC | `####################` 100.0% (12/12 conditions) | 100% | Conditions of multi-condition decisions with a measured independence pair. |
 
 **Coverage gate failures:**
 
-- statement coverage 95.8% is below the required 100.0%
+- statement coverage 96.8% is below the required 100.0%
 
 ### Coverage per source file
 
 | File | Statements | Branches | MC/DC conditions |
 | --- | --- | --- | --- |
 | stage_three/question_loader.py | 55/55 | 22/22 | 10/10 |
-| stage_three/quiz.py | 19/21 | 2/2 | 0/0 |
-| stage_three/round_engine.py | 39/42 | 0/0 | 0/0 |
+| stage_three/quiz.py | 20/21 | 2/2 | 0/0 |
+| stage_three/round_engine.py | 47/50 | 6/6 | 2/2 |
 
-Missed in stage_three/quiz.py: lines [43, 50], branches -.
+Missed in stage_three/quiz.py: lines [50], branches -.
 
-Missed in stage_three/round_engine.py: lines [42, 78, 86], branches -.
+Missed in stage_three/round_engine.py: lines [42, 93, 101], branches -.
 
 ## Test groups
 
@@ -54,13 +54,13 @@ Missed in stage_three/round_engine.py: lines [42, 78, 86], branches -.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [test_question_loader](groups/test_question_loader.md) | 23 | 99 | 99 | 0 | 0 | 0 | PASS |
 | [test_quiz_flow](groups/test_quiz_flow.md) | 28 | 90 | 0 | 90 | 0 | 0 | FAIL |
-| [test_round_engine](groups/test_round_engine.md) | 22 | 94 | 0 | 94 | 0 | 0 | FAIL |
+| [test_round_engine](groups/test_round_engine.md) | 22 | 94 | 21 | 73 | 0 | 0 | FAIL |
 
 Group descriptions:
 
 - **test_question_loader**: 99 of 99 executions passed across 23 test cases. All test cases in this group were successful.
 - **test_quiz_flow**: 0 of 90 executions passed across 28 test cases. Not successful: test_answer_checking_matches_only_the_correct_label, test_answer_checking_normalises_case_and_whitespace, test_invalid_answers_are_incorrect, test_round_presents_every_question_once_in_the_shuffled_order, test_timer_runs_from_display_to_submission, test_elapsed_time_is_recorded_for_every_kind_of_answer, test_round_summary_lines_show_counts_weighted_score_and_average_time, test_later_round_weights_come_from_the_previous_round_only, test_previous_round_without_a_matching_question_keeps_base_weights, test_round_label_uses_the_given_round_number, test_round_uses_real_clock_random_shuffle_and_console_by_default, test_round_defaults_are_independent, test_declining_replay_finishes_after_one_round, test_affirmative_replies_start_another_round, test_negative_replies_end_the_game, test_invalid_replay_answers_are_asked_again, test_fast_correct_questions_are_retired_but_five_always_remain, test_retired_questions_never_return_in_later_rounds, test_five_question_pool_is_never_reduced, test_weights_depend_only_on_the_immediately_previous_round, test_game_needs_at_least_five_questions, test_pool_falling_below_five_is_a_hard_error, test_game_uses_console_and_real_services_by_default, test_game_defaults_are_independent, test_main_plays_the_shared_question_file_from_any_directory, test_main_reports_question_file_errors, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
-- **test_round_engine**: 0 of 94 executions passed across 22 test cases. Not successful: test_pool_needs_at_least_five_questions, test_base_weights_follow_the_brief, test_unsupported_difficulty_is_rejected, test_prepare_round_returns_the_shuffled_copy_and_keeps_the_pool, test_prepare_round_calls_the_shuffle_function_once_with_a_list, test_prepare_round_enforces_the_five_question_minimum, test_first_round_weight_is_the_base_weight, test_record_of_another_question_does_not_change_the_weight, test_adaptive_weight_adds_at_most_one_point, test_round_result_summarises_times_counts_and_points, test_round_result_of_a_single_answer_is_valid, test_round_result_of_all_wrong_answers_earns_zero, test_percentage_rounds_halves_up, test_round_result_rejects_an_empty_round, test_round_result_rejects_invalid_elapsed_times, test_round_result_rejects_non_positive_weights, test_only_correct_answers_strictly_faster_than_average_are_eligible, test_equal_to_average_is_not_faster_than_average, test_retirement_never_leaves_fewer_than_five_questions, test_retirement_follows_pool_order_not_answer_order, test_retirement_ignores_answers_for_questions_not_in_the_pool, test_update_pool_rejects_pools_below_the_minimum.
+- **test_round_engine**: 21 of 94 executions passed across 22 test cases. Not successful: test_first_round_weight_is_the_base_weight, test_record_of_another_question_does_not_change_the_weight, test_adaptive_weight_adds_at_most_one_point, test_round_result_summarises_times_counts_and_points, test_round_result_of_a_single_answer_is_valid, test_round_result_of_all_wrong_answers_earns_zero, test_percentage_rounds_halves_up, test_round_result_rejects_an_empty_round, test_round_result_rejects_invalid_elapsed_times, test_round_result_rejects_non_positive_weights, test_only_correct_answers_strictly_faster_than_average_are_eligible, test_equal_to_average_is_not_faster_than_average, test_retirement_never_leaves_fewer_than_five_questions, test_retirement_follows_pool_order_not_answer_order, test_retirement_ignores_answers_for_questions_not_in_the_pool, test_update_pool_rejects_pools_below_the_minimum.
 
 ## Test cases by coverage technique
 
@@ -193,33 +193,6 @@ Group descriptions:
   - `KeyboardInterrupt`: failed
 - `test_quiz_flow::test_module_runs_as_a_script`
   - `no parameters`: failed
-- `test_round_engine::test_pool_needs_at_least_five_questions`
-  - `0-False`: failed
-  - `1-False`: failed
-  - `4-False`: failed
-  - `5-True`: failed
-  - `6-True`: failed
-  - `146-True`: failed
-- `test_round_engine::test_base_weights_follow_the_brief`
-  - `easy-1`: failed
-  - `medium-2`: failed
-  - `hard-3`: failed
-- `test_round_engine::test_unsupported_difficulty_is_rejected`
-  - `type-null`: failed
-  - `type-int`: failed
-  - `type-unhashable-list`: failed
-  - `value-unknown`: failed
-  - `value-capitalised`: failed
-  - `value-empty`: failed
-- `test_round_engine::test_prepare_round_returns_the_shuffled_copy_and_keeps_the_pool`
-  - `no parameters`: failed
-- `test_round_engine::test_prepare_round_calls_the_shuffle_function_once_with_a_list`
-  - `no parameters`: failed
-- `test_round_engine::test_prepare_round_enforces_the_five_question_minimum`
-  - `0-False`: failed
-  - `4-False`: failed
-  - `5-True`: failed
-  - `6-True`: failed
 - `test_round_engine::test_first_round_weight_is_the_base_weight`
   - `easy`: failed
   - `medium`: failed

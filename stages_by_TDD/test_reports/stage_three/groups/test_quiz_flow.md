@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_three/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:58:55 CET (revision 537cb97 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:17 CET (revision 4d44375 (working tree has uncommitted changes))
 
 Game flow: rounds, timing, replay prompt, pool updates, and entry point.
 
@@ -69,20 +69,20 @@ Correct exactly when the labels are identical.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A-A | FAIL | 0.8 ms |
+| A-A | FAIL | 1.2 ms |
 | A-B | FAIL | 0.8 ms |
-| A-C | FAIL | 0.7 ms |
-| A-D | FAIL | 0.8 ms |
-| B-A | FAIL | 0.8 ms |
-| B-B | FAIL | 0.8 ms |
-| B-C | FAIL | 0.8 ms |
-| B-D | FAIL | 0.7 ms |
-| C-A | FAIL | 1.0 ms |
-| C-B | FAIL | 1.1 ms |
+| A-C | FAIL | 0.8 ms |
+| A-D | FAIL | 1.0 ms |
+| B-A | FAIL | 1.0 ms |
+| B-B | FAIL | 1.3 ms |
+| B-C | FAIL | 0.9 ms |
+| B-D | FAIL | 0.8 ms |
+| C-A | FAIL | 0.8 ms |
+| C-B | FAIL | 0.9 ms |
 | C-C | FAIL | 1.0 ms |
-| C-D | FAIL | 0.8 ms |
-| D-A | FAIL | 1.3 ms |
-| D-B | FAIL | 1.1 ms |
+| C-D | FAIL | 0.9 ms |
+| D-A | FAIL | 0.9 ms |
+| D-B | FAIL | 0.8 ms |
 | D-C | FAIL | 0.8 ms |
 | D-D | FAIL | 0.8 ms |
 
@@ -272,10 +272,10 @@ Judged correct for correct label B.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | ' b ' | FAIL | 0.7 ms |
-| 'b' | FAIL | 0.7 ms |
-| '\\tB\\n' | FAIL | 1.0 ms |
-| '  B' | FAIL | 1.3 ms |
-| 'B   ' | FAIL | 1.0 ms |
+| 'b' | FAIL | 0.8 ms |
+| '\\tB\\n' | FAIL | 0.7 ms |
+| '  B' | FAIL | 0.7 ms |
+| 'B   ' | FAIL | 0.8 ms |
 
 </details>
 
@@ -352,8 +352,8 @@ False, with no exception.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| str:'' | FAIL | 1.1 ms |
-| str:' ' | FAIL | 0.8 ms |
+| str:'' | FAIL | 0.9 ms |
+| str:' ' | FAIL | 0.9 ms |
 | str:'X' | FAIL | 0.8 ms |
 | str:'AB' | FAIL | 0.7 ms |
 | str:'@' | FAIL | 0.7 ms |
@@ -363,11 +363,11 @@ False, with no exception.
 | NoneType | FAIL | 0.7 ms |
 | int | FAIL | 0.7 ms |
 | float | FAIL | 0.7 ms |
-| bool | FAIL | 1.2 ms |
+| bool | FAIL | 1.0 ms |
 | list | FAIL | 0.7 ms |
 | dict | FAIL | 0.7 ms |
-| bytes | FAIL | 0.9 ms |
-| object | FAIL | 0.8 ms |
+| bytes | FAIL | 0.7 ms |
+| object | FAIL | 0.7 ms |
 
 </details>
 
@@ -553,11 +553,11 @@ Questions 4, 3, 2, 1, 0 are shown once each, in that order.
 Failure ``:
 
 ```text
-tests/test_quiz_flow.py:138: in test_round_presents_every_question_once_in_the_shuffled_order
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:141: in test_round_presents_every_question_once_in_the_shuffled_order
+    play_round(pool, None, lambda _p: "A", output.append, FakeClock([1] * 5),
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_timer_runs_from_display_to_submission
@@ -582,11 +582,11 @@ For every question the event order is D) line, clock, input, clock.
 Failure ``:
 
 ```text
-tests/test_quiz_flow.py:161: in test_timer_runs_from_display_to_submission
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:172: in test_timer_runs_from_display_to_submission
+    play_round(pool, None, input_fn, lambda text: events.append(f"out:{text[:2]}"), clock, no_shuffle)
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_elapsed_time_is_recorded_for_every_kind_of_answer
@@ -613,62 +613,62 @@ Elapsed times 0.0, 2.5, 2.5, 2.5, 2.5 and the right correctness.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| correct | FAIL | 1.1 ms |
-| wrong | FAIL | 1.2 ms |
-| empty | FAIL | 0.7 ms |
+| correct | FAIL | 1.0 ms |
+| wrong | FAIL | 0.9 ms |
+| empty | FAIL | 0.9 ms |
 | none | FAIL | 0.9 ms |
-| int | FAIL | 0.9 ms |
+| int | FAIL | 0.8 ms |
 
 </details>
 
 Failure `correct`:
 
 ```text
-tests/test_quiz_flow.py:190: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
+    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 Failure `wrong`:
 
 ```text
-tests/test_quiz_flow.py:190: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
+    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 Failure `empty`:
 
 ```text
-tests/test_quiz_flow.py:190: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
+    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 Failure `none`:
 
 ```text
-tests/test_quiz_flow.py:190: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
+    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 Failure `int`:
 
 ```text
-tests/test_quiz_flow.py:190: in test_elapsed_time_is_recorded_for_every_kind_of_answer
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:193: in test_elapsed_time_is_recorded_for_every_kind_of_answer
+    result = play_round(pool, None, lambda _p: next(answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_round_summary_lines_show_counts_weighted_score_and_average_time
@@ -693,11 +693,11 @@ Expected result:
 Failure ``:
 
 ```text
-tests/test_quiz_flow.py:211: in test_round_summary_lines_show_counts_weighted_score_and_average_time
-    pool = create_question_pool(questions)
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:215: in test_round_summary_lines_show_counts_weighted_score_and_average_time
+    result = play_round(pool, None, lambda _p: next(answers), output.append,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_later_round_weights_come_from_the_previous_round_only
@@ -722,11 +722,11 @@ Round-2 weights are 2, 2, 1, 1, 1 for five easy questions.
 Failure ``:
 
 ```text
-tests/test_quiz_flow.py:238: in test_later_round_weights_come_from_the_previous_round_only
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:240: in test_later_round_weights_come_from_the_previous_round_only
+    first = play_round(pool, None, lambda _p: next(first_answers), lambda _t: None,
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_previous_round_without_a_matching_question_keeps_base_weights
@@ -751,11 +751,11 @@ Weights 2, 2, 1, 1, 1.
 Failure ``:
 
 ```text
-tests/test_quiz_flow.py:260: in test_previous_round_without_a_matching_question_keeps_base_weights
-    pool = create_question_pool(make_questions(5))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+tests/test_quiz_flow.py:261: in test_previous_round_without_a_matching_question_keeps_base_weights
+    seed = play_round(pool, None, lambda _p: "X", lambda _t: None, FakeClock([1] * 5), no_shuffle)
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_round_label_uses_the_given_round_number
@@ -782,9 +782,9 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:281: in test_round_label_uses_the_given_round_number
     play_round(create_question_pool(make_questions(5)), None, lambda _p: "A", output.append,
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_round_uses_real_clock_random_shuffle_and_console_by_default
@@ -811,9 +811,9 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:300: in test_round_uses_real_clock_random_shuffle_and_console_by_default
     result = play_round(create_question_pool(make_questions(5)))
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_round_defaults_are_independent
@@ -839,8 +839,8 @@ The injected function is used, the other falls back to console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.0 ms |
-| output | FAIL | 1.0 ms |
+| input | FAIL | 1.2 ms |
+| output | FAIL | 1.1 ms |
 
 </details>
 
@@ -849,9 +849,9 @@ Failure `input`:
 ```text
 tests/test_quiz_flow.py:322: in test_round_defaults_are_independent
     play_round(create_question_pool(make_questions(5)), None, clock=FakeClock([1] * 5),
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 Failure `output`:
@@ -859,9 +859,9 @@ Failure `output`:
 ```text
 tests/test_quiz_flow.py:322: in test_round_defaults_are_independent
     play_round(create_question_pool(make_questions(5)), None, clock=FakeClock([1] * 5),
-round_engine.py:52: in create_question_pool
-    raise NotImplementedError("create_question_pool is not implemented yet.")
-E   NotImplementedError: create_question_pool is not implemented yet.
+quiz.py:43: in play_round
+    raise NotImplementedError("play_round is not implemented yet.")
+E   NotImplementedError: play_round is not implemented yet.
 ```
 
 ## test_declining_replay_finishes_after_one_round
@@ -916,12 +916,12 @@ Two rounds are played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'y' | FAIL | 0.7 ms |
-| 'Y' | FAIL | 0.8 ms |
-| 'yes' | FAIL | 0.7 ms |
-| 'YES' | FAIL | 0.7 ms |
-| ' Yes ' | FAIL | 0.7 ms |
-| '\\ty\\n' | FAIL | 0.7 ms |
+| 'y' | FAIL | 0.8 ms |
+| 'Y' | FAIL | 1.0 ms |
+| 'yes' | FAIL | 0.9 ms |
+| 'YES' | FAIL | 0.8 ms |
+| ' Yes ' | FAIL | 0.9 ms |
+| '\\ty\\n' | FAIL | 0.8 ms |
 
 </details>
 
@@ -1008,11 +1008,11 @@ Exactly one round is played.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 'n' | FAIL | 0.7 ms |
+| 'n' | FAIL | 0.9 ms |
 | 'N' | FAIL | 0.8 ms |
-| 'no' | FAIL | 0.7 ms |
-| 'NO' | FAIL | 0.7 ms |
-| ' No ' | FAIL | 0.7 ms |
+| 'no' | FAIL | 0.8 ms |
+| 'NO' | FAIL | 0.8 ms |
+| ' No ' | FAIL | 0.8 ms |
 | '\\tn\\n' | FAIL | 0.7 ms |
 
 </details>
@@ -1103,14 +1103,14 @@ Expected result:
 | --- | --- | ---: |
 | str:'' | FAIL | 0.8 ms |
 | str:' ' | FAIL | 0.8 ms |
-| str:'maybe' | FAIL | 0.9 ms |
-| str:'yy' | FAIL | 0.9 ms |
-| str:'ye' | FAIL | 1.7 ms |
-| str:'nn' | FAIL | 0.9 ms |
-| str:'y n' | FAIL | 1.0 ms |
-| str:'1' | FAIL | 1.0 ms |
-| NoneType | FAIL | 1.1 ms |
-| int | FAIL | 0.9 ms |
+| str:'maybe' | FAIL | 1.0 ms |
+| str:'yy' | FAIL | 1.0 ms |
+| str:'ye' | FAIL | 0.8 ms |
+| str:'nn' | FAIL | 0.8 ms |
+| str:'y n' | FAIL | 0.8 ms |
+| str:'1' | FAIL | 0.8 ms |
+| NoneType | FAIL | 0.8 ms |
+| int | FAIL | 0.8 ms |
 | list | FAIL | 0.8 ms |
 | bytes | FAIL | 0.8 ms |
 
@@ -1469,8 +1469,8 @@ The injected function is used, the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.4 ms |
-| output | FAIL | 1.0 ms |
+| input | FAIL | 1.1 ms |
+| output | FAIL | 1.1 ms |
 
 </details>
 
@@ -1575,8 +1575,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.2 ms |
-| KeyboardInterrupt | FAIL | 1.1 ms |
+| EOFError | FAIL | 1.5 ms |
+| KeyboardInterrupt | FAIL | 1.3 ms |
 
 </details>
 

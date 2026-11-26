@@ -1,10 +1,10 @@
 # Stage Three - MC/DC analysis
 
-Run: 2026-11-26 23:58:55 CET (revision 537cb97 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:17 CET (revision 4d44375 (working tree has uncommitted changes))
 
 Every `and` / `or` expression of the stage source files is instrumented while the tests run. For each condition the report lists an independence pair: two evaluations in which only that condition (among the evaluated ones) differs and the decision outcome flips (masking MC/DC; short-circuited conditions are marked `-`).
 
-**MC/DC coverage: 100.0% (10/10 conditions)**
+**MC/DC coverage: 100.0% (12/12 conditions)**
 
 ## stage_three/question_loader.py:72
 
@@ -60,3 +60,14 @@ Outcomes observed: True, False
 | ---: | --- | --- | --- | --- |
 | C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_difficulty_must_be_easy_medium_or_hard[type-int]; test_difficulty_must_be_easy_medium_or_hard[type-int] | yes |
 | C2 | `difficulty not in SUPPORTED_DIFFICULTIES` | FF -> False; FT -> True | test_difficulty_must_be_easy_medium_or_hard[type-int]; test_difficulty_must_be_easy_medium_or_hard[value-empty] | yes |
+
+## stage_three/round_engine.py:47
+
+`not isinstance(difficulty, str) or difficulty not in WEIGHTS_BY_DIFFICULTY`
+
+Outcomes observed: True, False
+
+| # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
+| ---: | --- | --- | --- | --- |
+| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_base_weights_follow_the_brief[easy-1]; test_unsupported_difficulty_is_rejected[type-int] | yes |
+| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_base_weights_follow_the_brief[easy-1]; test_unsupported_difficulty_is_rejected[value-capitalised] | yes |

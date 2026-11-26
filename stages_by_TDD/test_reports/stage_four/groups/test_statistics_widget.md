@@ -1,7 +1,7 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-26 23:59:07 CET (revision 537cb97 (working tree has uncommitted changes))
+Run: 2026-11-26 23:59:29 CET (revision 4d44375 (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
@@ -701,10 +701,10 @@ A non-null image containing at least two distinct pixel colours.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | overview | ERROR | 0.7 ms |
-| topics | ERROR | 0.6 ms |
-| timing | ERROR | 0.7 ms |
-| rounds | ERROR | 0.6 ms |
-| review | ERROR | 2.8 ms |
+| topics | ERROR | 0.8 ms |
+| timing | ERROR | 0.8 ms |
+| rounds | ERROR | 0.8 ms |
+| review | ERROR | 2.1 ms |
 
 </details>
 
