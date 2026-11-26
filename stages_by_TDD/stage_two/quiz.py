@@ -72,7 +72,43 @@ def play_quiz(
     output_fn: Callable[[str], None] | None = None,
 ) -> QuizResult:
     """Present each question once and return the final weighted result."""
-    raise NotImplementedError("play_quiz is not implemented yet.")
+    answers = []
+    output_fn("Welcome to the quiz!")
+
+    for number, question in enumerate(questions, start=1):
+        output_fn(f"\nQuestion {number}: {question['question']}")
+        for label in ("A", "B", "C", "D"):
+            output_fn(f"{label}) {question['options'][label]}")
+
+        answer = input_fn("Your answer: ")
+        answers.append(answer)
+        if is_correct_answer(answer, question["correct_answer"]):
+            output_fn("Correct!")
+        else:
+            correct_label = question["correct_answer"]
+            correct_option = question["options"][correct_label]
+            output_fn(
+                f"Not quite. The correct answer is {correct_label}) {correct_option}."
+            )
+
+    correct_count, earned_points, maximum_points = calculate_score(questions, answers)
+    percentage = calculate_percentage(earned_points, maximum_points)
+    result = QuizResult(
+        correct_count=correct_count,
+        question_count=len(questions),
+        earned_points=earned_points,
+        maximum_points=maximum_points,
+        percentage=percentage,
+    )
+    output_fn(
+        f"\nYou answered {result.correct_count} out of "
+        f"{result.question_count} questions correctly."
+    )
+    output_fn(
+        f"Weighted score: {result.earned_points} out of "
+        f"{result.maximum_points} ({result.percentage}%)."
+    )
+    return result
 
 
 def main() -> int:

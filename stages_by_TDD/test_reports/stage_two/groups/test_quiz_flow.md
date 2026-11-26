@@ -1,27 +1,27 @@
 # Test group: test_quiz_flow
 
 Source: `stage_two/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:57:35 CET (revision 660d09b (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:57 CET (revision 3fd1ea1 (working tree has uncommitted changes))
 
 Game flow: presenting file-backed questions, feedback, and the entry point.
 
 Unit under test: ``quiz.play_quiz`` and ``quiz.main`` working together with ``question_loader``. Input and output are injected; question files live in temporary directories.
 
-**Status: FAIL** - 0 of 15 executions passed across 11 test cases. Not successful: test_file_backed_game_shows_each_question_once_and_the_weighted_result, test_result_boundaries_zero_and_full_score, test_each_question_is_asked_exactly_once_even_for_invalid_input, test_correct_answer_feedback_and_wrong_answer_reveal, test_empty_question_list_is_rejected_by_scoring, test_default_input_and_output_use_the_console, test_defaults_are_independent, test_main_plays_the_default_question_file_from_any_directory, test_main_reports_a_bad_question_file_without_starting, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
+**Status: FAIL** - 7 of 15 executions passed across 11 test cases. Not successful: test_default_input_and_output_use_the_console, test_defaults_are_independent, test_main_plays_the_default_question_file_from_any_directory, test_main_reports_a_bad_question_file_without_starting, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 | 15 | 0 | 0 | 15 |
+| 7 | 8 | 0 | 0 | 15 |
 
-`....................` 0/15 passed
+`#########...........` 7/15 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
-| [test_file_backed_game_shows_each_question_once_and_the_weighted_result](#test_file_backed_game_shows_each_question_once_and_the_weighted_result) | STATEMENT, BRANCH, INTEGRATION | 1 | FAIL |
-| [test_result_boundaries_zero_and_full_score](#test_result_boundaries_zero_and_full_score) | BOUNDARY, EQUIVALENCE | 3 | FAIL |
-| [test_each_question_is_asked_exactly_once_even_for_invalid_input](#test_each_question_is_asked_exactly_once_even_for_invalid_input) | BRANCH, INTEGRATION | 1 | FAIL |
-| [test_correct_answer_feedback_and_wrong_answer_reveal](#test_correct_answer_feedback_and_wrong_answer_reveal) | BRANCH | 1 | FAIL |
-| [test_empty_question_list_is_rejected_by_scoring](#test_empty_question_list_is_rejected_by_scoring) | BOUNDARY, BRANCH | 1 | FAIL |
+| [test_file_backed_game_shows_each_question_once_and_the_weighted_result](#test_file_backed_game_shows_each_question_once_and_the_weighted_result) | STATEMENT, BRANCH, INTEGRATION | 1 | PASS |
+| [test_result_boundaries_zero_and_full_score](#test_result_boundaries_zero_and_full_score) | BOUNDARY, EQUIVALENCE | 3 | PASS |
+| [test_each_question_is_asked_exactly_once_even_for_invalid_input](#test_each_question_is_asked_exactly_once_even_for_invalid_input) | BRANCH, INTEGRATION | 1 | PASS |
+| [test_correct_answer_feedback_and_wrong_answer_reveal](#test_correct_answer_feedback_and_wrong_answer_reveal) | BRANCH | 1 | PASS |
+| [test_empty_question_list_is_rejected_by_scoring](#test_empty_question_list_is_rejected_by_scoring) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_default_input_and_output_use_the_console](#test_default_input_and_output_use_the_console) | BRANCH, STATEMENT | 1 | FAIL |
 | [test_defaults_are_independent](#test_defaults_are_independent) | BRANCH, MCDC | 2 | FAIL |
 | [test_main_plays_the_default_question_file_from_any_directory](#test_main_plays_the_default_question_file_from_any_directory) | STATEMENT, INTEGRATION | 1 | FAIL |
@@ -33,7 +33,7 @@ Unit under test: ``quiz.play_quiz`` and ``quiz.main`` working together with ``qu
 
 **A game loaded from a JSON file is played and scored end to end.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH, INTEGRATION
 
 Test situation:
@@ -49,21 +49,11 @@ Expected result:
 
 Result (4 correct, 5 questions, 7 of 9 points, 78%); the summary lines match the brief's wording and the wrong answer reveals B.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:53: in test_file_backed_game_shows_each_question_once_and_the_weighted_result
-    result = play_quiz(load_questions(path), lambda _p: next(answers), output.append)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
-
 ## test_result_boundaries_zero_and_full_score
 
 **Lowest and highest possible results are reported correctly.**
 
-- Result: **FAIL** (0 passed, 3 failed, 0 errors, 0 skipped of 3)
+- Result: **PASS** (3 passed, 0 failed, 0 errors, 0 skipped of 3)
 - Coverage type: BOUNDARY, EQUIVALENCE
 
 Test situation:
@@ -82,47 +72,17 @@ The matching QuizResult.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect | FAIL | 0.8 ms |
-| nothing-correct | FAIL | 0.7 ms |
-| invalid-inputs | FAIL | 0.8 ms |
+| perfect | PASS | 0.9 ms |
+| nothing-correct | PASS | 0.9 ms |
+| invalid-inputs | PASS | 0.7 ms |
 
 </details>
-
-Failure `perfect`:
-
-```text
-tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
-    assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
-
-Failure `nothing-correct`:
-
-```text
-tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
-    assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
-
-Failure `invalid-inputs`:
-
-```text
-tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
-    assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
 
 ## test_each_question_is_asked_exactly_once_even_for_invalid_input
 
 **An invalid selection is wrong and is not asked again.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, INTEGRATION
 
 Test situation:
@@ -137,21 +97,11 @@ Expected result:
 
 The input function is called exactly five times.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:100: in test_each_question_is_asked_exactly_once_even_for_invalid_input
-    play_quiz(make_questions(), input_fn, lambda _t: None)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
-
 ## test_correct_answer_feedback_and_wrong_answer_reveal
 
 **Feedback says 'Correct!' or reveals the right option.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH
 
 Test situation:
@@ -166,21 +116,11 @@ Expected result:
 
 'Correct!' once; 'Not quite. The correct answer is B) ...' once.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:117: in test_correct_answer_feedback_and_wrong_answer_reveal
-    play_quiz(make_questions()[:2], lambda _p: next(answers), output.append)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
-
 ## test_empty_question_list_is_rejected_by_scoring
 
 **Playing with no questions fails loudly instead of showing 0/0.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -194,16 +134,6 @@ Why this test exists and what it covers:
 Expected result:
 
 ValueError 'at least one question'.
-
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:133: in test_empty_question_list_is_rejected_by_scoring
-    play_quiz([], lambda _p: "A", lambda _t: None)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
-```
 
 ## test_default_input_and_output_use_the_console
 
@@ -229,9 +159,9 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:147: in test_default_input_and_output_use_the_console
     assert play_quiz(make_questions()[:1]).correct_count == 1
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
+quiz.py:76: in play_quiz
+    output_fn("Welcome to the quiz!")
+E   TypeError: 'NoneType' object is not callable
 ```
 
 ## test_defaults_are_independent
@@ -257,7 +187,7 @@ The injected one is used; the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.1 ms |
+| input | FAIL | 1.0 ms |
 | output | FAIL | 1.1 ms |
 
 </details>
@@ -267,9 +197,9 @@ Failure `input`:
 ```text
 tests/test_quiz_flow.py:168: in test_defaults_are_independent
     play_quiz(make_questions()[:1], **kwargs)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
+quiz.py:76: in play_quiz
+    output_fn("Welcome to the quiz!")
+E   TypeError: 'NoneType' object is not callable
 ```
 
 Failure `output`:
@@ -277,9 +207,9 @@ Failure `output`:
 ```text
 tests/test_quiz_flow.py:168: in test_defaults_are_independent
     play_quiz(make_questions()[:1], **kwargs)
-quiz.py:75: in play_quiz
-    raise NotImplementedError("play_quiz is not implemented yet.")
-E   NotImplementedError: play_quiz is not implemented yet.
+quiz.py:83: in play_quiz
+    answer = input_fn("Your answer: ")
+E   TypeError: 'NoneType' object is not callable
 ```
 
 ## test_main_plays_the_default_question_file_from_any_directory
@@ -306,7 +236,7 @@ Failure ``:
 ```text
 /Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/tests/test_quiz_flow.py:191: in test_main_plays_the_default_question_file_from_any_directory
     assert quiz.main() == 0
-/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/quiz.py:80: in main
+/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/quiz.py:116: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -335,7 +265,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:208: in test_main_reports_a_bad_question_file_without_starting
     assert quiz.main() == 1
-quiz.py:80: in main
+quiz.py:116: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -363,7 +293,7 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.1 ms |
+| EOFError | FAIL | 1.4 ms |
 | KeyboardInterrupt | FAIL | 1.1 ms |
 
 </details>
@@ -373,7 +303,7 @@ Failure `EOFError`:
 ```text
 tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:80: in main
+quiz.py:116: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -383,7 +313,7 @@ Failure `KeyboardInterrupt`:
 ```text
 tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:80: in main
+quiz.py:116: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -417,9 +347,9 @@ Failure ``:
     _run_code(code, mod_globals, init_globals,
 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:87: in _run_code
     exec(code, run_globals)
-quiz.py:84: in <module>
+quiz.py:120: in <module>
     raise SystemExit(main())
-quiz.py:80: in main
+quiz.py:116: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```

@@ -1,6 +1,6 @@
 # Stage Two - MC/DC analysis
 
-Run: 2026-11-26 23:57:35 CET (revision 660d09b (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:57 CET (revision 3fd1ea1 (working tree has uncommitted changes))
 
 Every `and` / `or` expression of the stage source files is instrumented while the tests run. For each condition the report lists an independence pair: two evaluations in which only that condition (among the evaluated ones) differs and the decision outcome flips (masking MC/DC; short-circuited conditions are marked `-`).
 
@@ -69,5 +69,5 @@ Outcomes observed: True, False
 
 | # | Condition | Independence pair (vector -> outcome) | Tests | Covered |
 | ---: | --- | --- | --- | --- |
-| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_difficulty_weights_follow_the_brief[easy-1]; test_unsupported_difficulty_raises_value_error[type-int] | yes |
-| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_difficulty_weights_follow_the_brief[easy-1]; test_score_propagates_an_invalid_difficulty | yes |
+| C1 | `not isinstance(difficulty, str)` | FF -> False; T- -> True | test_correct_answer_feedback_and_wrong_answer_reveal; test_unsupported_difficulty_raises_value_error[type-int] | yes |
+| C2 | `difficulty not in WEIGHTS_BY_DIFFICULTY` | FF -> False; FT -> True | test_correct_answer_feedback_and_wrong_answer_reveal; test_score_propagates_an_invalid_difficulty | yes |
