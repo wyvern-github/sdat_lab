@@ -24,24 +24,46 @@ class QuizResult(NamedTuple):
 
 def is_correct_answer(answer: object, correct_answer: str) -> bool:
     """Return whether a normalized A-D answer matches the correct label."""
-    raise NotImplementedError("is_correct_answer is not implemented yet.")
+    if not isinstance(answer, str):
+        return False
+    return answer.strip().upper() == correct_answer
 
 
 def difficulty_weight(difficulty: str) -> int:
     """Return the Stage Two weight for a supported difficulty."""
-    raise NotImplementedError("difficulty_weight is not implemented yet.")
+    if not isinstance(difficulty, str) or difficulty not in WEIGHTS_BY_DIFFICULTY:
+        raise ValueError(f"Unsupported difficulty: {difficulty!r}.")
+    return WEIGHTS_BY_DIFFICULTY[difficulty]
 
 
 def calculate_percentage(earned_points: int, maximum_points: int) -> int:
     """Return the earned score as a percentage, rounding halves up."""
-    raise NotImplementedError("calculate_percentage is not implemented yet.")
+    if maximum_points <= 0:
+        raise ValueError("The maximum score must be positive.")
+    return (earned_points * 200 + maximum_points) // (2 * maximum_points)
 
 
 def calculate_score(
     questions: Sequence[Question], answers: Sequence[object]
 ) -> tuple[int, int, int]:
     """Return correct count, earned points, and maximum points."""
-    raise NotImplementedError("calculate_score is not implemented yet.")
+    if not questions:
+        raise ValueError("A quiz must contain at least one question.")
+    if len(questions) != len(answers):
+        raise ValueError("Questions and answers must have the same number of items.")
+
+    correct_count = 0
+    earned_points = 0
+    maximum_points = 0
+
+    for question, answer in zip(questions, answers):
+        weight = difficulty_weight(question["difficulty"])
+        maximum_points += weight
+        if is_correct_answer(answer, question["correct_answer"]):
+            correct_count += 1
+            earned_points += weight
+
+    return correct_count, earned_points, maximum_points
 
 
 def play_quiz(

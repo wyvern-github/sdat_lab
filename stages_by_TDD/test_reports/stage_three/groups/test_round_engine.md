@@ -1,7 +1,7 @@
 # Test group: test_round_engine
 
 Source: `stage_three/tests/test_round_engine.py`  
-Run: 2026-11-26 23:57:18 CET (revision a1b915d (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:41 CET (revision 660d09b (working tree has uncommitted changes))
 
 Round engine: question pool, shuffling, adaptive weights, results, retirement.
 
@@ -63,11 +63,11 @@ Fewer than five raise ValueError; otherwise one QuestionItem per question with s
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | FAIL | 0.9 ms |
+| 0-False | FAIL | 0.8 ms |
 | 1-False | FAIL | 0.8 ms |
 | 4-False | FAIL | 0.8 ms |
 | 5-True | FAIL | 0.8 ms |
-| 6-True | FAIL | 0.9 ms |
+| 6-True | FAIL | 0.7 ms |
 | 146-True | FAIL | 1.0 ms |
 
 </details>
@@ -156,8 +156,8 @@ easy 1, medium 2, hard 3.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | easy-1 | FAIL | 0.8 ms |
-| medium-2 | FAIL | 0.8 ms |
-| hard-3 | FAIL | 0.7 ms |
+| medium-2 | FAIL | 0.9 ms |
+| hard-3 | FAIL | 0.9 ms |
 
 </details>
 
@@ -215,10 +215,10 @@ ValueError 'Unsupported difficulty' (never a TypeError).
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-null | FAIL | 0.9 ms |
-| type-int | FAIL | 1.0 ms |
-| type-unhashable-list | FAIL | 0.8 ms |
-| value-unknown | FAIL | 0.7 ms |
-| value-capitalised | FAIL | 0.8 ms |
+| type-int | FAIL | 0.7 ms |
+| type-unhashable-list | FAIL | 0.7 ms |
+| value-unknown | FAIL | 1.0 ms |
+| value-capitalised | FAIL | 0.7 ms |
 | value-empty | FAIL | 0.7 ms |
 
 </details>
@@ -370,8 +370,8 @@ ValueError 'at least 5 questions' below the minimum.
 | --- | --- | ---: |
 | 0-False | FAIL | 0.8 ms |
 | 4-False | FAIL | 0.9 ms |
-| 5-True | FAIL | 1.0 ms |
-| 6-True | FAIL | 0.8 ms |
+| 5-True | FAIL | 0.8 ms |
+| 6-True | FAIL | 1.1 ms |
 
 </details>
 
@@ -438,9 +438,9 @@ The unchanged base weight.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy | FAIL | 0.8 ms |
-| medium | FAIL | 0.8 ms |
-| hard | FAIL | 0.7 ms |
+| easy | FAIL | 0.7 ms |
+| medium | FAIL | 0.7 ms |
+| hard | FAIL | 0.8 ms |
 
 </details>
 
@@ -527,39 +527,39 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | FAIL | 0.9 ms |
-| easy-1-correct-fast | FAIL | 1.3 ms |
-| easy-1-correct-just-below-10s | FAIL | 1.0 ms |
-| easy-1-correct-exactly-10s | FAIL | 1.2 ms |
-| easy-1-correct-just-above-10s | FAIL | 1.1 ms |
-| easy-1-correct-very-slow | FAIL | 1.0 ms |
-| easy-1-missed-instant | FAIL | 0.9 ms |
-| easy-1-missed-fast | FAIL | 1.0 ms |
-| easy-1-missed-just-below-10s | FAIL | 1.0 ms |
-| easy-1-missed-and-exactly-slow | FAIL | 0.9 ms |
-| easy-1-missed-and-very-slow | FAIL | 1.2 ms |
-| medium-2-correct-instant | FAIL | 1.0 ms |
-| medium-2-correct-fast | FAIL | 1.0 ms |
-| medium-2-correct-just-below-10s | FAIL | 0.9 ms |
-| medium-2-correct-exactly-10s | FAIL | 0.9 ms |
-| medium-2-correct-just-above-10s | FAIL | 1.0 ms |
-| medium-2-correct-very-slow | FAIL | 1.1 ms |
-| medium-2-missed-instant | FAIL | 0.9 ms |
-| medium-2-missed-fast | FAIL | 1.2 ms |
-| medium-2-missed-just-below-10s | FAIL | 1.0 ms |
-| medium-2-missed-and-exactly-slow | FAIL | 1.0 ms |
-| medium-2-missed-and-very-slow | FAIL | 1.0 ms |
-| hard-3-correct-instant | FAIL | 1.0 ms |
-| hard-3-correct-fast | FAIL | 0.9 ms |
-| hard-3-correct-just-below-10s | FAIL | 1.0 ms |
-| hard-3-correct-exactly-10s | FAIL | 1.0 ms |
-| hard-3-correct-just-above-10s | FAIL | 1.0 ms |
+| easy-1-correct-instant | FAIL | 1.1 ms |
+| easy-1-correct-fast | FAIL | 1.2 ms |
+| easy-1-correct-just-below-10s | FAIL | 1.6 ms |
+| easy-1-correct-exactly-10s | FAIL | 1.3 ms |
+| easy-1-correct-just-above-10s | FAIL | 1.3 ms |
+| easy-1-correct-very-slow | FAIL | 1.3 ms |
+| easy-1-missed-instant | FAIL | 2.0 ms |
+| easy-1-missed-fast | FAIL | 1.2 ms |
+| easy-1-missed-just-below-10s | FAIL | 1.2 ms |
+| easy-1-missed-and-exactly-slow | FAIL | 1.4 ms |
+| easy-1-missed-and-very-slow | FAIL | 2.2 ms |
+| medium-2-correct-instant | FAIL | 1.3 ms |
+| medium-2-correct-fast | FAIL | 1.5 ms |
+| medium-2-correct-just-below-10s | FAIL | 1.2 ms |
+| medium-2-correct-exactly-10s | FAIL | 1.0 ms |
+| medium-2-correct-just-above-10s | FAIL | 1.1 ms |
+| medium-2-correct-very-slow | FAIL | 2.8 ms |
+| medium-2-missed-instant | FAIL | 2.1 ms |
+| medium-2-missed-fast | FAIL | 2.1 ms |
+| medium-2-missed-just-below-10s | FAIL | 1.3 ms |
+| medium-2-missed-and-exactly-slow | FAIL | 1.5 ms |
+| medium-2-missed-and-very-slow | FAIL | 1.4 ms |
+| hard-3-correct-instant | FAIL | 1.3 ms |
+| hard-3-correct-fast | FAIL | 1.8 ms |
+| hard-3-correct-just-below-10s | FAIL | 1.1 ms |
+| hard-3-correct-exactly-10s | FAIL | 1.2 ms |
+| hard-3-correct-just-above-10s | FAIL | 1.3 ms |
 | hard-3-correct-very-slow | FAIL | 1.0 ms |
-| hard-3-missed-instant | FAIL | 1.0 ms |
-| hard-3-missed-fast | FAIL | 0.9 ms |
-| hard-3-missed-just-below-10s | FAIL | 0.9 ms |
+| hard-3-missed-instant | FAIL | 1.1 ms |
+| hard-3-missed-fast | FAIL | 1.0 ms |
+| hard-3-missed-just-below-10s | FAIL | 1.0 ms |
 | hard-3-missed-and-exactly-slow | FAIL | 1.1 ms |
-| hard-3-missed-and-very-slow | FAIL | 0.9 ms |
+| hard-3-missed-and-very-slow | FAIL | 1.0 ms |
 
 </details>
 
@@ -1010,12 +1010,12 @@ The documented percentage.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 12.5-rounds-up | FAIL | 0.9 ms |
-| 37.5-rounds-up | FAIL | 0.9 ms |
+| 37.5-rounds-up | FAIL | 1.0 ms |
 | 62.5-rounds-up | FAIL | 0.8 ms |
 | 87.5-rounds-up | FAIL | 0.8 ms |
 | 33.3-rounds-down | FAIL | 0.8 ms |
 | 66.7-rounds-up | FAIL | 0.8 ms |
-| full | FAIL | 0.8 ms |
+| full | FAIL | 1.1 ms |
 
 </details>
 
@@ -1142,11 +1142,11 @@ ValueError 'finite and non-negative'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-nan | FAIL | 1.0 ms |
-| type-inf | FAIL | 1.0 ms |
-| type-minus-inf | FAIL | 0.8 ms |
-| value-just-below-zero | FAIL | 0.9 ms |
-| value-negative | FAIL | 0.8 ms |
+| type-nan | FAIL | 0.9 ms |
+| type-inf | FAIL | 0.8 ms |
+| type-minus-inf | FAIL | 0.9 ms |
+| value-just-below-zero | FAIL | 1.0 ms |
+| value-negative | FAIL | 0.7 ms |
 
 </details>
 
@@ -1233,8 +1233,8 @@ ValueError 'weight must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 1.3 ms |
-| -1 | FAIL | 1.3 ms |
+| 0 | FAIL | 0.9 ms |
+| -1 | FAIL | 0.7 ms |
 
 </details>
 
@@ -1316,11 +1316,11 @@ Only strictly-faster correct answers are eligible.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| all-equal-to-average | FAIL | 0.9 ms |
-| one-below-one-above | FAIL | 0.8 ms |
-| just-below-and-above-average | FAIL | 1.0 ms |
-| equal-to-average-excluded | FAIL | 1.7 ms |
-| all-wrong | FAIL | 1.1 ms |
+| all-equal-to-average | FAIL | 0.8 ms |
+| one-below-one-above | FAIL | 0.7 ms |
+| just-below-and-above-average | FAIL | 0.8 ms |
+| equal-to-average-excluded | FAIL | 0.8 ms |
+| all-wrong | FAIL | 0.8 ms |
 | single-answer-equals-average | FAIL | 0.9 ms |
 
 </details>
@@ -1421,13 +1421,13 @@ The documented remaining ids, in pool order, never below five.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| pool-5-minimum-keeps-all | FAIL | 1.0 ms |
-| pool-6-one-eligible-leaves-5 | FAIL | 0.9 ms |
-| pool-6-two-eligible-retires-only-first | FAIL | 0.8 ms |
+| pool-5-minimum-keeps-all | FAIL | 0.9 ms |
+| pool-6-one-eligible-leaves-5 | FAIL | 0.8 ms |
+| pool-6-two-eligible-retires-only-first | FAIL | 0.9 ms |
 | pool-7-three-eligible-retires-two | FAIL | 0.8 ms |
-| pool-8-three-eligible-leaves-5 | FAIL | 0.8 ms |
-| pool-10-many-eligible | FAIL | 1.2 ms |
-| no-eligible-keeps-all | FAIL | 1.0 ms |
+| pool-8-three-eligible-leaves-5 | FAIL | 0.9 ms |
+| pool-10-many-eligible | FAIL | 1.7 ms |
+| no-eligible-keeps-all | FAIL | 23.2 ms |
 
 </details>
 
@@ -1600,8 +1600,8 @@ ValueError 'at least 5 questions'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 0.9 ms |
-| 4 | FAIL | 2.1 ms |
+| 0 | FAIL | 0.8 ms |
+| 4 | FAIL | 2.0 ms |
 
 </details>
 

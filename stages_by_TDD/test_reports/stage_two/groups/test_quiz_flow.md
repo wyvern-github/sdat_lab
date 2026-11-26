@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_two/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:57:12 CET (revision a1b915d (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:35 CET (revision 660d09b (working tree has uncommitted changes))
 
 Game flow: presenting file-backed questions, feedback, and the entry point.
 
@@ -54,7 +54,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:53: in test_file_backed_game_shows_each_question_once_and_the_weighted_result
     result = play_quiz(load_questions(path), lambda _p: next(answers), output.append)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -83,8 +83,8 @@ The matching QuizResult.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | perfect | FAIL | 0.8 ms |
-| nothing-correct | FAIL | 0.8 ms |
-| invalid-inputs | FAIL | 1.3 ms |
+| nothing-correct | FAIL | 0.7 ms |
+| invalid-inputs | FAIL | 0.8 ms |
 
 </details>
 
@@ -93,7 +93,7 @@ Failure `perfect`:
 ```text
 tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
     assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -103,7 +103,7 @@ Failure `nothing-correct`:
 ```text
 tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
     assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -113,7 +113,7 @@ Failure `invalid-inputs`:
 ```text
 tests/test_quiz_flow.py:85: in test_result_boundaries_zero_and_full_score
     assert play_quiz(make_questions(), lambda _p: next(iterator), lambda _t: None) == expected
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -142,7 +142,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:100: in test_each_question_is_asked_exactly_once_even_for_invalid_input
     play_quiz(make_questions(), input_fn, lambda _t: None)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -171,7 +171,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:117: in test_correct_answer_feedback_and_wrong_answer_reveal
     play_quiz(make_questions()[:2], lambda _p: next(answers), output.append)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -200,7 +200,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:133: in test_empty_question_list_is_rejected_by_scoring
     play_quiz([], lambda _p: "A", lambda _t: None)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -229,7 +229,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:147: in test_default_input_and_output_use_the_console
     assert play_quiz(make_questions()[:1]).correct_count == 1
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -267,7 +267,7 @@ Failure `input`:
 ```text
 tests/test_quiz_flow.py:168: in test_defaults_are_independent
     play_quiz(make_questions()[:1], **kwargs)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -277,7 +277,7 @@ Failure `output`:
 ```text
 tests/test_quiz_flow.py:168: in test_defaults_are_independent
     play_quiz(make_questions()[:1], **kwargs)
-quiz.py:53: in play_quiz
+quiz.py:75: in play_quiz
     raise NotImplementedError("play_quiz is not implemented yet.")
 E   NotImplementedError: play_quiz is not implemented yet.
 ```
@@ -306,7 +306,7 @@ Failure ``:
 ```text
 /Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/tests/test_quiz_flow.py:191: in test_main_plays_the_default_question_file_from_any_directory
     assert quiz.main() == 0
-/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/quiz.py:58: in main
+/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/quiz.py:80: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -335,7 +335,7 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:208: in test_main_reports_a_bad_question_file_without_starting
     assert quiz.main() == 1
-quiz.py:58: in main
+quiz.py:80: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -363,7 +363,7 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 2.0 ms |
+| EOFError | FAIL | 1.1 ms |
 | KeyboardInterrupt | FAIL | 1.1 ms |
 
 </details>
@@ -373,7 +373,7 @@ Failure `EOFError`:
 ```text
 tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:58: in main
+quiz.py:80: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -383,7 +383,7 @@ Failure `KeyboardInterrupt`:
 ```text
 tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
     assert quiz.main() == 1
-quiz.py:58: in main
+quiz.py:80: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
@@ -417,9 +417,9 @@ Failure ``:
     _run_code(code, mod_globals, init_globals,
 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:87: in _run_code
     exec(code, run_globals)
-quiz.py:62: in <module>
+quiz.py:84: in <module>
     raise SystemExit(main())
-quiz.py:58: in main
+quiz.py:80: in main
     raise NotImplementedError("main is not implemented yet.")
 E   NotImplementedError: main is not implemented yet.
 ```
