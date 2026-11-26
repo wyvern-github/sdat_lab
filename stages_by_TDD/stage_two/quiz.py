@@ -72,6 +72,11 @@ def play_quiz(
     output_fn: Callable[[str], None] | None = None,
 ) -> QuizResult:
     """Present each question once and return the final weighted result."""
+    if input_fn is None:
+        input_fn = input
+    if output_fn is None:
+        output_fn = print
+
     answers = []
     output_fn("Welcome to the quiz!")
 
@@ -113,7 +118,18 @@ def play_quiz(
 
 def main() -> int:
     """Load the repository question bank and start the quiz."""
-    raise NotImplementedError("main is not implemented yet.")
+    try:
+        questions = load_questions(DEFAULT_QUESTION_FILE)
+    except QuestionDataError as error:
+        print(f"Error loading quiz questions: {error}", file=sys.stderr)
+        return 1
+
+    try:
+        play_quiz(questions)
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

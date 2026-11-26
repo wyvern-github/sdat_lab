@@ -1,19 +1,19 @@
 # Test group: test_quiz_flow
 
 Source: `stage_two/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:57:57 CET (revision 3fd1ea1 (working tree has uncommitted changes))
+Run: 2026-11-26 23:58:19 CET (revision a48ddce (working tree has uncommitted changes))
 
 Game flow: presenting file-backed questions, feedback, and the entry point.
 
 Unit under test: ``quiz.play_quiz`` and ``quiz.main`` working together with ``question_loader``. Input and output are injected; question files live in temporary directories.
 
-**Status: FAIL** - 7 of 15 executions passed across 11 test cases. Not successful: test_default_input_and_output_use_the_console, test_defaults_are_independent, test_main_plays_the_default_question_file_from_any_directory, test_main_reports_a_bad_question_file_without_starting, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
+**Status: PASS** - 15 of 15 executions passed across 11 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 7 | 8 | 0 | 0 | 15 |
+| 15 | 0 | 0 | 0 | 15 |
 
-`#########...........` 7/15 passed
+`####################` 15/15 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -22,12 +22,12 @@ Unit under test: ``quiz.play_quiz`` and ``quiz.main`` working together with ``qu
 | [test_each_question_is_asked_exactly_once_even_for_invalid_input](#test_each_question_is_asked_exactly_once_even_for_invalid_input) | BRANCH, INTEGRATION | 1 | PASS |
 | [test_correct_answer_feedback_and_wrong_answer_reveal](#test_correct_answer_feedback_and_wrong_answer_reveal) | BRANCH | 1 | PASS |
 | [test_empty_question_list_is_rejected_by_scoring](#test_empty_question_list_is_rejected_by_scoring) | BOUNDARY, BRANCH | 1 | PASS |
-| [test_default_input_and_output_use_the_console](#test_default_input_and_output_use_the_console) | BRANCH, STATEMENT | 1 | FAIL |
-| [test_defaults_are_independent](#test_defaults_are_independent) | BRANCH, MCDC | 2 | FAIL |
-| [test_main_plays_the_default_question_file_from_any_directory](#test_main_plays_the_default_question_file_from_any_directory) | STATEMENT, INTEGRATION | 1 | FAIL |
-| [test_main_reports_a_bad_question_file_without_starting](#test_main_reports_a_bad_question_file_without_starting) | BRANCH, STATEMENT | 1 | FAIL |
-| [test_main_cancels_cleanly_on_eof_or_interrupt](#test_main_cancels_cleanly_on_eof_or_interrupt) | BRANCH, EQUIVALENCE | 2 | FAIL |
-| [test_module_runs_as_a_script](#test_module_runs_as_a_script) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_default_input_and_output_use_the_console](#test_default_input_and_output_use_the_console) | BRANCH, STATEMENT | 1 | PASS |
+| [test_defaults_are_independent](#test_defaults_are_independent) | BRANCH, MCDC | 2 | PASS |
+| [test_main_plays_the_default_question_file_from_any_directory](#test_main_plays_the_default_question_file_from_any_directory) | STATEMENT, INTEGRATION | 1 | PASS |
+| [test_main_reports_a_bad_question_file_without_starting](#test_main_reports_a_bad_question_file_without_starting) | BRANCH, STATEMENT | 1 | PASS |
+| [test_main_cancels_cleanly_on_eof_or_interrupt](#test_main_cancels_cleanly_on_eof_or_interrupt) | BRANCH, EQUIVALENCE | 2 | PASS |
+| [test_module_runs_as_a_script](#test_module_runs_as_a_script) | STATEMENT, INTEGRATION | 1 | PASS |
 
 ## test_file_backed_game_shows_each_question_once_and_the_weighted_result
 
@@ -72,8 +72,8 @@ The matching QuizResult.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect | PASS | 0.9 ms |
-| nothing-correct | PASS | 0.9 ms |
+| perfect | PASS | 0.8 ms |
+| nothing-correct | PASS | 0.7 ms |
 | invalid-inputs | PASS | 0.7 ms |
 
 </details>
@@ -139,7 +139,7 @@ ValueError 'at least one question'.
 
 **Without injected functions the game uses input() and print().**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, STATEMENT
 
 Test situation:
@@ -154,21 +154,11 @@ Expected result:
 
 The welcome text is printed and answers are read via input().
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:147: in test_default_input_and_output_use_the_console
-    assert play_quiz(make_questions()[:1]).correct_count == 1
-quiz.py:76: in play_quiz
-    output_fn("Welcome to the quiz!")
-E   TypeError: 'NoneType' object is not callable
-```
-
 ## test_defaults_are_independent
 
 **Providing only one injected function keeps the other default.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BRANCH, MCDC
 
 Test situation:
@@ -187,36 +177,16 @@ The injected one is used; the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.0 ms |
-| output | FAIL | 1.1 ms |
+| input | PASS | 1.1 ms |
+| output | PASS | 1.0 ms |
 
 </details>
-
-Failure `input`:
-
-```text
-tests/test_quiz_flow.py:168: in test_defaults_are_independent
-    play_quiz(make_questions()[:1], **kwargs)
-quiz.py:76: in play_quiz
-    output_fn("Welcome to the quiz!")
-E   TypeError: 'NoneType' object is not callable
-```
-
-Failure `output`:
-
-```text
-tests/test_quiz_flow.py:168: in test_defaults_are_independent
-    play_quiz(make_questions()[:1], **kwargs)
-quiz.py:83: in play_quiz
-    answer = input_fn("Your answer: ")
-E   TypeError: 'NoneType' object is not callable
-```
 
 ## test_main_plays_the_default_question_file_from_any_directory
 
 **main() finds quiz_questions.json regardless of the cwd.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -231,21 +201,11 @@ Expected result:
 
 main() returns 0 and at least five questions were passed on.
 
-Failure ``:
-
-```text
-/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/tests/test_quiz_flow.py:191: in test_main_plays_the_default_question_file_from_any_directory
-    assert quiz.main() == 0
-/Users/sipkab/Development/OE/Teszteles_lab/sdat_lab/stages_by_TDD/stage_two/quiz.py:116: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
-
 ## test_main_reports_a_bad_question_file_without_starting
 
 **A missing or invalid question file stops startup with exit 1.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, STATEMENT
 
 Test situation:
@@ -260,21 +220,11 @@ Expected result:
 
 Exit code 1, message on stderr, no quiz started.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:208: in test_main_reports_a_bad_question_file_without_starting
-    assert quiz.main() == 1
-quiz.py:116: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
-
 ## test_main_cancels_cleanly_on_eof_or_interrupt
 
 **Ctrl+D or Ctrl+C ends the game without a traceback.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -293,36 +243,16 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.4 ms |
-| KeyboardInterrupt | FAIL | 1.1 ms |
+| EOFError | PASS | 7.9 ms |
+| KeyboardInterrupt | PASS | 6.9 ms |
 
 </details>
-
-Failure `EOFError`:
-
-```text
-tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
-    assert quiz.main() == 1
-quiz.py:116: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
-
-Failure `KeyboardInterrupt`:
-
-```text
-tests/test_quiz_flow.py:225: in test_main_cancels_cleanly_on_eof_or_interrupt
-    assert quiz.main() == 1
-quiz.py:116: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
 
 ## test_module_runs_as_a_script
 
 **Running quiz.py as a script plays the bank and exits with 0.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -336,20 +266,3 @@ Why this test exists and what it covers:
 Expected result:
 
 SystemExit code 0 and the weighted score printed.
-
-Failure ``:
-
-```text
-    runpy.run_path(str(Path(quiz.__file__)), run_name="__main__")
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:268: in run_path
-    return _run_module_code(code, init_globals, run_name,
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:97: in _run_module_code
-    _run_code(code, mod_globals, init_globals,
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:87: in _run_code
-    exec(code, run_globals)
-quiz.py:120: in <module>
-    raise SystemExit(main())
-quiz.py:116: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```

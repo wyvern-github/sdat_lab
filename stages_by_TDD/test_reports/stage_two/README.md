@@ -1,15 +1,15 @@
 # Stage Two - test report
 
-**Result: FAILED**  
-207 of 215 test executions passed (96.3%). 8 failed and 0 ended with an error.
+**Result: PASSED**  
+215 of 215 test executions passed (100.0%). No test failed and no test raised an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:57:57 CET |
-| Git revision | 3fd1ea1 (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:58:19 CET |
+| Git revision | a48ddce (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 0.88 s |
+| Duration | 0.83 s |
 | Test cases (functions) | 46 |
 | Test executions (incl. parameter sets) | 215 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_two_test_report.html), [PDF](stage_two_te
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 207 | `###################.` 96.3% |
-| FAIL | 8 | `#...................` 3.7% |
+| PASS | 215 | `####################` 100.0% |
+| FAIL | 0 | `....................` 0.0% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -37,20 +37,20 @@ Full reports of this run: [HTML](stage_two_test_report.html), [PDF](stage_two_te
 | File | Statements | Branches | MC/DC conditions |
 | --- | --- | --- | --- |
 | stage_two/question_loader.py | 55/55 | 22/22 | 10/10 |
-| stage_two/quiz.py | 65/65 | 22/22 | 2/2 |
+| stage_two/quiz.py | 79/79 | 26/26 | 2/2 |
 
 ## Test groups
 
 | Group | Cases | Executions | Passed | Failed | Errors | Skipped | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [test_question_loader](groups/test_question_loader.md) | 23 | 99 | 99 | 0 | 0 | 0 | PASS |
-| [test_quiz_flow](groups/test_quiz_flow.md) | 11 | 15 | 7 | 8 | 0 | 0 | FAIL |
+| [test_quiz_flow](groups/test_quiz_flow.md) | 11 | 15 | 15 | 0 | 0 | 0 | PASS |
 | [test_quiz_rules](groups/test_quiz_rules.md) | 12 | 101 | 101 | 0 | 0 | 0 | PASS |
 
 Group descriptions:
 
 - **test_question_loader**: 99 of 99 executions passed across 23 test cases. All test cases in this group were successful.
-- **test_quiz_flow**: 7 of 15 executions passed across 11 test cases. Not successful: test_default_input_and_output_use_the_console, test_defaults_are_independent, test_main_plays_the_default_question_file_from_any_directory, test_main_reports_a_bad_question_file_without_starting, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
+- **test_quiz_flow**: 15 of 15 executions passed across 11 test cases. All test cases in this group were successful.
 - **test_quiz_rules**: 101 of 101 executions passed across 12 test cases. All test cases in this group were successful.
 
 ## Test cases by coverage technique
@@ -66,17 +66,4 @@ Group descriptions:
 
 ## Unsuccessful tests
 
-- `test_quiz_flow::test_default_input_and_output_use_the_console`
-  - `no parameters`: failed
-- `test_quiz_flow::test_defaults_are_independent`
-  - `input`: failed
-  - `output`: failed
-- `test_quiz_flow::test_main_plays_the_default_question_file_from_any_directory`
-  - `no parameters`: failed
-- `test_quiz_flow::test_main_reports_a_bad_question_file_without_starting`
-  - `no parameters`: failed
-- `test_quiz_flow::test_main_cancels_cleanly_on_eof_or_interrupt`
-  - `EOFError`: failed
-  - `KeyboardInterrupt`: failed
-- `test_quiz_flow::test_module_runs_as_a_script`
-  - `no parameters`: failed
+None. Every executed test passed.
