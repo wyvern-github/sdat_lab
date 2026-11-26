@@ -1,7 +1,7 @@
 # Test group: test_main_window
 
 Source: `stage_four/tests/test_main_window.py`  
-Run: 2026-11-27 00:00:31 CET (revision aa7ca48 (working tree has uncommitted changes))
+Run: 2026-11-27 00:00:53 CET (revision 84787a6 (working tree has uncommitted changes))
 
 Main window: end-to-end quiz interaction on Qt's offscreen platform.
 
@@ -70,9 +70,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_start_button_opens_the_first_question
@@ -99,9 +99,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_question_text_is_centred_and_choices_are_wide_enough
@@ -128,9 +128,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_click_submits_at_once_and_only_the_clicked_answer_changes
@@ -159,9 +159,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_correct_answer_feedback_shows_points_and_time
@@ -188,9 +188,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_wrong_answer_feedback_reveals_the_answer_and_the_retry_bonus
@@ -217,9 +217,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_slow_answer_note_starts_exactly_at_ten_seconds
@@ -245,9 +245,9 @@ The slow note appears for 10.0 s and 10.1 s, not for 9.9 s.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 9.9s | ERROR | 0.8 ms |
-| 10.0s | ERROR | 0.7 ms |
-| 10.1s | ERROR | 0.7 ms |
+| 9.9s | ERROR | 7.2 ms |
+| 10.0s | ERROR | 6.9 ms |
+| 10.1s | ERROR | 7.6 ms |
 
 </details>
 
@@ -256,9 +256,9 @@ Failure `9.9s`:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 Failure `10.0s`:
@@ -266,9 +266,9 @@ Failure `10.0s`:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 Failure `10.1s`:
@@ -276,9 +276,9 @@ Failure `10.1s`:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_timer_label_counts_up_and_turns_amber_at_ten_seconds
@@ -306,9 +306,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_retry_bonus_chip_appears_in_the_next_round
@@ -335,9 +335,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_letter_keys_answer_and_enter_or_n_advance
@@ -365,9 +365,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_keys_do_nothing_on_the_welcome_page_except_enter_starts
@@ -394,9 +394,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_next_key_is_ignored_on_the_statistics_page
@@ -423,9 +423,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_long_question_shrinks_its_font_without_moving_the_choices
@@ -452,9 +452,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_extremely_long_question_falls_back_to_the_smallest_font
@@ -481,9 +481,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_short_question_keeps_the_base_font_and_empty_text_is_ignored
@@ -510,9 +510,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_resizing_refits_the_question_only_when_there_is_text
@@ -539,9 +539,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_two_rounds_reach_the_statistics_page_and_replay
@@ -569,9 +569,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_statistics_controls_stay_visible_at_the_minimum_window_size
@@ -598,9 +598,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_insight_text_names_best_and_worst_topics_and_the_change
@@ -627,9 +627,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_insight_text_for_equal_topics_and_for_a_decline
@@ -656,9 +656,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_this_round_score_is_shown_on_the_statistics_page
@@ -685,9 +685,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_quit_button_closes_the_window_and_stops_the_timer
@@ -714,9 +714,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_actions_before_the_game_started_raise_clear_errors
@@ -743,9 +743,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_submitting_after_the_round_is_complete_is_rejected
@@ -772,9 +772,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:61: in window
     win = MainWindow(load_questions(QUESTION_FILE), sample_fn=first, shuffle_fn=no_shuffle, clock=clock)
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_default_sampling_shuffling_and_clock_are_the_real_ones
@@ -801,9 +801,9 @@ Failure ``:
 ```text
 tests/test_main_window.py:746: in test_default_sampling_shuffling_and_clock_are_the_real_ones
     window = MainWindow(load_questions(QUESTION_FILE))
-question_loader.py:47: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+main_window.py:122: in __init__
+    raise NotImplementedError("MainWindow.__init__ is not implemented yet.")
+E   NotImplementedError: MainWindow.__init__ is not implemented yet.
 ```
 
 ## test_startup_error_is_reported_without_starting_the_quiz

@@ -1,7 +1,7 @@
 # Test group: test_round_engine
 
 Source: `stage_three/tests/test_round_engine.py`  
-Run: 2026-11-27 00:00:19 CET (revision aa7ca48 (working tree has uncommitted changes))
+Run: 2026-11-27 00:00:43 CET (revision 84787a6 (working tree has uncommitted changes))
 
 Round engine: question pool, shuffling, adaptive weights, results, retirement.
 
@@ -63,11 +63,11 @@ Fewer than five raise ValueError; otherwise one QuestionItem per question with s
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.5 ms |
-| 1-False | PASS | 1.2 ms |
-| 4-False | PASS | 1.4 ms |
-| 5-True | PASS | 1.0 ms |
-| 6-True | PASS | 1.3 ms |
+| 0-False | PASS | 0.7 ms |
+| 1-False | PASS | 0.7 ms |
+| 4-False | PASS | 0.7 ms |
+| 5-True | PASS | 0.7 ms |
+| 6-True | PASS | 0.6 ms |
 | 146-True | PASS | 1.2 ms |
 
 </details>
@@ -95,9 +95,9 @@ easy 1, medium 2, hard 3.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1 | PASS | 1.4 ms |
-| medium-2 | PASS | 1.1 ms |
-| hard-3 | PASS | 1.0 ms |
+| easy-1 | PASS | 0.7 ms |
+| medium-2 | PASS | 1.0 ms |
+| hard-3 | PASS | 0.7 ms |
 
 </details>
 
@@ -124,12 +124,12 @@ ValueError 'Unsupported difficulty' (never a TypeError).
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 1.7 ms |
-| type-int | PASS | 0.6 ms |
-| type-unhashable-list | PASS | 0.8 ms |
-| value-unknown | PASS | 1.0 ms |
-| value-capitalised | PASS | 0.9 ms |
-| value-empty | PASS | 1.2 ms |
+| type-null | PASS | 1.0 ms |
+| type-int | PASS | 0.7 ms |
+| type-unhashable-list | PASS | 0.6 ms |
+| value-unknown | PASS | 0.6 ms |
+| value-capitalised | PASS | 0.6 ms |
+| value-empty | PASS | 0.6 ms |
 
 </details>
 
@@ -194,10 +194,10 @@ ValueError 'at least 5 questions' below the minimum.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | PASS | 1.0 ms |
-| 4-False | PASS | 1.4 ms |
-| 5-True | PASS | 1.1 ms |
-| 6-True | PASS | 0.7 ms |
+| 0-False | PASS | 0.6 ms |
+| 4-False | PASS | 0.7 ms |
+| 5-True | PASS | 0.7 ms |
+| 6-True | PASS | 1.0 ms |
 
 </details>
 
@@ -224,9 +224,9 @@ The unchanged base weight.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy | PASS | 0.7 ms |
-| medium | PASS | 0.8 ms |
-| hard | PASS | 1.1 ms |
+| easy | PASS | 0.6 ms |
+| medium | PASS | 0.9 ms |
+| hard | PASS | 0.6 ms |
 
 </details>
 
@@ -273,39 +273,39 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | PASS | 1.1 ms |
-| easy-1-correct-fast | PASS | 1.8 ms |
-| easy-1-correct-just-below-10s | PASS | 1.0 ms |
-| easy-1-correct-exactly-10s | PASS | 1.6 ms |
-| easy-1-correct-just-above-10s | PASS | 1.3 ms |
-| easy-1-correct-very-slow | PASS | 1.8 ms |
-| easy-1-missed-instant | PASS | 1.6 ms |
-| easy-1-missed-fast | PASS | 1.1 ms |
-| easy-1-missed-just-below-10s | PASS | 1.9 ms |
-| easy-1-missed-and-exactly-slow | PASS | 1.7 ms |
-| easy-1-missed-and-very-slow | PASS | 1.0 ms |
-| medium-2-correct-instant | PASS | 1.8 ms |
-| medium-2-correct-fast | PASS | 2.3 ms |
-| medium-2-correct-just-below-10s | PASS | 1.9 ms |
-| medium-2-correct-exactly-10s | PASS | 2.2 ms |
-| medium-2-correct-just-above-10s | PASS | 1.1 ms |
+| easy-1-correct-instant | PASS | 0.8 ms |
+| easy-1-correct-fast | PASS | 0.8 ms |
+| easy-1-correct-just-below-10s | PASS | 0.8 ms |
+| easy-1-correct-exactly-10s | PASS | 0.8 ms |
+| easy-1-correct-just-above-10s | PASS | 0.8 ms |
+| easy-1-correct-very-slow | PASS | 0.9 ms |
+| easy-1-missed-instant | PASS | 0.9 ms |
+| easy-1-missed-fast | PASS | 1.4 ms |
+| easy-1-missed-just-below-10s | PASS | 1.4 ms |
+| easy-1-missed-and-exactly-slow | PASS | 0.9 ms |
+| easy-1-missed-and-very-slow | PASS | 0.8 ms |
+| medium-2-correct-instant | PASS | 0.8 ms |
+| medium-2-correct-fast | PASS | 0.8 ms |
+| medium-2-correct-just-below-10s | PASS | 0.8 ms |
+| medium-2-correct-exactly-10s | PASS | 0.8 ms |
+| medium-2-correct-just-above-10s | PASS | 0.8 ms |
 | medium-2-correct-very-slow | PASS | 1.0 ms |
-| medium-2-missed-instant | PASS | 0.8 ms |
-| medium-2-missed-fast | PASS | 1.1 ms |
-| medium-2-missed-just-below-10s | PASS | 2.2 ms |
+| medium-2-missed-instant | PASS | 1.1 ms |
+| medium-2-missed-fast | PASS | 0.9 ms |
+| medium-2-missed-just-below-10s | PASS | 1.1 ms |
 | medium-2-missed-and-exactly-slow | PASS | 0.9 ms |
-| medium-2-missed-and-very-slow | PASS | 1.7 ms |
-| hard-3-correct-instant | PASS | 1.9 ms |
-| hard-3-correct-fast | PASS | 1.1 ms |
-| hard-3-correct-just-below-10s | PASS | 1.0 ms |
-| hard-3-correct-exactly-10s | PASS | 2.2 ms |
-| hard-3-correct-just-above-10s | PASS | 1.2 ms |
+| medium-2-missed-and-very-slow | PASS | 0.8 ms |
+| hard-3-correct-instant | PASS | 0.8 ms |
+| hard-3-correct-fast | PASS | 0.8 ms |
+| hard-3-correct-just-below-10s | PASS | 0.8 ms |
+| hard-3-correct-exactly-10s | PASS | 0.8 ms |
+| hard-3-correct-just-above-10s | PASS | 0.9 ms |
 | hard-3-correct-very-slow | PASS | 1.4 ms |
-| hard-3-missed-instant | PASS | 2.4 ms |
-| hard-3-missed-fast | PASS | 0.9 ms |
-| hard-3-missed-just-below-10s | PASS | 1.1 ms |
-| hard-3-missed-and-exactly-slow | PASS | 1.2 ms |
-| hard-3-missed-and-very-slow | PASS | 2.2 ms |
+| hard-3-missed-instant | PASS | 0.9 ms |
+| hard-3-missed-fast | PASS | 1.4 ms |
+| hard-3-missed-just-below-10s | PASS | 0.9 ms |
+| hard-3-missed-and-exactly-slow | PASS | 0.8 ms |
+| hard-3-missed-and-very-slow | PASS | 0.8 ms |
 
 </details>
 
@@ -389,13 +389,13 @@ The documented percentage.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12.5-rounds-up | PASS | 1.8 ms |
-| 37.5-rounds-up | PASS | 0.8 ms |
-| 62.5-rounds-up | PASS | 0.7 ms |
-| 87.5-rounds-up | PASS | 0.9 ms |
-| 33.3-rounds-down | PASS | 1.4 ms |
-| 66.7-rounds-up | PASS | 0.7 ms |
-| full | PASS | 0.9 ms |
+| 12.5-rounds-up | PASS | 0.7 ms |
+| 37.5-rounds-up | PASS | 0.9 ms |
+| 62.5-rounds-up | PASS | 1.4 ms |
+| 87.5-rounds-up | PASS | 0.8 ms |
+| 33.3-rounds-down | PASS | 0.8 ms |
+| 66.7-rounds-up | PASS | 0.8 ms |
+| full | PASS | 0.8 ms |
 
 </details>
 
@@ -442,11 +442,11 @@ ValueError 'finite and non-negative'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-nan | PASS | 1.5 ms |
-| type-inf | PASS | 0.7 ms |
-| type-minus-inf | PASS | 0.7 ms |
-| value-just-below-zero | PASS | 0.7 ms |
-| value-negative | PASS | 1.7 ms |
+| type-nan | PASS | 0.8 ms |
+| type-inf | PASS | 0.6 ms |
+| type-minus-inf | PASS | 0.6 ms |
+| value-just-below-zero | PASS | 0.6 ms |
+| value-negative | PASS | 0.6 ms |
 
 </details>
 
@@ -473,8 +473,8 @@ ValueError 'weight must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | PASS | 1.0 ms |
-| -1 | PASS | 0.8 ms |
+| 0 | PASS | 0.8 ms |
+| -1 | PASS | 1.0 ms |
 
 </details>
 
@@ -520,12 +520,12 @@ Only strictly-faster correct answers are eligible.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| all-equal-to-average | PASS | 2.5 ms |
-| one-below-one-above | PASS | 1.4 ms |
-| just-below-and-above-average | PASS | 0.8 ms |
-| equal-to-average-excluded | PASS | 1.3 ms |
-| all-wrong | PASS | 1.7 ms |
-| single-answer-equals-average | PASS | 1.2 ms |
+| all-equal-to-average | PASS | 0.8 ms |
+| one-below-one-above | PASS | 0.8 ms |
+| just-below-and-above-average | PASS | 0.7 ms |
+| equal-to-average-excluded | PASS | 0.7 ms |
+| all-wrong | PASS | 0.7 ms |
+| single-answer-equals-average | PASS | 0.7 ms |
 
 </details>
 
@@ -553,13 +553,13 @@ The documented remaining ids, in pool order, never below five.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| pool-5-minimum-keeps-all | PASS | 1.9 ms |
-| pool-6-one-eligible-leaves-5 | PASS | 1.3 ms |
-| pool-6-two-eligible-retires-only-first | PASS | 0.9 ms |
-| pool-7-three-eligible-retires-two | PASS | 1.3 ms |
-| pool-8-three-eligible-leaves-5 | PASS | 1.6 ms |
-| pool-10-many-eligible | PASS | 1.5 ms |
-| no-eligible-keeps-all | PASS | 1.1 ms |
+| pool-5-minimum-keeps-all | PASS | 0.9 ms |
+| pool-6-one-eligible-leaves-5 | PASS | 0.8 ms |
+| pool-6-two-eligible-retires-only-first | PASS | 0.8 ms |
+| pool-7-three-eligible-retires-two | PASS | 0.9 ms |
+| pool-8-three-eligible-leaves-5 | PASS | 1.3 ms |
+| pool-10-many-eligible | PASS | 1.0 ms |
+| no-eligible-keeps-all | PASS | 1.0 ms |
 
 </details>
 
@@ -625,6 +625,6 @@ ValueError 'at least 5 questions'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 0 | PASS | 0.7 ms |
-| 4 | PASS | 2.8 ms |
+| 4 | PASS | 1.8 ms |
 
 </details>

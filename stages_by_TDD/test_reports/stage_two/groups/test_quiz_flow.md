@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_two/tests/test_quiz_flow.py`  
-Run: 2026-11-27 00:00:16 CET (revision aa7ca48 (working tree has uncommitted changes))
+Run: 2026-11-27 00:00:41 CET (revision 84787a6 (working tree has uncommitted changes))
 
 Game flow: presenting file-backed questions, feedback, and the entry point.
 
@@ -72,8 +72,8 @@ The matching QuizResult.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect | PASS | 0.9 ms |
-| nothing-correct | PASS | 1.1 ms |
+| perfect | PASS | 1.0 ms |
+| nothing-correct | PASS | 0.8 ms |
 | invalid-inputs | PASS | 0.8 ms |
 
 </details>
@@ -177,8 +177,8 @@ The injected one is used; the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | PASS | 1.0 ms |
-| output | PASS | 0.9 ms |
+| input | PASS | 0.9 ms |
+| output | PASS | 1.0 ms |
 
 </details>
 
@@ -243,8 +243,8 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | PASS | 7.5 ms |
-| KeyboardInterrupt | PASS | 8.4 ms |
+| EOFError | PASS | 7.1 ms |
+| KeyboardInterrupt | PASS | 7.4 ms |
 
 </details>
 
