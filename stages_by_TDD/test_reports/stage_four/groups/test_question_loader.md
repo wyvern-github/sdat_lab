@@ -1,19 +1,19 @@
 # Test group: test_question_loader
 
 Source: `stage_four/tests/test_question_loader.py`  
-Run: 2026-11-27 00:00:53 CET (revision 84787a6 (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:06 CET (revision 59f854c (working tree has uncommitted changes))
 
 Question loader: file, schema, and whole-bank validation for Stage Four.
 
 Unit under test: ``question_loader.load_questions``. The Stage Four bank is strict data: every record is validated field by field (compound decisions are covered with MC/DC pairs) and the bank as a whole must meet its size, topic, difficulty, and answer-balance minimums (each limit is tested one below, on, and one above). A synthetic 144-question bank is written to temporary files; the real shared bank is only audited, never changed.
 
-**Status: FAIL** - 87 of 92 executions passed across 22 test cases. Not successful: test_topic_minimum_boundary, test_topic_difficulty_minimum_boundary, test_correct_answer_labels_must_be_balanced.
+**Status: PASS** - 92 of 92 executions passed across 22 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 87 | 5 | 0 | 0 | 92 |
+| 92 | 0 | 0 | 0 | 92 |
 
-`###################.` 87/92 passed
+`####################` 92/92 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -36,9 +36,9 @@ Unit under test: ``question_loader.load_questions``. The Stage Four bank is stri
 | [test_correct_answer_must_be_one_of_a_to_d](#test_correct_answer_must_be_one_of_a_to_d) | MCDC, BRANCH, BOUNDARY | 9 | PASS |
 | [test_difficulty_must_be_easy_medium_or_hard](#test_difficulty_must_be_easy_medium_or_hard) | MCDC, BRANCH, EQUIVALENCE | 6 | PASS |
 | [test_topic_must_be_one_of_the_six_supported_topics](#test_topic_must_be_one_of_the_six_supported_topics) | MCDC, BRANCH, EQUIVALENCE | 6 | PASS |
-| [test_topic_minimum_boundary](#test_topic_minimum_boundary) | BOUNDARY, BRANCH | 2 | FAIL |
-| [test_topic_difficulty_minimum_boundary](#test_topic_difficulty_minimum_boundary) | BOUNDARY, BRANCH | 2 | FAIL |
-| [test_correct_answer_labels_must_be_balanced](#test_correct_answer_labels_must_be_balanced) | BOUNDARY, BRANCH | 6 | FAIL |
+| [test_topic_minimum_boundary](#test_topic_minimum_boundary) | BOUNDARY, BRANCH | 2 | PASS |
+| [test_topic_difficulty_minimum_boundary](#test_topic_difficulty_minimum_boundary) | BOUNDARY, BRANCH | 2 | PASS |
+| [test_correct_answer_labels_must_be_balanced](#test_correct_answer_labels_must_be_balanced) | BOUNDARY, BRANCH | 6 | PASS |
 
 ## test_valid_bank_loads_unchanged
 
@@ -160,8 +160,8 @@ QuestionDataError 'Invalid JSON ... line N, column M'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | truncated | PASS | 1.7 ms |
-| empty-file | PASS | 1.4 ms |
-| plain-text | PASS | 1.6 ms |
+| empty-file | PASS | 1.5 ms |
+| plain-text | PASS | 1.9 ms |
 
 </details>
 
@@ -188,7 +188,7 @@ QuestionDataError 'root must be a JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| list | PASS | 2.2 ms |
+| list | PASS | 2.0 ms |
 | str | PASS | 1.8 ms |
 | int | PASS | 1.7 ms |
 | null | PASS | 1.5 ms |
@@ -219,8 +219,8 @@ QuestionDataError "'questions' must be a JSON array".
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | missing | PASS | 1.6 ms |
-| null | PASS | 1.5 ms |
-| string | PASS | 1.5 ms |
+| null | PASS | 1.6 ms |
+| string | PASS | 2.2 ms |
 | object | PASS | 2.0 ms |
 
 </details>
@@ -248,10 +248,10 @@ Fewer than 140 raise 'at least 140 questions'; 140+ load.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty | PASS | 2.1 ms |
-| one-below-minimum | PASS | 3.2 ms |
+| empty | PASS | 2.0 ms |
+| one-below-minimum | PASS | 2.8 ms |
 | minimum | PASS | 9.7 ms |
-| one-above-minimum | PASS | 8.9 ms |
+| one-above-minimum | PASS | 10.4 ms |
 
 </details>
 
@@ -278,11 +278,11 @@ QuestionDataError naming questions[2] and 'JSON object'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| text | PASS | 3.2 ms |
-| 1 | PASS | 3.6 ms |
-| None | PASS | 3.2 ms |
-| bad3 | PASS | 2.9 ms |
-| True | PASS | 2.7 ms |
+| text | PASS | 3.6 ms |
+| 1 | PASS | 3.3 ms |
+| None | PASS | 3.1 ms |
+| bad3 | PASS | 2.7 ms |
+| True | PASS | 3.2 ms |
 
 </details>
 
@@ -309,13 +309,13 @@ Error names questions[1] and every missing field.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| question | PASS | 2.9 ms |
+| question | PASS | 3.0 ms |
 | options | PASS | 3.2 ms |
-| correct_answer | PASS | 3.2 ms |
-| difficulty | PASS | 3.1 ms |
-| topic | PASS | 3.0 ms |
-| topic+difficulty | PASS | 3.6 ms |
-| question+options+correct_answer+difficulty+topic | PASS | 3.6 ms |
+| correct_answer | PASS | 2.8 ms |
+| difficulty | PASS | 2.8 ms |
+| topic | PASS | 3.5 ms |
+| topic+difficulty | PASS | 3.7 ms |
+| question+options+correct_answer+difficulty+topic | PASS | 3.0 ms |
 
 </details>
 
@@ -343,12 +343,12 @@ QuestionDataError 'question must be a non-empty string'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 4.1 ms |
-| type-int | PASS | 3.0 ms |
-| type-list | PASS | 3.2 ms |
-| content-empty | PASS | 3.1 ms |
-| content-spaces | PASS | 2.7 ms |
-| content-whitespace | PASS | 2.8 ms |
+| type-null | PASS | 3.1 ms |
+| type-int | PASS | 3.1 ms |
+| type-list | PASS | 3.1 ms |
+| content-empty | PASS | 3.2 ms |
+| content-spaces | PASS | 3.0 ms |
+| content-whitespace | PASS | 3.3 ms |
 
 </details>
 
@@ -375,8 +375,8 @@ QuestionDataError 'questions[5].question is duplicated'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| lower-case | PASS | 3.6 ms |
-| padded | PASS | 3.3 ms |
+| lower-case | PASS | 3.7 ms |
+| padded | PASS | 3.1 ms |
 | exact | PASS | 3.0 ms |
 
 </details>
@@ -407,11 +407,11 @@ QuestionDataError 'options must contain exactly the labels'.
 | --- | --- | ---: |
 | type-null | PASS | 3.1 ms |
 | type-list | PASS | 3.1 ms |
-| type-string | PASS | 3.8 ms |
-| labels-empty | PASS | 2.8 ms |
-| labels-three | PASS | 2.8 ms |
-| labels-five | PASS | 2.8 ms |
-| labels-lowercase | PASS | 3.8 ms |
+| type-string | PASS | 3.4 ms |
+| labels-empty | PASS | 3.1 ms |
+| labels-three | PASS | 2.9 ms |
+| labels-five | PASS | 3.8 ms |
+| labels-lowercase | PASS | 3.2 ms |
 
 </details>
 
@@ -439,16 +439,16 @@ QuestionDataError 'options values must be non-empty strings'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| first-label-type-null | PASS | 3.9 ms |
-| first-label-type-int | PASS | 3.1 ms |
-| first-label-type-list | PASS | 3.1 ms |
+| first-label-type-null | PASS | 3.7 ms |
+| first-label-type-int | PASS | 3.3 ms |
+| first-label-type-list | PASS | 3.8 ms |
 | first-label-content-empty | PASS | 3.6 ms |
-| first-label-content-spaces | PASS | 3.5 ms |
-| last-label-type-null | PASS | 3.2 ms |
-| last-label-type-int | PASS | 3.4 ms |
-| last-label-type-list | PASS | 3.9 ms |
-| last-label-content-empty | PASS | 4.3 ms |
-| last-label-content-spaces | PASS | 4.1 ms |
+| first-label-content-spaces | PASS | 3.6 ms |
+| last-label-type-null | PASS | 3.7 ms |
+| last-label-type-int | PASS | 4.1 ms |
+| last-label-type-list | PASS | 3.3 ms |
+| last-label-content-empty | PASS | 2.9 ms |
+| last-label-content-spaces | PASS | 3.1 ms |
 
 </details>
 
@@ -475,9 +475,9 @@ QuestionDataError 'four distinct answers'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| A=B | PASS | 4.4 ms |
-| A=D | PASS | 3.5 ms |
-| C=D | PASS | 3.0 ms |
+| A=B | PASS | 3.5 ms |
+| A=D | PASS | 3.2 ms |
+| C=D | PASS | 3.1 ms |
 
 </details>
 
@@ -505,15 +505,15 @@ QuestionDataError 'correct_answer must be one of A, B, C, or D'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.0 ms |
-| type-int | PASS | 3.3 ms |
-| type-list | PASS | 3.2 ms |
-| label-empty | PASS | 3.1 ms |
-| label-lowercase | PASS | 2.7 ms |
-| label-after-d | PASS | 2.9 ms |
-| label-before-a | PASS | 3.7 ms |
-| label-two-letters | PASS | 3.1 ms |
-| label-padded | PASS | 2.7 ms |
+| type-null | PASS | 3.3 ms |
+| type-int | PASS | 3.6 ms |
+| type-list | PASS | 3.1 ms |
+| label-empty | PASS | 4.0 ms |
+| label-lowercase | PASS | 3.1 ms |
+| label-after-d | PASS | 3.5 ms |
+| label-before-a | PASS | 3.1 ms |
+| label-two-letters | PASS | 2.8 ms |
+| label-padded | PASS | 2.8 ms |
 
 </details>
 
@@ -540,12 +540,12 @@ QuestionDataError 'difficulty must be easy, medium, or hard'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.1 ms |
-| type-int | PASS | 3.3 ms |
-| type-list | PASS | 3.3 ms |
+| type-null | PASS | 3.7 ms |
+| type-int | PASS | 3.2 ms |
+| type-list | PASS | 3.0 ms |
 | value-empty | PASS | 3.1 ms |
-| value-unknown | PASS | 2.7 ms |
-| value-uppercase | PASS | 3.2 ms |
+| value-unknown | PASS | 3.1 ms |
+| value-uppercase | PASS | 3.4 ms |
 
 </details>
 
@@ -572,12 +572,12 @@ QuestionDataError 'topic must be one of ...' listing the keys.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| type-null | PASS | 3.5 ms |
-| type-int | PASS | 3.0 ms |
-| type-list | PASS | 2.8 ms |
-| value-empty | PASS | 2.9 ms |
-| value-unknown | PASS | 3.4 ms |
-| value-capitalised | PASS | 3.4 ms |
+| type-null | PASS | 3.3 ms |
+| type-int | PASS | 2.8 ms |
+| type-list | PASS | 2.9 ms |
+| value-empty | PASS | 3.7 ms |
+| value-unknown | PASS | 3.2 ms |
+| value-capitalised | PASS | 2.9 ms |
 
 </details>
 
@@ -585,7 +585,7 @@ QuestionDataError 'topic must be one of ...' listing the keys.
 
 **Every topic needs at least 20 questions (19 fails, 20 passes).**
 
-- Result: **FAIL** (1 passed, 1 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -604,26 +604,16 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| topic-has-exactly-20 | PASS | 8.8 ms |
-| topic-has-19 | FAIL | 10.2 ms |
+| topic-has-exactly-20 | PASS | 10.0 ms |
+| topic-has-19 | PASS | 9.6 ms |
 
 </details>
-
-Failure `topic-has-19`:
-
-```text
-tests/test_question_loader.py:531: in test_topic_minimum_boundary
-    expect_error(tmp_path, data, "Topic 'testing' must contain at least 20 questions; found 19")
-tests/test_question_loader.py:60: in expect_error
-    load_questions(write_json(tmp_path, data))
-E   Failed: DID NOT RAISE <class 'question_loader.QuestionDataError'>
-```
 
 ## test_topic_difficulty_minimum_boundary
 
 **Each topic needs at least 5 questions per difficulty.**
 
-- Result: **FAIL** (1 passed, 1 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -642,26 +632,16 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| cell-has-exactly-5 | PASS | 9.6 ms |
-| cell-has-4 | FAIL | 10.5 ms |
+| cell-has-exactly-5 | PASS | 10.1 ms |
+| cell-has-4 | PASS | 10.0 ms |
 
 </details>
-
-Failure `cell-has-4`:
-
-```text
-tests/test_question_loader.py:557: in test_topic_difficulty_minimum_boundary
-    expect_error(
-tests/test_question_loader.py:60: in expect_error
-    load_questions(write_json(tmp_path, data))
-E   Failed: DID NOT RAISE <class 'question_loader.QuestionDataError'>
-```
 
 ## test_correct_answer_labels_must_be_balanced
 
 **A-D answer counts may differ by at most one question.**
 
-- Result: **FAIL** (3 passed, 3 failed, 0 errors, 0 skipped of 6)
+- Result: **PASS** (6 passed, 0 failed, 0 errors, 0 skipped of 6)
 - Coverage type: BOUNDARY, BRANCH
 
 Test situation:
@@ -680,41 +660,11 @@ Accepted when the spread is <= 1; otherwise 'balanced within one question'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect-balance | PASS | 9.0 ms |
-| spread-1-extra-A | PASS | 10.4 ms |
-| spread-1-extra-D | PASS | 9.8 ms |
-| spread-2-extra-A | FAIL | 10.2 ms |
-| spread-2-two-sided | FAIL | 9.4 ms |
-| heavy-skew | FAIL | 9.1 ms |
+| perfect-balance | PASS | 10.5 ms |
+| spread-1-extra-A | PASS | 10.9 ms |
+| spread-1-extra-D | PASS | 11.5 ms |
+| spread-2-extra-A | PASS | 10.2 ms |
+| spread-2-two-sided | PASS | 10.0 ms |
+| heavy-skew | PASS | 11.1 ms |
 
 </details>
-
-Failure `spread-2-extra-A`:
-
-```text
-tests/test_question_loader.py:594: in test_correct_answer_labels_must_be_balanced
-    expect_error(tmp_path, data, "balanced within one question")
-tests/test_question_loader.py:60: in expect_error
-    load_questions(write_json(tmp_path, data))
-E   Failed: DID NOT RAISE <class 'question_loader.QuestionDataError'>
-```
-
-Failure `spread-2-two-sided`:
-
-```text
-tests/test_question_loader.py:594: in test_correct_answer_labels_must_be_balanced
-    expect_error(tmp_path, data, "balanced within one question")
-tests/test_question_loader.py:60: in expect_error
-    load_questions(write_json(tmp_path, data))
-E   Failed: DID NOT RAISE <class 'question_loader.QuestionDataError'>
-```
-
-Failure `heavy-skew`:
-
-```text
-tests/test_question_loader.py:594: in test_correct_answer_labels_must_be_balanced
-    expect_error(tmp_path, data, "balanced within one question")
-tests/test_question_loader.py:60: in expect_error
-    load_questions(write_json(tmp_path, data))
-E   Failed: DID NOT RAISE <class 'question_loader.QuestionDataError'>
-```

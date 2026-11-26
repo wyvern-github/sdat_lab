@@ -156,4 +156,34 @@ def load_questions(path: str | Path) -> list[Question]:
 
 
 def _validate_bank_requirements(questions: list[Question]) -> None:
-    return None
+    topic_counts = Counter(question["topic"] for question in questions)
+    for topic in SUPPORTED_TOPICS:
+        if topic_counts[topic] < MINIMUM_PER_TOPIC:
+            raise QuestionDataError(
+                f"Topic '{topic}' must contain at least {MINIMUM_PER_TOPIC} "
+                f"questions; found {topic_counts[topic]}."
+            )
+
+        difficulty_counts = Counter(
+            question["difficulty"]
+            for question in questions
+            if question["topic"] == topic
+        )
+        for difficulty in SUPPORTED_DIFFICULTIES:
+            if difficulty_counts[difficulty] < MINIMUM_PER_TOPIC_DIFFICULTY:
+                raise QuestionDataError(
+                    f"Topic '{topic}' must contain at least "
+                    f"{MINIMUM_PER_TOPIC_DIFFICULTY} {difficulty} questions; "
+                    f"found {difficulty_counts[difficulty]}."
+                )
+
+    observed_answer_counts = Counter(
+        question["correct_answer"] for question in questions
+    )
+    answer_counts = {
+        label: observed_answer_counts[label] for label in OPTION_LABELS
+    }
+    if max(answer_counts.values()) - min(answer_counts.values()) > 1:
+        raise QuestionDataError(
+            "Correct-answer labels A-D must be balanced within one question."
+        )

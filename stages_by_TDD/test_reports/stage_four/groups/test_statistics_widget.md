@@ -1,7 +1,7 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-27 00:00:53 CET (revision 84787a6 (working tree has uncommitted changes))
+Run: 2026-11-27 00:01:06 CET (revision 59f854c (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
@@ -66,7 +66,7 @@ tests/test_statistics_widget.py:115: in test_kpi_cards_show_the_headline_numbers
     widget = build(qapp, play_game())
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -97,7 +97,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -128,7 +128,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -159,7 +159,7 @@ tests/test_statistics_widget.py:178: in test_tabs_are_scrollable_pages_in_a_fixe
     widget = build(qapp, play_game())
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -190,7 +190,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -221,7 +221,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -252,7 +252,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -283,7 +283,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -314,7 +314,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -345,7 +345,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -376,7 +376,7 @@ tests/test_statistics_widget.py:344: in test_response_time_chart_separates_wrong
     stats = play_game((frozenset({0, 5}),), lambda r, i: 600.0 if i == 9 else 2.0)
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -404,29 +404,29 @@ Tick interval 1.0 for 12 answers and 2.0 for 13.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12-questions | FAIL | 0.9 ms |
-| 13-questions | FAIL | 0.9 ms |
+| 12-questions | FAIL | 1.1 ms |
+| 13-questions | FAIL | 1.2 ms |
 
 </details>
 
 Failure `12-questions`:
 
 ```text
-tests/test_statistics_widget.py:371: in test_response_time_axis_tick_interval_changes_above_twelve_answers
-    result = calculate_round_result(
-quiz_engine.py:228: in calculate_round_result
-    raise NotImplementedError("calculate_round_result is not implemented yet.")
-E   NotImplementedError: calculate_round_result is not implemented yet.
+tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
+    widget = StatisticsWidget(build_game_statistics([result]))
+quiz_engine.py:339: in build_game_statistics
+    raise NotImplementedError("build_game_statistics is not implemented yet.")
+E   NotImplementedError: build_game_statistics is not implemented yet.
 ```
 
 Failure `13-questions`:
 
 ```text
-tests/test_statistics_widget.py:371: in test_response_time_axis_tick_interval_changes_above_twelve_answers
-    result = calculate_round_result(
-quiz_engine.py:228: in calculate_round_result
-    raise NotImplementedError("calculate_round_result is not implemented yet.")
-E   NotImplementedError: calculate_round_result is not implemented yet.
+tests/test_statistics_widget.py:374: in test_response_time_axis_tick_interval_changes_above_twelve_answers
+    widget = StatisticsWidget(build_game_statistics([result]))
+quiz_engine.py:339: in build_game_statistics
+    raise NotImplementedError("build_game_statistics is not implemented yet.")
+E   NotImplementedError: build_game_statistics is not implemented yet.
 ```
 
 ## test_average_time_charts_use_the_statistics
@@ -455,7 +455,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -486,7 +486,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -517,7 +517,7 @@ tests/test_statistics_widget.py:445: in test_trend_chart_with_a_single_round_kee
     widget = build(qapp, play_game())
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -548,7 +548,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -579,7 +579,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -610,7 +610,7 @@ tests/test_statistics_widget.py:509: in test_review_table_lists_missed_questions
     widget = build(qapp, play_game((frozenset({0, 1}),)))
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -641,7 +641,7 @@ tests/test_statistics_widget.py:539: in test_review_tab_celebrates_a_perfect_gam
     widget = build(qapp, play_game())
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -672,7 +672,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -704,7 +704,7 @@ A non-null image containing at least two distinct pixel colours.
 | topics | ERROR | 0.6 ms |
 | timing | ERROR | 0.7 ms |
 | rounds | ERROR | 0.6 ms |
-| review | ERROR | 2.0 ms |
+| review | ERROR | 2.1 ms |
 
 </details>
 
@@ -715,7 +715,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -727,7 +727,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -739,7 +739,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -751,7 +751,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```
@@ -763,7 +763,7 @@ tests/test_statistics_widget.py:68: in two_round_stats
     return play_game(
 tests/test_statistics_widget.py:53: in play_game
     engine = QuizEngine(make_bank(), lambda items, count: list(items[:count]), lambda items: None)
-quiz_engine.py:277: in __init__
+quiz_engine.py:375: in __init__
     raise NotImplementedError("QuizEngine.__init__ is not implemented yet.")
 E   NotImplementedError: QuizEngine.__init__ is not implemented yet.
 ```

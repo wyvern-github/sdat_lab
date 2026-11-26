@@ -1,17 +1,17 @@
 {
   "stage_id": "stage_four",
   "title": "Stage Four",
-  "generated_at": "2026-11-27 00:00:53 CET",
-  "git_revision": "84787a6 (working tree has uncommitted changes)",
+  "generated_at": "2026-11-27 00:01:06 CET",
+  "git_revision": "59f854c (working tree has uncommitted changes)",
   "verdict": "FAILED",
   "tests": 296,
   "test_functions": 124,
-  "passed": 87,
-  "failed": 165,
+  "passed": 194,
+  "failed": 58,
   "error": 44,
   "skipped": 0,
-  "statement_coverage": 82.31,
-  "branch_coverage": 100.0,
+  "statement_coverage": 85.06,
+  "branch_coverage": 97.3,
   "mcdc_coverage": 100.0,
-  "duration_seconds": 8.35
+  "duration_seconds": 5.22
 }
