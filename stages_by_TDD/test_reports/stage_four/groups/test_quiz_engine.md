@@ -1,7 +1,7 @@
 # Test group: test_quiz_engine
 
 Source: `stage_four/tests/test_quiz_engine.py`  
-Run: 2026-11-27 00:00:11 CET (revision fdf884e (working tree has uncommitted changes))
+Run: 2026-11-27 00:00:31 CET (revision aa7ca48 (working tree has uncommitted changes))
 
 Quiz engine: session selection, rounds, adaptive weights, and statistics.
 
@@ -95,19 +95,19 @@ The documented whole percentage.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| zero | FAIL | 0.8 ms |
+| zero | FAIL | 0.9 ms |
 | full | FAIL | 0.9 ms |
-| brief-example | FAIL | 0.9 ms |
-| third-rounds-down | FAIL | 1.1 ms |
-| two-thirds-rounds-up | FAIL | 1.1 ms |
-| 12.5-rounds-up | FAIL | 0.8 ms |
-| 37.5-rounds-up | FAIL | 1.1 ms |
-| 62.5-rounds-up | FAIL | 0.9 ms |
-| 0.5-rounds-up | FAIL | 0.8 ms |
-| 99.5-rounds-up | FAIL | 1.1 ms |
-| 0.497-rounds-down | FAIL | 1.0 ms |
-| whole-zero-gives-zero | FAIL | 0.9 ms |
-| whole-negative-gives-zero | FAIL | 0.9 ms |
+| brief-example | FAIL | 1.2 ms |
+| third-rounds-down | FAIL | 1.0 ms |
+| two-thirds-rounds-up | FAIL | 1.0 ms |
+| 12.5-rounds-up | FAIL | 1.2 ms |
+| 37.5-rounds-up | FAIL | 1.3 ms |
+| 62.5-rounds-up | FAIL | 1.2 ms |
+| 0.5-rounds-up | FAIL | 2.3 ms |
+| 99.5-rounds-up | FAIL | 2.2 ms |
+| 0.497-rounds-down | FAIL | 1.7 ms |
+| whole-zero-gives-zero | FAIL | 1.6 ms |
+| whole-negative-gives-zero | FAIL | 1.9 ms |
 
 </details>
 
@@ -322,11 +322,11 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 0.8 ms |
-| 1 | FAIL | 0.9 ms |
+| 0 | FAIL | 1.2 ms |
+| 1 | FAIL | 1.5 ms |
 | 7 | FAIL | 0.8 ms |
-| 42 | FAIL | 1.1 ms |
-| 2024 | FAIL | 2.1 ms |
+| 42 | FAIL | 2.2 ms |
+| 2024 | FAIL | 1.6 ms |
 
 </details>
 
@@ -490,8 +490,8 @@ ValueError "Topic 'git_github' needs at least 4 questions".
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 2.0 ms |
-| 3 | FAIL | 1.2 ms |
+| 0 | FAIL | 1.8 ms |
+| 3 | FAIL | 1.9 ms |
 
 </details>
 
@@ -567,9 +567,9 @@ ValueError mentioning 'sampler'; no partial session is built.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| empty-result | FAIL | 1.5 ms |
-| two-results | FAIL | 0.9 ms |
-| foreign-question | FAIL | 1.0 ms |
+| empty-result | FAIL | 1.6 ms |
+| two-results | FAIL | 1.5 ms |
+| foreign-question | FAIL | 1.9 ms |
 
 </details>
 
@@ -684,10 +684,10 @@ Only 24 prepares; others raise 'exactly 24 questions'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0-False | FAIL | 1.3 ms |
-| 23-False | FAIL | 1.6 ms |
-| 24-True | FAIL | 1.0 ms |
-| 25-False | FAIL | 0.9 ms |
+| 0-False | FAIL | 1.1 ms |
+| 23-False | FAIL | 1.4 ms |
+| 24-True | FAIL | 1.4 ms |
+| 25-False | FAIL | 1.8 ms |
 
 </details>
 
@@ -783,9 +783,9 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1 | FAIL | 1.0 ms |
-| medium-2 | FAIL | 1.1 ms |
-| hard-3 | FAIL | 0.8 ms |
+| easy-1 | FAIL | 1.8 ms |
+| medium-2 | FAIL | 1.8 ms |
+| hard-3 | FAIL | 0.9 ms |
 
 </details>
 
@@ -843,11 +843,11 @@ ValueError 'Unsupported difficulty'.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | type-null | FAIL | 0.9 ms |
-| type-int | FAIL | 1.2 ms |
-| type-list | FAIL | 1.3 ms |
-| type-dict | FAIL | 0.8 ms |
-| value-unknown | FAIL | 0.8 ms |
-| value-capital | FAIL | 1.0 ms |
+| type-int | FAIL | 0.8 ms |
+| type-list | FAIL | 1.0 ms |
+| type-dict | FAIL | 0.9 ms |
+| value-unknown | FAIL | 1.2 ms |
+| value-capital | FAIL | 0.8 ms |
 | value-empty | FAIL | 0.8 ms |
 
 </details>
@@ -946,30 +946,30 @@ base weight + increase.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| easy-1-correct-instant | FAIL | 1.1 ms |
-| easy-1-correct-just-below-10s | FAIL | 1.2 ms |
-| easy-1-correct-exactly-10s | FAIL | 1.4 ms |
-| easy-1-correct-just-above-10s | FAIL | 2.3 ms |
-| easy-1-missed-instant | FAIL | 1.5 ms |
-| easy-1-missed-just-below-10s | FAIL | 1.1 ms |
-| easy-1-missed-and-slow-still-plus-one | FAIL | 1.5 ms |
-| easy-1-missed-very-slow | FAIL | 1.2 ms |
-| medium-2-correct-instant | FAIL | 1.3 ms |
-| medium-2-correct-just-below-10s | FAIL | 1.4 ms |
-| medium-2-correct-exactly-10s | FAIL | 1.0 ms |
-| medium-2-correct-just-above-10s | FAIL | 1.0 ms |
+| easy-1-correct-instant | FAIL | 1.0 ms |
+| easy-1-correct-just-below-10s | FAIL | 1.1 ms |
+| easy-1-correct-exactly-10s | FAIL | 1.3 ms |
+| easy-1-correct-just-above-10s | FAIL | 1.0 ms |
+| easy-1-missed-instant | FAIL | 1.1 ms |
+| easy-1-missed-just-below-10s | FAIL | 1.2 ms |
+| easy-1-missed-and-slow-still-plus-one | FAIL | 1.1 ms |
+| easy-1-missed-very-slow | FAIL | 1.0 ms |
+| medium-2-correct-instant | FAIL | 1.1 ms |
+| medium-2-correct-just-below-10s | FAIL | 1.5 ms |
+| medium-2-correct-exactly-10s | FAIL | 1.2 ms |
+| medium-2-correct-just-above-10s | FAIL | 1.1 ms |
 | medium-2-missed-instant | FAIL | 1.2 ms |
-| medium-2-missed-just-below-10s | FAIL | 1.0 ms |
-| medium-2-missed-and-slow-still-plus-one | FAIL | 1.0 ms |
+| medium-2-missed-just-below-10s | FAIL | 2.2 ms |
+| medium-2-missed-and-slow-still-plus-one | FAIL | 1.2 ms |
 | medium-2-missed-very-slow | FAIL | 1.0 ms |
 | hard-3-correct-instant | FAIL | 1.0 ms |
 | hard-3-correct-just-below-10s | FAIL | 1.0 ms |
-| hard-3-correct-exactly-10s | FAIL | 1.1 ms |
-| hard-3-correct-just-above-10s | FAIL | 1.2 ms |
+| hard-3-correct-exactly-10s | FAIL | 1.0 ms |
+| hard-3-correct-just-above-10s | FAIL | 1.4 ms |
 | hard-3-missed-instant | FAIL | 1.2 ms |
-| hard-3-missed-just-below-10s | FAIL | 1.5 ms |
-| hard-3-missed-and-slow-still-plus-one | FAIL | 1.3 ms |
-| hard-3-missed-very-slow | FAIL | 1.3 ms |
+| hard-3-missed-just-below-10s | FAIL | 1.1 ms |
+| hard-3-missed-and-slow-still-plus-one | FAIL | 1.4 ms |
+| hard-3-missed-very-slow | FAIL | 1.1 ms |
 
 </details>
 
@@ -1294,10 +1294,10 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12.5-up | FAIL | 1.4 ms |
-| 37.5-up | FAIL | 1.1 ms |
-| full | FAIL | 1.2 ms |
-| zero | FAIL | 2.2 ms |
+| 12.5-up | FAIL | 1.0 ms |
+| 37.5-up | FAIL | 0.9 ms |
+| full | FAIL | 0.9 ms |
+| zero | FAIL | 1.0 ms |
 
 </details>
 
@@ -1393,11 +1393,11 @@ ValueError 'finite and non-negative'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| -0.001 | FAIL | 1.7 ms |
-| -1.0 | FAIL | 1.0 ms |
-| nan | FAIL | 1.1 ms |
+| -0.001 | FAIL | 1.6 ms |
+| -1.0 | FAIL | 1.2 ms |
+| nan | FAIL | 0.9 ms |
 | inf | FAIL | 0.9 ms |
-| -inf | FAIL | 0.9 ms |
+| -inf | FAIL | 1.0 ms |
 
 </details>
 
@@ -1474,7 +1474,7 @@ ValueError 'weight must be positive'.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 0 | FAIL | 0.9 ms |
+| 0 | FAIL | 1.0 ms |
 | -1 | FAIL | 0.8 ms |
 
 </details>
@@ -1527,17 +1527,17 @@ True only for the valid group.
 | float-zero | FAIL | 0.8 ms |
 | negative-zero | FAIL | 0.8 ms |
 | float | FAIL | 0.8 ms |
-| huge-finite | FAIL | 0.8 ms |
-| c1-string | FAIL | 0.9 ms |
+| huge-finite | FAIL | 0.9 ms |
+| c1-string | FAIL | 1.0 ms |
 | c1-null | FAIL | 0.8 ms |
-| c1-list | FAIL | 1.6 ms |
-| c2-bool-true | FAIL | 0.9 ms |
-| c2-bool-false | FAIL | 0.8 ms |
-| c3-nan | FAIL | 0.8 ms |
-| c3-inf | FAIL | 1.5 ms |
-| c3-minus-inf | FAIL | 1.0 ms |
-| c4-just-below-zero | FAIL | 1.0 ms |
-| c4-negative-int | FAIL | 1.2 ms |
+| c1-list | FAIL | 0.8 ms |
+| c2-bool-true | FAIL | 1.0 ms |
+| c2-bool-false | FAIL | 0.9 ms |
+| c3-nan | FAIL | 1.2 ms |
+| c3-inf | FAIL | 1.2 ms |
+| c3-minus-inf | FAIL | 1.7 ms |
+| c4-just-below-zero | FAIL | 1.2 ms |
+| c4-negative-int | FAIL | 1.1 ms |
 
 </details>
 
@@ -1870,12 +1870,12 @@ ValueError 'Elapsed'; no answer is recorded.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| -1.0 | FAIL | 0.8 ms |
-| nan | FAIL | 0.8 ms |
-| inf | FAIL | 0.8 ms |
-| True | FAIL | 1.0 ms |
-| 2 | FAIL | 0.8 ms |
-| None | FAIL | 0.8 ms |
+| -1.0 | FAIL | 1.0 ms |
+| nan | FAIL | 1.4 ms |
+| inf | FAIL | 1.3 ms |
+| True | FAIL | 1.4 ms |
+| 2 | FAIL | 1.1 ms |
+| None | FAIL | 0.9 ms |
 
 </details>
 
@@ -1976,18 +1976,18 @@ selected_answer is the upper-case label or None; correct only when it equals the
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | lowercase | FAIL | 0.9 ms |
-| padded | FAIL | 0.9 ms |
+| padded | FAIL | 1.2 ms |
 | tab-newline | FAIL | 0.9 ms |
-| uppercase | FAIL | 1.6 ms |
-| empty | FAIL | 0.9 ms |
-| e | FAIL | 0.9 ms |
-| at-sign | FAIL | 1.0 ms |
-| two-letters | FAIL | 1.0 ms |
-| null | FAIL | 1.4 ms |
-| int | FAIL | 2.7 ms |
-| list | FAIL | 3.3 ms |
+| uppercase | FAIL | 1.2 ms |
+| empty | FAIL | 1.3 ms |
+| e | FAIL | 4.5 ms |
+| at-sign | FAIL | 1.8 ms |
+| two-letters | FAIL | 1.9 ms |
+| null | FAIL | 1.0 ms |
+| int | FAIL | 1.3 ms |
+| list | FAIL | 1.2 ms |
 | dict | FAIL | 1.1 ms |
-| bytes | FAIL | 0.9 ms |
+| bytes | FAIL | 1.6 ms |
 
 </details>
 
@@ -2659,9 +2659,9 @@ Expected result:
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| improvement | FAIL | 1.2 ms |
-| decline | FAIL | 1.2 ms |
-| unchanged | FAIL | 3.0 ms |
+| improvement | FAIL | 1.1 ms |
+| decline | FAIL | 1.8 ms |
+| unchanged | FAIL | 1.2 ms |
 
 </details>
 
@@ -2784,7 +2784,7 @@ total 4 and 75 percent; total 0 and 0 percent.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| topic | FAIL | 1.1 ms |
+| topic | FAIL | 0.8 ms |
 | difficulty | FAIL | 0.8 ms |
 
 </details>

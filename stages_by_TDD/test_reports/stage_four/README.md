@@ -5,11 +5,11 @@
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-27 00:00:11 CET |
-| Git revision | fdf884e (working tree has uncommitted changes) |
+| Generated | 2026-11-27 00:00:31 CET |
+| Git revision | aa7ca48 (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 10.77 s |
+| Duration | 11.20 s |
 | Test cases (functions) | 124 |
 | Test executions (incl. parameter sets) | 296 |
 

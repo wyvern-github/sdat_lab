@@ -110,7 +110,14 @@ def _ask_to_replay(
     input_fn: Callable[[str], object],
     output_fn: Callable[[str], None],
 ) -> bool:
-    raise NotImplementedError("_ask_to_replay is not implemented yet.")
+    while True:
+        answer = input_fn("Play again? (y/n): ")
+        normalized = answer.strip().lower() if isinstance(answer, str) else ""
+        if normalized in ("y", "yes"):
+            return True
+        if normalized in ("n", "no"):
+            return False
+        output_fn("Please answer yes or no.")
 
 
 def play_game(
@@ -121,12 +128,57 @@ def play_game(
     shuffle_fn: Callable[[list[QuestionItem]], None] = random.shuffle,
 ) -> tuple[RoundResult, ...]:
     """Run rounds until the player declines to continue."""
-    raise NotImplementedError("play_game is not implemented yet.")
+    if input_fn is None:
+        input_fn = input
+    if output_fn is None:
+        output_fn = print
+
+    question_pool = create_question_pool(questions)
+    previous_round = None
+    results = []
+    round_number = 1
+
+    output_fn("Welcome to the quiz!")
+    while True:
+        result = play_round(
+            question_pool,
+            previous_round=previous_round,
+            input_fn=input_fn,
+            output_fn=output_fn,
+            clock=clock,
+            shuffle_fn=shuffle_fn,
+            round_number=round_number,
+        )
+        results.append(result)
+        if not _ask_to_replay(input_fn, output_fn):
+            return tuple(results)
+
+        previous_size = len(question_pool)
+        question_pool = update_question_pool(question_pool, result)
+        if len(question_pool) < MINIMUM_QUESTION_COUNT:
+            raise RuntimeError("Question pool fell below the five-question minimum.")
+        output_fn(
+            f"Retired {previous_size - len(question_pool)} question(s); "
+            f"{len(question_pool)} remain for the next round."
+        )
+        previous_round = result
+        round_number += 1
 
 
 def main() -> int:
     """Load the shared question bank and start the adaptive quiz."""
-    raise NotImplementedError("main is not implemented yet.")
+    try:
+        questions = load_questions(DEFAULT_QUESTION_FILE)
+    except QuestionDataError as error:
+        print(f"Error loading quiz questions: {error}", file=sys.stderr)
+        return 1
+
+    try:
+        play_game(questions)
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
