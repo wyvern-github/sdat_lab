@@ -85,6 +85,11 @@ def play_quiz(
     output_fn: Callable[[str], None] | None = None,
 ) -> tuple[int, int]:
     """Run one quiz round and return the correct and total question counts."""
+    if input_fn is None:
+        input_fn = input
+    if output_fn is None:
+        output_fn = print
+
     output_fn("Welcome to the quiz!")
     results = []
 
@@ -111,7 +116,12 @@ def play_quiz(
 
 def main() -> int:
     """Play the built-in quiz; end cleanly if input is closed or interrupted."""
-    raise NotImplementedError("main is not implemented yet.")
+    try:
+        play_quiz()
+    except (EOFError, KeyboardInterrupt):
+        print("\nQuiz cancelled.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,19 +1,19 @@
 # Test group: test_quiz_flow
 
 Source: `stage_one/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:55:48 CET (revision 7f3a47f (working tree has uncommitted changes))
+Run: 2026-11-26 23:56:14 CET (revision ee632eb (working tree has uncommitted changes))
 
 Quiz flow: terminal interaction, feedback, and the program entry point.
 
 Unit under test: ``quiz.play_quiz`` and ``quiz.main``. Input and output are injected or patched, so no test needs a person or a real terminal.
 
-**Status: FAIL** - 15 of 22 executions passed across 10 test cases. Not successful: test_default_input_and_output_use_the_console, test_each_default_is_independent_of_the_other, test_main_returns_zero_after_a_completed_quiz, test_main_cancels_cleanly_when_input_ends_or_is_interrupted, test_module_runs_as_a_script.
+**Status: PASS** - 22 of 22 executions passed across 10 test cases. All test cases in this group were successful.
 
 | Passed | Failed | Errors | Skipped | Executions |
 | ---: | ---: | ---: | ---: | ---: |
-| 15 | 7 | 0 | 0 | 22 |
+| 22 | 0 | 0 | 0 | 22 |
 
-`##############......` 15/22 passed
+`####################` 22/22 passed
 
 | Test case | Coverage | Executions | Status |
 | --- | --- | ---: | --- |
@@ -22,11 +22,11 @@ Unit under test: ``quiz.play_quiz`` and ``quiz.main``. Input and output are inje
 | [test_empty_quiz_reports_zero_out_of_zero](#test_empty_quiz_reports_zero_out_of_zero) | BOUNDARY, BRANCH | 1 | PASS |
 | [test_single_question_quiz_is_the_smallest_non_empty_boundary](#test_single_question_quiz_is_the_smallest_non_empty_boundary) | BOUNDARY | 1 | PASS |
 | [test_non_string_input_scores_wrong_and_is_asked_only_once](#test_non_string_input_scores_wrong_and_is_asked_only_once) | BRANCH, EQUIVALENCE, INTEGRATION | 8 | PASS |
-| [test_default_input_and_output_use_the_console](#test_default_input_and_output_use_the_console) | BRANCH, STATEMENT | 1 | FAIL |
-| [test_each_default_is_independent_of_the_other](#test_each_default_is_independent_of_the_other) | BRANCH, MCDC | 2 | FAIL |
-| [test_main_returns_zero_after_a_completed_quiz](#test_main_returns_zero_after_a_completed_quiz) | STATEMENT, BRANCH | 1 | FAIL |
-| [test_main_cancels_cleanly_when_input_ends_or_is_interrupted](#test_main_cancels_cleanly_when_input_ends_or_is_interrupted) | BRANCH, EQUIVALENCE | 2 | FAIL |
-| [test_module_runs_as_a_script](#test_module_runs_as_a_script) | STATEMENT, INTEGRATION | 1 | FAIL |
+| [test_default_input_and_output_use_the_console](#test_default_input_and_output_use_the_console) | BRANCH, STATEMENT | 1 | PASS |
+| [test_each_default_is_independent_of_the_other](#test_each_default_is_independent_of_the_other) | BRANCH, MCDC | 2 | PASS |
+| [test_main_returns_zero_after_a_completed_quiz](#test_main_returns_zero_after_a_completed_quiz) | STATEMENT, BRANCH | 1 | PASS |
+| [test_main_cancels_cleanly_when_input_ends_or_is_interrupted](#test_main_cancels_cleanly_when_input_ends_or_is_interrupted) | BRANCH, EQUIVALENCE | 2 | PASS |
+| [test_module_runs_as_a_script](#test_module_runs_as_a_script) | STATEMENT, INTEGRATION | 1 | PASS |
 
 ## test_full_quiz_shows_choices_feedback_and_final_score
 
@@ -73,8 +73,8 @@ Output contains 'Not quite. The correct answer is X) text.'.
 | --- | --- | ---: |
 | A | PASS | 0.7 ms |
 | B | PASS | 0.6 ms |
-| C | PASS | 0.9 ms |
-| D | PASS | 0.7 ms |
+| C | PASS | 0.6 ms |
+| D | PASS | 0.6 ms |
 
 </details>
 
@@ -140,14 +140,14 @@ Result (0, 1) and the input function is called exactly once.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| none | PASS | 0.8 ms |
-| int | PASS | 0.7 ms |
-| float | PASS | 1.5 ms |
-| bool | PASS | 1.1 ms |
+| none | PASS | 1.1 ms |
+| int | PASS | 1.0 ms |
+| float | PASS | 0.9 ms |
+| bool | PASS | 0.7 ms |
 | list | PASS | 0.8 ms |
-| dict | PASS | 0.7 ms |
-| bytes | PASS | 0.7 ms |
-| object | PASS | 0.8 ms |
+| dict | PASS | 1.1 ms |
+| bytes | PASS | 0.8 ms |
+| object | PASS | 0.7 ms |
 
 </details>
 
@@ -155,7 +155,7 @@ Result (0, 1) and the input function is called exactly once.
 
 **Without injected functions the quiz uses input() and print().**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: BRANCH, STATEMENT
 
 Test situation:
@@ -170,21 +170,11 @@ Expected result:
 
 The quiz prints to stdout and reads answers from input().
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:148: in test_default_input_and_output_use_the_console
-    assert play_quiz(QUESTIONS[:1]) == (0, 1)
-quiz.py:88: in play_quiz
-    output_fn("Welcome to the quiz!")
-E   TypeError: 'NoneType' object is not callable
-```
-
 ## test_each_default_is_independent_of_the_other
 
 **Injecting one function does not disable the other default.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BRANCH, MCDC
 
 Test situation:
@@ -203,36 +193,16 @@ The injected function is used and the other falls back to the console implementa
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| default-input-only | FAIL | 1.0 ms |
-| default-output-only | FAIL | 1.0 ms |
+| default-input-only | PASS | 1.0 ms |
+| default-output-only | PASS | 1.5 ms |
 
 </details>
-
-Failure `default-input-only`:
-
-```text
-tests/test_quiz_flow.py:179: in test_each_default_is_independent_of_the_other
-    assert play_quiz(QUESTIONS[:1], **kwargs) == (0, 1)
-quiz.py:96: in play_quiz
-    answer = input_fn("Your answer: ")
-E   TypeError: 'NoneType' object is not callable
-```
-
-Failure `default-output-only`:
-
-```text
-tests/test_quiz_flow.py:179: in test_each_default_is_independent_of_the_other
-    assert play_quiz(QUESTIONS[:1], **kwargs) == (0, 1)
-quiz.py:88: in play_quiz
-    output_fn("Welcome to the quiz!")
-E   TypeError: 'NoneType' object is not callable
-```
 
 ## test_main_returns_zero_after_a_completed_quiz
 
 **main() reports success when the quiz completes.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, BRANCH
 
 Test situation:
@@ -247,21 +217,11 @@ Expected result:
 
 main() returns 0 and the quiz was started once.
 
-Failure ``:
-
-```text
-tests/test_quiz_flow.py:199: in test_main_returns_zero_after_a_completed_quiz
-    assert quiz.main() == 0
-quiz.py:114: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
-
 ## test_main_cancels_cleanly_when_input_ends_or_is_interrupted
 
 **Closed stdin or Ctrl+C ends the game without a traceback.**
 
-- Result: **FAIL** (0 passed, 2 failed, 0 errors, 0 skipped of 2)
+- Result: **PASS** (2 passed, 0 failed, 0 errors, 0 skipped of 2)
 - Coverage type: BRANCH, EQUIVALENCE
 
 Test situation:
@@ -280,36 +240,16 @@ main() prints 'Quiz cancelled.' and returns 1.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| EOFError | FAIL | 1.3 ms |
-| KeyboardInterrupt | FAIL | 1.3 ms |
+| EOFError | PASS | 1.0 ms |
+| KeyboardInterrupt | PASS | 1.1 ms |
 
 </details>
-
-Failure `EOFError`:
-
-```text
-tests/test_quiz_flow.py:216: in test_main_cancels_cleanly_when_input_ends_or_is_interrupted
-    assert quiz.main() == 1
-quiz.py:114: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
-
-Failure `KeyboardInterrupt`:
-
-```text
-tests/test_quiz_flow.py:216: in test_main_cancels_cleanly_when_input_ends_or_is_interrupted
-    assert quiz.main() == 1
-quiz.py:114: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
 
 ## test_module_runs_as_a_script
 
 **Running quiz.py as a script starts the game and exits with 0.**
 
-- Result: **FAIL** (0 passed, 1 failed, 0 errors, 0 skipped of 1)
+- Result: **PASS** (1 passed, 0 failed, 0 errors, 0 skipped of 1)
 - Coverage type: STATEMENT, INTEGRATION
 
 Test situation:
@@ -323,20 +263,3 @@ Why this test exists and what it covers:
 Expected result:
 
 SystemExit with code 0 and the final score printed.
-
-Failure ``:
-
-```text
-    runpy.run_path(str(script), run_name="__main__")
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:268: in run_path
-    return _run_module_code(code, init_globals, run_name,
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:97: in _run_module_code
-    _run_code(code, mod_globals, init_globals,
-/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py:87: in _run_code
-    exec(code, run_globals)
-quiz.py:118: in <module>
-    raise SystemExit(main())
-quiz.py:114: in main
-    raise NotImplementedError("main is not implemented yet.")
-E   NotImplementedError: main is not implemented yet.
-```
