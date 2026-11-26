@@ -1,7 +1,7 @@
 # Test group: test_statistics_widget
 
 Source: `stage_four/tests/test_statistics_widget.py`  
-Run: 2026-11-26 23:56:36 CET (revision ee632eb (working tree has uncommitted changes))
+Run: 2026-11-26 23:57:06 CET (revision 16783ef (working tree has uncommitted changes))
 
 Statistics dashboard: chart data, labels, tables, and rendering.
 
@@ -404,8 +404,8 @@ Tick interval 1.0 for 12 answers and 2.0 for 13.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| 12-questions | FAIL | 1.0 ms |
-| 13-questions | FAIL | 0.9 ms |
+| 12-questions | FAIL | 0.9 ms |
+| 13-questions | FAIL | 1.0 ms |
 
 </details>
 

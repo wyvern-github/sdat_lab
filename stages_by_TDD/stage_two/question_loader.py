@@ -25,4 +25,6 @@ class QuestionDataError(ValueError):
 
 def load_questions(path: str | Path) -> list[Question]:
     """Load at least five fully validated questions from a JSON file."""
-    raise NotImplementedError("load_questions is not implemented yet.")
+    with Path(path).open(encoding="utf-8") as question_file:
+        data = json.load(question_file)
+    return data["questions"]

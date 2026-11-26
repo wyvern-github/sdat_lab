@@ -1,7 +1,7 @@
 # Test group: test_quiz_flow
 
 Source: `stage_two/tests/test_quiz_flow.py`  
-Run: 2026-11-26 23:56:18 CET (revision ee632eb (working tree has uncommitted changes))
+Run: 2026-11-26 23:56:47 CET (revision 16783ef (working tree has uncommitted changes))
 
 Game flow: presenting file-backed questions, feedback, and the entry point.
 
@@ -54,9 +54,9 @@ Failure ``:
 ```text
 tests/test_quiz_flow.py:53: in test_file_backed_game_shows_each_question_once_and_the_weighted_result
     result = play_quiz(load_questions(path), lambda _p: next(answers), output.append)
-question_loader.py:28: in load_questions
-    raise NotImplementedError("load_questions is not implemented yet.")
-E   NotImplementedError: load_questions is not implemented yet.
+quiz.py:53: in play_quiz
+    raise NotImplementedError("play_quiz is not implemented yet.")
+E   NotImplementedError: play_quiz is not implemented yet.
 ```
 
 ## test_result_boundaries_zero_and_full_score
@@ -82,8 +82,8 @@ The matching QuizResult.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| perfect | FAIL | 1.0 ms |
-| nothing-correct | FAIL | 0.7 ms |
+| perfect | FAIL | 0.7 ms |
+| nothing-correct | FAIL | 0.8 ms |
 | invalid-inputs | FAIL | 0.8 ms |
 
 </details>
@@ -257,7 +257,7 @@ The injected one is used; the other uses the console.
 
 | Parameters | Result | Time |
 | --- | --- | ---: |
-| input | FAIL | 1.1 ms |
+| input | FAIL | 1.0 ms |
 | output | FAIL | 1.0 ms |
 
 </details>

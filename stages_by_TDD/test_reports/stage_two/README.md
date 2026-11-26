@@ -1,15 +1,15 @@
 # Stage Two - test report
 
 **Result: FAILED**  
-0 of 215 test executions passed (0.0%). 215 failed and 0 ended with an error.
+20 of 215 test executions passed (9.3%). 195 failed and 0 ended with an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:56:18 CET |
-| Git revision | ee632eb (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:56:47 CET |
+| Git revision | 16783ef (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 3.15 s |
+| Duration | 2.94 s |
 | Test cases (functions) | 46 |
 | Test executions (incl. parameter sets) | 215 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_two_test_report.html), [PDF](stage_two_te
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 0 | `....................` 0.0% |
-| FAIL | 215 | `####################` 100.0% |
+| PASS | 20 | `##..................` 9.3% |
+| FAIL | 195 | `##################..` 90.7% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -36,20 +36,20 @@ Full reports of this run: [HTML](stage_two_test_report.html), [PDF](stage_two_te
 
 | File | Statements | Branches | MC/DC conditions |
 | --- | --- | --- | --- |
-| stage_two/question_loader.py | 15/15 | 0/0 | 0/0 |
+| stage_two/question_loader.py | 17/17 | 0/0 | 0/0 |
 | stage_two/quiz.py | 28/28 | 2/2 | 0/0 |
 
 ## Test groups
 
 | Group | Cases | Executions | Passed | Failed | Errors | Skipped | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [test_question_loader](groups/test_question_loader.md) | 23 | 99 | 0 | 99 | 0 | 0 | FAIL |
+| [test_question_loader](groups/test_question_loader.md) | 23 | 99 | 20 | 79 | 0 | 0 | FAIL |
 | [test_quiz_flow](groups/test_quiz_flow.md) | 11 | 15 | 0 | 15 | 0 | 0 | FAIL |
 | [test_quiz_rules](groups/test_quiz_rules.md) | 12 | 101 | 0 | 101 | 0 | 0 | FAIL |
 
 Group descriptions:
 
-- **test_question_loader**: 0 of 99 executions passed across 23 test cases. Not successful: test_valid_file_is_loaded_unchanged, test_string_paths_and_path_objects_are_both_accepted, test_option_order_in_the_file_is_normalised_to_a_through_d, test_unknown_extra_fields_are_dropped, test_shared_question_bank_is_valid_for_stage_two, test_missing_file_is_reported_with_its_path, test_directory_instead_of_file_is_an_unreadable_file, test_invalid_utf8_is_reported, test_invalid_json_syntax_is_reported_with_position, test_root_must_be_an_object, test_questions_must_be_an_array, test_minimum_question_count_boundary, test_non_object_question_is_rejected_not_skipped, test_each_missing_required_field_is_named, test_question_text_must_be_a_non_empty_string, test_options_must_be_exactly_the_labels_a_to_d, test_each_option_text_must_be_a_non_empty_string, test_correct_answer_must_be_one_of_a_to_d, test_difficulty_must_be_easy_medium_or_hard, test_every_supported_difficulty_and_label_is_accepted, test_first_invalid_question_is_reported_by_index, test_loader_does_not_modify_its_input_file, test_loaded_questions_are_independent_copies_of_the_options.
+- **test_question_loader**: 20 of 99 executions passed across 23 test cases. Not successful: test_option_order_in_the_file_is_normalised_to_a_through_d, test_unknown_extra_fields_are_dropped, test_missing_file_is_reported_with_its_path, test_directory_instead_of_file_is_an_unreadable_file, test_invalid_utf8_is_reported, test_invalid_json_syntax_is_reported_with_position, test_root_must_be_an_object, test_questions_must_be_an_array, test_minimum_question_count_boundary, test_non_object_question_is_rejected_not_skipped, test_each_missing_required_field_is_named, test_question_text_must_be_a_non_empty_string, test_options_must_be_exactly_the_labels_a_to_d, test_each_option_text_must_be_a_non_empty_string, test_correct_answer_must_be_one_of_a_to_d, test_difficulty_must_be_easy_medium_or_hard, test_first_invalid_question_is_reported_by_index.
 - **test_quiz_flow**: 0 of 15 executions passed across 11 test cases. Not successful: test_file_backed_game_shows_each_question_once_and_the_weighted_result, test_result_boundaries_zero_and_full_score, test_each_question_is_asked_exactly_once_even_for_invalid_input, test_correct_answer_feedback_and_wrong_answer_reveal, test_empty_question_list_is_rejected_by_scoring, test_default_input_and_output_use_the_console, test_defaults_are_independent, test_main_plays_the_default_question_file_from_any_directory, test_main_reports_a_bad_question_file_without_starting, test_main_cancels_cleanly_on_eof_or_interrupt, test_module_runs_as_a_script.
 - **test_quiz_rules**: 0 of 101 executions passed across 12 test cases. Not successful: test_answer_matches_only_the_correct_label, test_answer_ignores_case_and_surrounding_whitespace, test_invalid_answers_are_incorrect_and_never_raise, test_difficulty_weights_follow_the_brief, test_unsupported_difficulty_raises_value_error, test_score_counts_correct_earned_and_maximum_points, test_single_question_quiz_scores_its_weight, test_score_rejects_mismatched_question_and_answer_counts, test_score_rejects_an_empty_quiz, test_score_propagates_an_invalid_difficulty, test_percentage_is_rounded_to_the_nearest_whole_number, test_percentage_rejects_a_non_positive_maximum.
 
@@ -66,15 +66,9 @@ Group descriptions:
 
 ## Unsuccessful tests
 
-- `test_question_loader::test_valid_file_is_loaded_unchanged`
-  - `no parameters`: failed
-- `test_question_loader::test_string_paths_and_path_objects_are_both_accepted`
-  - `no parameters`: failed
 - `test_question_loader::test_option_order_in_the_file_is_normalised_to_a_through_d`
   - `no parameters`: failed
 - `test_question_loader::test_unknown_extra_fields_are_dropped`
-  - `no parameters`: failed
-- `test_question_loader::test_shared_question_bank_is_valid_for_stage_two`
   - `no parameters`: failed
 - `test_question_loader::test_missing_file_is_reported_with_its_path`
   - `no parameters`: failed
@@ -103,9 +97,6 @@ Group descriptions:
   - `0-False`: failed
   - `1-False`: failed
   - `4-False`: failed
-  - `5-True`: failed
-  - `6-True`: failed
-  - `146-True`: failed
 - `test_question_loader::test_non_object_question_is_rejected_not_skipped`
   - `first-malformed`: failed
   - `first-5`: failed
@@ -169,24 +160,7 @@ Group descriptions:
   - `value-unknown`: failed
   - `value-uppercase`: failed
   - `value-padded`: failed
-- `test_question_loader::test_every_supported_difficulty_and_label_is_accepted`
-  - `A-easy`: failed
-  - `A-medium`: failed
-  - `A-hard`: failed
-  - `B-easy`: failed
-  - `B-medium`: failed
-  - `B-hard`: failed
-  - `C-easy`: failed
-  - `C-medium`: failed
-  - `C-hard`: failed
-  - `D-easy`: failed
-  - `D-medium`: failed
-  - `D-hard`: failed
 - `test_question_loader::test_first_invalid_question_is_reported_by_index`
-  - `no parameters`: failed
-- `test_question_loader::test_loader_does_not_modify_its_input_file`
-  - `no parameters`: failed
-- `test_question_loader::test_loaded_questions_are_independent_copies_of_the_options`
   - `no parameters`: failed
 - `test_quiz_flow::test_file_backed_game_shows_each_question_once_and_the_weighted_result`
   - `no parameters`: failed
