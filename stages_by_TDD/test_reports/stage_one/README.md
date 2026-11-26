@@ -1,15 +1,15 @@
 # Stage One - test report
 
 **Result: FAILED**  
-130 of 152 test executions passed (85.5%). 22 failed and 0 ended with an error.
+145 of 152 test executions passed (95.4%). 7 failed and 0 ended with an error.
 
 | Item | Value |
 | --- | --- |
-| Generated | 2026-11-26 23:55:22 CET |
-| Git revision | 4dcbd9a (working tree has uncommitted changes) |
+| Generated | 2026-11-26 23:55:48 CET |
+| Git revision | 7f3a47f (working tree has uncommitted changes) |
 | Python | 3.9.6 |
 | Platform | macOS-15.8.3-x86_64-i386-64bit |
-| Duration | 0.67 s |
+| Duration | 0.57 s |
 | Test cases (functions) | 19 |
 | Test executions (incl. parameter sets) | 152 |
 
@@ -19,8 +19,8 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | Outcome | Executions | Share |
 | --- | ---: | --- |
-| PASS | 130 | `#################...` 85.5% |
-| FAIL | 22 | `###.................` 14.5% |
+| PASS | 145 | `###################.` 95.4% |
+| FAIL | 7 | `#...................` 4.6% |
 | ERROR | 0 | `....................` 0.0% |
 | SKIP | 0 | `....................` 0.0% |
 
@@ -36,20 +36,20 @@ Full reports of this run: [HTML](stage_one_test_report.html), [PDF](stage_one_te
 
 | File | Statements | Branches | MC/DC conditions |
 | --- | --- | --- | --- |
-| stage_one/quiz.py | 21/21 | 4/4 | 0/0 |
+| stage_one/quiz.py | 37/37 | 10/10 | 0/0 |
 
 ## Test groups
 
 | Group | Cases | Executions | Passed | Failed | Errors | Skipped | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [test_answer_checking](groups/test_answer_checking.md) | 5 | 118 | 118 | 0 | 0 | 0 | PASS |
-| [test_quiz_flow](groups/test_quiz_flow.md) | 10 | 22 | 0 | 22 | 0 | 0 | FAIL |
+| [test_quiz_flow](groups/test_quiz_flow.md) | 10 | 22 | 15 | 7 | 0 | 0 | FAIL |
 | [test_scoring_and_data](groups/test_scoring_and_data.md) | 4 | 12 | 12 | 0 | 0 | 0 | PASS |
 
 Group descriptions:
 
 - **test_answer_checking**: 118 of 118 executions passed across 5 test cases. All test cases in this group were successful.
-- **test_quiz_flow**: 0 of 22 executions passed across 10 test cases. Not successful: test_full_quiz_shows_choices_feedback_and_final_score, test_wrong_answer_reveals_the_correct_choice_for_every_label, test_empty_quiz_reports_zero_out_of_zero, test_single_question_quiz_is_the_smallest_non_empty_boundary, test_non_string_input_scores_wrong_and_is_asked_only_once, test_default_input_and_output_use_the_console, test_each_default_is_independent_of_the_other, test_main_returns_zero_after_a_completed_quiz, test_main_cancels_cleanly_when_input_ends_or_is_interrupted, test_module_runs_as_a_script.
+- **test_quiz_flow**: 15 of 22 executions passed across 10 test cases. Not successful: test_default_input_and_output_use_the_console, test_each_default_is_independent_of_the_other, test_main_returns_zero_after_a_completed_quiz, test_main_cancels_cleanly_when_input_ends_or_is_interrupted, test_module_runs_as_a_script.
 - **test_scoring_and_data**: 12 of 12 executions passed across 4 test cases. All test cases in this group were successful.
 
 ## Test cases by coverage technique
@@ -65,26 +65,6 @@ Group descriptions:
 
 ## Unsuccessful tests
 
-- `test_quiz_flow::test_full_quiz_shows_choices_feedback_and_final_score`
-  - `no parameters`: failed
-- `test_quiz_flow::test_wrong_answer_reveals_the_correct_choice_for_every_label`
-  - `A`: failed
-  - `B`: failed
-  - `C`: failed
-  - `D`: failed
-- `test_quiz_flow::test_empty_quiz_reports_zero_out_of_zero`
-  - `no parameters`: failed
-- `test_quiz_flow::test_single_question_quiz_is_the_smallest_non_empty_boundary`
-  - `no parameters`: failed
-- `test_quiz_flow::test_non_string_input_scores_wrong_and_is_asked_only_once`
-  - `none`: failed
-  - `int`: failed
-  - `float`: failed
-  - `bool`: failed
-  - `list`: failed
-  - `dict`: failed
-  - `bytes`: failed
-  - `object`: failed
 - `test_quiz_flow::test_default_input_and_output_use_the_console`
   - `no parameters`: failed
 - `test_quiz_flow::test_each_default_is_independent_of_the_other`

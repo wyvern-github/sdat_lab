@@ -85,7 +85,28 @@ def play_quiz(
     output_fn: Callable[[str], None] | None = None,
 ) -> tuple[int, int]:
     """Run one quiz round and return the correct and total question counts."""
-    raise NotImplementedError("play_quiz is not implemented yet.")
+    output_fn("Welcome to the quiz!")
+    results = []
+
+    for number, question in enumerate(questions, start=1):
+        output_fn(f"\nQuestion {number}: {question['question']}")
+        for label, choice in question["options"].items():
+            output_fn(f"{label}) {choice}")
+
+        answer = input_fn("Your answer: ")
+        correct = is_correct_answer(answer, question["correct_answer"])
+        results.append(correct)
+
+        if correct:
+            output_fn("Correct!")
+        else:
+            correct_label = question["correct_answer"]
+            correct_choice = question["options"][correct_label]
+            output_fn(f"Not quite. The correct answer is {correct_label}) {correct_choice}.")
+
+    score, total = calculate_score(results)
+    output_fn(f"\nYou scored {score} out of {total}.")
+    return score, total
 
 
 def main() -> int:

@@ -1,7 +1,7 @@
 # Test group: test_main_window
 
 Source: `stage_four/tests/test_main_window.py`  
-Run: 2026-11-26 23:55:45 CET (revision 4dcbd9a (working tree has uncommitted changes))
+Run: 2026-11-26 23:56:11 CET (revision 7f3a47f (working tree has uncommitted changes))
 
 Main window: end-to-end quiz interaction on Qt's offscreen platform.
 
@@ -246,8 +246,8 @@ The slow note appears for 10.0 s and 10.1 s, not for 9.9 s.
 | Parameters | Result | Time |
 | --- | --- | ---: |
 | 9.9s | ERROR | 0.6 ms |
-| 10.0s | ERROR | 0.7 ms |
-| 10.1s | ERROR | 0.7 ms |
+| 10.0s | ERROR | 0.6 ms |
+| 10.1s | ERROR | 0.6 ms |
 
 </details>
 
